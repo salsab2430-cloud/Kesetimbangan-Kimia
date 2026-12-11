@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
+<html lang="id"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kesetimbangan Kimia — Media IBL Interaktif Kimia SMA Fase F</title>
@@ -347,7 +346,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
         <button class="on" data-tab="loginSiswa">🎒 Masuk sebagai Siswa</button>
         <button data-tab="loginGuru">👩‍🏫 Masuk sebagai Guru</button>
       </div>
-      <form id="loginSiswa" novalidate>
+      <form id="loginSiswa" novalidate="">
         <h2>Halo! Siapa namamu?</h2>
         <p class="small muted" style="margin:0">Isi dengan data yang sama setiap kali masuk agar progresmu tersambung.</p>
         <label class="f" for="inNama">Nama lengkap</label>
@@ -361,7 +360,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
         <button class="btn" type="submit" style="width:100%">Masuk &amp; Mulai Belajar →</button>
         <p class="small muted" id="cloudNote" style="margin:10px 0 0"></p>
       </form>
-      <form id="loginGuru" class="hidden" novalidate>
+      <form id="loginGuru" class="hidden" novalidate="">
         <h2>Mode Guru</h2>
         <p class="small muted" style="margin:0">Pantau progres, jawaban, dan miskonsepsi siswa.</p>
         <label class="f" for="inPin">PIN guru</label>
@@ -467,7 +466,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
         <button class="btn ghost" id="tJson">⬇ Semua Data (JSON)</button>
         <button class="btn ghost" id="tPreview">👁 Coba sebagai Siswa</button>
         <button class="btn warn" id="tLogout">Keluar</button>
-        <input type="file" id="tFile" accept=".json,application/json" multiple hidden>
+        <input type="file" id="tFile" accept=".json,application/json" multiple="" hidden="">
       </div>
     </div>
     <p class="small muted" id="tSrc" style="margin:12px 2px"></p>
@@ -507,7 +506,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
           <li>Unduh <b>File HTML untuk Siswa</b> (bagian berikutnya) agar URL ikut tertanam, lalu bagikan file itu ke siswa.</li>
         </ol>
         <div class="row" style="justify-content:space-between"><b class="small">Kode Apps Script</b><button class="btn ghost sm" id="tCopyCode">📋 Salin Kode</button></div>
-        <textarea class="code" id="tCode" readonly></textarea>
+        <textarea class="code" id="tCode" readonly=""></textarea>
         <div class="row2" style="grid-template-columns:2fr 1fr;margin-top:6px">
           <div><label class="f" for="tCloudUrl">URL Aplikasi Web (…/exec)</label><input type="url" id="tCloudUrl" placeholder="https://script.google.com/macros/s/…/exec"></div>
           <div><label class="f" for="tCloudKey">Kunci guru</label><input type="password" id="tCloudKey" placeholder="sama dengan KUNCI_GURU"></div>
@@ -519,7 +518,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
         <p class="small">Unduh salinan media ini untuk dibagikan. Nama kelas akan terisi otomatis di layar login, PIN guru ikut terkunci, dan URL Google Sheets (jika ada) ikut tertanam sehingga jawaban siswa terkirim otomatis.</p>
         <div class="row2" style="grid-template-columns:1fr auto;align-items:end">
           <div><label class="f" for="tClassName">Nama kelas (opsional)</label><input type="text" id="tClassName" placeholder="mis. XI MIPA 2"></div>
-          <label class="small" style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><input type="checkbox" id="tIncludeCloud" checked> Sertakan URL Google Sheets</label>
+          <label class="small" style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><input type="checkbox" id="tIncludeCloud" checked=""> Sertakan URL Google Sheets</label>
         </div>
         <button class="btn" id="tDownloadHtml" style="margin-top:8px">⬇ Unduh File HTML untuk Siswa</button>
       </div>
@@ -621,7 +620,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
    KONFIGURASI TERTANAM — diisi otomatis saat guru mengunduh
    "File HTML untuk Siswa" dari Dasbor Guru. Jangan ubah format barisnya.
    ===================================================================== */
-const EMBED_CONFIG = {"cloudUrl":"","className":"","pinHash":""};
+const EMBED_CONFIG = {"cloudUrl":"https://script.google.com/macros/s/AKfycbx3bQayFqxkTX8tJ9pwavXxx3hH_TySwtT-TH0px9Oi1Ms6WKybgRSFpMqolHnSSdTXSQ/exec","className":"XI MIPA 1","pinHash":"806013f9"};
 /* Salinan asli dokumen (sebelum dirender) untuk membuat file siswa */
 const PRISTINE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 /* =====================================================================
@@ -3986,6 +3985,4 @@ document.addEventListener('visibilitychange', () => {
 });
 
 route();
-</script>
-</body>
-</html>
+</script></body></html>
