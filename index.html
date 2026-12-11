@@ -53,7 +53,8 @@ input,select,textarea{font:inherit;color:inherit}
 
 /* ================= HOME ================= */
 .hero{background:linear-gradient(135deg,#0f3d3a 0%,#0f766e 55%,#14b8a6 100%);color:#fff;border-radius:20px;padding:28px 24px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.hero::after{content:"⇌";position:absolute;right:-10px;top:-40px;font-size:220px;opacity:.08;font-family:"Cambria Math",serif}
+.hero::after{content:"⇌";position:absolute;right:-10px;top:-40px;font-size:220px;opacity:.08;font-family:"Cambria Math",serif;pointer-events:none;z-index:0}
+.hero > *{position:relative;z-index:1}
 .hero h1{font-size:clamp(1.6rem,3.4vw,2.4rem);margin-bottom:.25em}
 .hero .sub{opacity:.92;max-width:760px}
 .hero .chip{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:.2em .7em;border-radius:999px;font-size:.8rem;font-weight:600;margin-bottom:.8em}
@@ -264,7 +265,7 @@ canvas{display:block;width:100%}
 /* Login, mode siswa & dasbor guru */
 .login-wrap{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;max-width:1060px;margin:0 auto;padding:28px 16px}
 .login-brand{background:linear-gradient(135deg,#0f3d3a 0%,#0f766e 55%,#14b8a6 100%);color:#fff;border-radius:20px;padding:32px 28px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.login-brand::after{content:"⇌";position:absolute;right:-10px;bottom:-60px;font-size:240px;opacity:.08;font-family:"Cambria Math",serif}
+.login-brand::after{content:"⇌";position:absolute;right:-10px;bottom:-60px;font-size:240px;opacity:.08;font-family:"Cambria Math",serif;pointer-events:none}
 .login-brand h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:.2em 0}
 .login-brand .chip{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:.2em .7em;border-radius:999px;font-size:.8rem;font-weight:600}
 .login-feats{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;position:relative;z-index:1}
