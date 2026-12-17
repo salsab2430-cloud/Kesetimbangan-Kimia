@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="id"><head>
+<html lang="id">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kesetimbangan Kimia — Media IBL Interaktif Kimia SMA Fase F</title>
@@ -62,6 +63,13 @@ input,select,textarea{font:inherit;color:inherit}
 .hero-actions .btn.ghost:hover{background:rgba(255,255,255,.22)}
 .hero-actions .btn.warn{background:rgba(255,255,255,.95)}
 .home-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px}
+.or-topic{margin:0 0 .6em}.or-sub{margin:.8em 0 .3em;font-weight:600}
+.or-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:600px){.or-steps{grid-template-columns:1fr 1fr}}@media(min-width:960px){.or-steps{grid-template-columns:repeat(3,1fr)}}
+.or-steps li{display:flex;gap:10px;align-items:flex-start;border:1px solid #dbe2ec;border-radius:12px;padding:10px 12px;background:#fff}
+.or-steps li.now{border-color:var(--pri,#0f7c8c);background:var(--pri-soft,#e2f2f4)}
+.or-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--pri,#0f7c8c)}
+.or-steps li>div>div{font-size:.94em;margin-top:2px}.or-why{color:#5b6475;font-size:.88em!important}
+.or-here{font-size:.75em;background:var(--pri,#0f7c8c);color:#fff;border-radius:999px;padding:1px 8px;vertical-align:1px}
 .goal-list{margin:0;padding-left:1.2em}
 .goal-list li{margin-bottom:.35em}
 .progress-box{display:flex;flex-direction:column;justify-content:center}
@@ -300,6 +308,22 @@ textarea.code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-siz
 table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-width:180px}
 .mk-chip{display:inline-block;font-size:.78rem;font-weight:600;padding:.2em .6em;border-radius:999px;background:var(--bad-soft);color:var(--bad);margin:2px}
 
+/* Penelitian: KBK & tes */
+.kbk-badge{display:inline-flex;align-items:center;gap:3px;font-size:.72rem;font-weight:700;padding:.15em .55em;border-radius:999px;background:#ede9fe;color:#5b21b6;margin:0 4px 4px 0;white-space:nowrap}
+.kbk-row{margin:4px 0 6px}
+.conf-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 10px;font-size:.86rem}
+.conf-row label{border:1px solid var(--line);border-radius:999px;padding:.2em .7em;cursor:pointer;background:#fff}
+.conf-row label.sel{background:#ede9fe;border-color:#a78bfa;color:#5b21b6;font-weight:600}
+.conf-row input{position:absolute;opacity:0;pointer-events:none}
+.cer-grid{display:grid;gap:8px;margin:12px 0}
+.cer-grid label{font-weight:700;font-size:.86rem}
+.cer-grid textarea{min-height:64px}
+.rubric{display:grid;gap:6px;margin-top:10px}
+.rubric .opt{padding:.45em .7em}
+table.tdata{width:auto;margin:8px 0}
+table.tdata th,table.tdata td{padding:.3em .6em}
+#lockNote{margin:0 0 12px}
+
 /* Responsif */
 @media (max-width:920px){
   .sim-grid{grid-template-columns:1fr}
@@ -323,6 +347,152 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
   #cvS3{height:260px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.opt.struck{opacity:.55;cursor:not-allowed;background:#f8fafc}
+.opt.struck span{text-decoration:line-through}
+.why-row{margin:2px 0 10px}.why-row input{width:100%;margin-top:4px}
+.why-row label{font-size:.86rem;font-weight:600;color:var(--muted)}
+.inti{display:flex;gap:8px;align-items:flex-start;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:.5em .8em;margin:10px 0 0;font-size:.92rem}
+.inti b{color:#9a3412;white-space:nowrap}
+.leave-warn{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.leave-warn.show{display:flex}
+.leave-card{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.leave-card .big{font-size:2.4rem}.leave-card h3{margin:.2em 0 .4em}
+.fsbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#eef2fb;border:1px solid #d6def0;color:var(--ink);border-radius:12px;padding:.7em 1em;margin-bottom:14px;font-size:.9rem}
+.fsbar.on{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.mon-warn{display:inline-block;background:#fdeceb;color:#b91c1c;border-radius:999px;padding:.1em .6em;font-weight:700;font-size:.82rem}
+
+/* ===================== TEMA VISUAL "DUA WARNA KESETIMBANGAN" =====================
+   Identitas diambil dari dua zat di simulasi: N₂O₄ (pucat, biru es) dan NO₂ (cokelat kemerahan).
+   Setiap sub-bab memiliki warna sendiri; latar bergaris seperti buku catatan laboratorium. */
+:root{--ink:#19213a;--navy:#16204a;--navy-2:#24346e;--ice:#a9cbea;--no2:#c2552a;
+  --pri:#2a3f9e;--pri-2:#22327f;--pri-soft:#e8ecfa;--bg:#f3f6fb;--line:#e1e7f1;--radius:16px;
+  --shadow:0 1px 2px rgba(25,33,58,.05)}
+body{background-color:var(--bg);background-image:linear-gradient(rgba(42,63,158,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(42,63,158,.05) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,.progress-num,.sb-no,.step-head h2{font-family:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.015em}
+h1,h2{font-weight:800}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:.84rem;font-weight:700}
+.card{border-color:var(--line);box-shadow:var(--shadow)}
+.btn{border-radius:12px}
+.btn.sm{border-radius:10px}
+
+/* Warna per sub-bab: halaman sub-bab memakai warnanya sendiri */
+body[data-sb="1"]{--pri:#0f7c8c;--pri-2:#0b5f6b;--pri-soft:#e2f2f4}
+body[data-sb="2"]{--pri:#6b3fd0;--pri-2:#5530a8;--pri-soft:#efe9fc}
+body[data-sb="3"]{--pri:#c2552a;--pri-2:#9e4320;--pri-soft:#fbebe3}
+body[data-sb="4"]{--pri:#2e8b57;--pri-2:#236b43;--pri-soft:#e3f3ea}
+
+/* Hero & login: ruang reaksi yang hidup */
+.hero,.login-brand{background:radial-gradient(120% 140% at 100% 0%,#2f4495 0%,var(--navy) 55%,#111a3d 100%);box-shadow:0 18px 40px rgba(22,32,74,.25)}
+.hero::after,.login-brand::after{content:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.05;margin:.1em 0 .3em}
+.hero .chip,.login-brand .chip{background:rgba(169,203,234,.14);border-color:rgba(169,203,234,.35);color:#dbe9f7}
+#btnContinue{color:var(--navy)!important}
+.chamber-box{background:rgba(7,12,32,.35);border:1px solid rgba(169,203,234,.25);border-radius:18px;padding:12px}
+.chamber{display:block;width:100%;height:200px;border-radius:12px}
+.chamber-legend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;margin-top:8px;font-size:.82rem;color:#cbd8ee}
+.chamber-legend b{color:#fff;font-variant-numeric:tabular-nums}
+.chamber-legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.chamber-cap{font-size:.8rem;color:#9fb3d6;margin:6px 0 0}
+.login-brand h1{font-size:clamp(2.1rem,4.6vw,3rem);line-height:1.05}
+.login-feats{grid-template-columns:1fr 1fr}
+.login-feats li{background:rgba(169,203,234,.08);border-color:rgba(169,203,234,.22);font-weight:600;font-size:.9rem}
+
+/* Progres */
+.progress-num{font-size:3rem;color:var(--ink)}
+.bar{height:14px;background:#e6ebf4}
+.bar > span{background:linear-gradient(90deg,#0f7c8c 0%,#6b3fd0 35%,#c2552a 70%,#2e8b57 100%);background-size:400% 100%;background-position:0 0}
+
+/* Kartu sub-bab sebagai "stasiun" berwarna */
+.sb-card{padding:0;overflow:hidden;border:1px solid var(--line);gap:0}
+.sb-card:hover{transform:none;box-shadow:0 10px 24px rgba(25,33,58,.08)}
+.sb-band{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:linear-gradient(120deg,var(--c,#2a3f9e),var(--c2,#22327f));color:#fff;position:relative;overflow:hidden}
+.sb-no{font-size:2.6rem;font-weight:800;line-height:1;opacity:.95}
+.sb-band .sb-icon{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:1.4rem}
+.sb-band small{display:block;font-size:.8rem;opacity:.9;font-weight:600}
+.sb-body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sb-card .eyebrow{color:var(--c,#2a3f9e)}
+.sb-card .mini-steps i.on{background:var(--c,var(--pri))}
+.sb-card .btn{background:var(--c,var(--pri))}
+.sb-card .btn:hover:not(:disabled){background:var(--c2,var(--pri-2))}
+.sb-card.locked .sb-band{background:linear-gradient(120deg,#8a94a8,#6b7487)}
+.sb-card .sb-body .top{display:block}
+
+/* Kepala halaman sub-bab */
+.subhead{border-bottom:3px solid var(--pri)}
+.subhead-title .eyebrow{color:var(--pri)}
+/* Stepper: jalur penyelidikan */
+.stepper{gap:0;padding:8px 16px 12px}
+.stepper li{position:relative;min-width:104px}
+.stepper li::before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:3px;background:#dfe5ef;z-index:0}
+.stepper li:first-child::before{content:none}
+.stepper li.done::before,.stepper li.current::before{background:var(--pri)}
+.stepper button{position:relative;z-index:1;flex-direction:column;gap:4px;border:0;background:transparent;text-align:center;padding:4px 2px;font-size:.78rem;line-height:1.2;color:var(--muted);border-radius:10px}
+.stepper .num{width:30px;height:30px;font-size:.85rem;font-weight:800;background:#fff;border:2px solid #d5dce8;color:#7a849a}
+.stepper li.done button{color:var(--pri)}
+.stepper li.done .num{background:var(--pri-soft);border-color:var(--pri);color:var(--pri)}
+.stepper li.current button{background:transparent;box-shadow:none;color:var(--ink);font-weight:800}
+.stepper li.current .num{background:var(--pri);border-color:var(--pri);color:#fff;transform:scale(1.18);box-shadow:0 0 0 5px var(--pri-soft)}
+.stepper li.locked button{opacity:.6}
+
+/* Kepala sintaks: pita berwarna dengan angka besar */
+.step-head{position:relative;overflow:hidden;background:var(--pri-soft);border:1px solid color-mix(in srgb,var(--pri) 22%,transparent);border-radius:20px;padding:18px 20px 16px;margin-bottom:16px}
+.step-head::after{content:attr(data-n);position:absolute;right:14px;top:-26px;font-size:9rem;font-weight:800;line-height:1;color:var(--pri);opacity:.12;font-family:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display",system-ui,sans-serif;pointer-events:none}
+.step-head > *{position:relative;z-index:1}
+.step-head .eyebrow{color:var(--pri)}
+.step-head h2{font-size:clamp(1.5rem,3vw,2rem);color:var(--ink)}
+.step-head .inti{background:#fff;border-color:color-mix(in srgb,var(--pri) 25%,transparent);max-width:760px}
+.step-head .inti b{color:var(--pri)}
+.callout{border-left-color:var(--pri);background:var(--pri-soft)}
+.stepfoot{border-top:3px solid var(--pri)}
+
+/* Perayaan saat sub-bab selesai */
+.success{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--pri-soft),#fff);border-color:color-mix(in srgb,var(--pri) 30%,transparent)}
+.success h2{color:var(--pri)}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:3px;opacity:0;animation:fall 2.4s ease-in forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(340px) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.stepper li.current .num{transform:none}}
+
+#testCards .sb-card{padding:16px 18px;gap:10px}
+.two > *,.three > *,.home-grid > *{min-width:0}
+#testCards .sb-card .top{display:flex}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.chamber{height:170px}.login-feats{grid-template-columns:1fr}}
+@media (max-width:720px){.step-head::after{font-size:6rem;top:-14px}.stepper li{min-width:96px}.stepper button{font-size:.72rem;padding:4px 6px}.sb-no{font-size:2.2rem}.inti{flex-wrap:wrap}.inti b{white-space:normal}}
+
+/* Ruang baca lebih lega: huruf sedikit lebih besar di layar lebar, kepala & kaki halaman lebih ringkas */
+@media (min-width:1000px){body{font-size:17px}.wrap,.content,.subhead-row,.stepper,.stepfoot-in{max-width:1280px}}
+.subhead-row{padding:8px 16px}
+.stepfoot-in{padding:7px 16px}
+.content{padding-bottom:90px}
+body.compact .subhead-row{padding:4px 16px}
+body.compact .subhead-title .eyebrow{display:none}
+body.compact .subhead-title h1{font-size:.98rem}
+body.compact .stepper{padding:2px 16px 6px}
+body.compact .stepper button{font-size:0;gap:0;padding:2px}
+body.compact .stepper .num{width:24px;height:24px;font-size:.75rem}
+body.compact .stepper li::before{top:13px}
+body.compact .stepper li.current .num{transform:scale(1.08);box-shadow:0 0 0 3px var(--pri-soft)}
+@media (max-height:820px){.step-head{padding:14px 18px 12px}.step-head h2{font-size:clamp(1.4rem,2.6vw,1.8rem)}.step-head::after{font-size:7rem;top:-20px}}
+
+/* Langkah investigasi di atas simulasi */
+.task-top{margin-bottom:16px;border-top:4px solid var(--pri)}
+.task-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
+.task-head h3{margin:0}
+.checklist.steps{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;counter-reset:lk}
+.checklist.steps li{counter-increment:lk;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:8px 10px;line-height:1.35}
+.checklist.steps li::before{content:counter(lk);background:#fff;border:2px solid #cfd7e4;color:#6b7487}
+.checklist.steps li.ok{background:var(--pri-soft);border-color:color-mix(in srgb,var(--pri) 30%,transparent)}
+.checklist.steps li.ok::before{content:"✓";background:var(--pri);border-color:var(--pri);color:#fff}
+
+/* Bagian A (kognitif) dan Bagian B (berpikir kritis) di Sintaks 5 */
+.q-part{border-radius:16px;padding:12px 12px 4px;margin-bottom:14px;border:1px solid var(--line)}
+.q-part.a{background:#f5f8ff;border-left:6px solid #2a3f9e}
+.q-part.b{background:#faf6ff;border-left:6px solid #7c3aed}
+.q-part-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:2px 4px 10px}
+.q-part-head h4{margin:0;font-size:1.02rem}
+.q-part.a h4{color:#2a3f9e}.q-part.b h4{color:#6d28d9}
+.bloom-badge{display:inline-block;background:#e6ebfb;color:#22327f;border-radius:999px;padding:.05em .6em;font-size:.75rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -334,8 +504,10 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
       <span class="chip">Kimia SMA · Fase F · Inquiry-Based Learning</span>
       <h1>Kesetimbangan Kimia</h1>
       <p style="opacity:.92;position:relative;z-index:1">Media pembelajaran interaktif berbasis inkuiri dengan umpan balik AI adaptif.</p>
+      <div class="chamber-box" style="margin-top:16px"><canvas class="chamber" id="chamberLogin" role="img" aria-label="Animasi molekul N₂O₄ dan NO₂ yang terus bereaksi bolak-balik di ruang tertutup"></canvas>
+        <div class="chamber-legend" id="legendLogin"></div></div>
       <ul class="login-feats">
-        <li>⇌ 4 sub-bab · 5 langkah inkuiri</li>
+        <li>⇌ 4 sub-bab · 6 sintaks inkuiri (Sanjaya)</li>
         <li>🧪 Simulasi partikel, grafik, dan tabel data</li>
         <li>🤖 Umpan balik AI bertahap (3 level)</li>
         <li>📊 Jawaban tersimpan dan dapat dipantau guru</li>
@@ -346,7 +518,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
         <button class="on" data-tab="loginSiswa">🎒 Masuk sebagai Siswa</button>
         <button data-tab="loginGuru">👩‍🏫 Masuk sebagai Guru</button>
       </div>
-      <form id="loginSiswa" novalidate="">
+      <form id="loginSiswa" novalidate>
         <h2>Halo! Siapa namamu?</h2>
         <p class="small muted" style="margin:0">Isi dengan data yang sama setiap kali masuk agar progresmu tersambung.</p>
         <label class="f" for="inNama">Nama lengkap</label>
@@ -360,7 +532,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
         <button class="btn" type="submit" style="width:100%">Masuk &amp; Mulai Belajar →</button>
         <p class="small muted" id="cloudNote" style="margin:10px 0 0"></p>
       </form>
-      <form id="loginGuru" class="hidden" novalidate="">
+      <form id="loginGuru" class="hidden" novalidate>
         <h2>Mode Guru</h2>
         <p class="small muted" style="margin:0">Pantau progres, jawaban, dan miskonsepsi siswa.</p>
         <label class="f" for="inPin">PIN guru</label>
@@ -377,7 +549,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
 <section id="viewHome" class="hidden" aria-label="Menu Utama">
   <div class="wrap">
     <div class="hero">
-      <div class="preview-banner hidden" id="previewBanner">👁 Mode pratinjau guru: progres disimpan terpisah dan tidak muncul di daftar siswa.</div>
+      <div class="preview-banner hidden" id="previewBanner">👁 Mode pratinjau guru: semua sub-bab, sintaks, dan tes terbuka tanpa harus dikerjakan. Jawaban pratinjau disimpan terpisah dan tidak muncul di daftar siswa.</div>
       <div class="userbar">
         <span>👤 <b id="uName"></b> · <span id="uKelas"></span></span>
         <span class="sync" id="syncStat"></span>
@@ -386,6 +558,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
         <button class="btn ghost sm" id="btnSyncMe">☁ Kirim ke Guru</button>
         <button class="btn ghost sm" id="btnLogout">Keluar</button>
       </div>
+      <div class="hero-grid"><div>
       <span class="chip">Kimia SMA · Fase F · Inquiry-Based Learning</span>
       <h1>Kesetimbangan Kimia</h1>
       <p class="sub">Media pembelajaran interaktif berbasis inkuiri dengan umpan balik AI adaptif. Kamu akan mengamati fenomena, menyusun hipotesis, bereksperimen dengan simulasi, menganalisis data, lalu menyimpulkan sendiri konsep kesetimbangan.</p>
@@ -393,6 +566,11 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
         <button class="btn" id="btnContinue" style="background:#fff;color:var(--pri)">▶ Lanjutkan Belajar</button>
         <button class="btn ghost" id="btnOpenCP">📘 Capaian Pembelajaran &amp; Petunjuk</button>
         <button class="btn warn" id="btnReset">↺ Reset Progres</button>
+      </div>
+      </div>
+      <div class="chamber-box"><canvas class="chamber" id="chamberHome" role="img" aria-label="Animasi molekul N₂O₄ dan NO₂ yang terus bereaksi bolak-balik di ruang tertutup"></canvas>
+        <div class="chamber-legend" id="legendHome"></div>
+        <p class="chamber-cap">Ruang tertutup N₂O₄ ⇌ 2NO₂. Lama-lama jumlah molekul hampir tidak berubah, padahal reaksi maju dan balik terus terjadi. Mengapa? Itulah yang akan kamu selidiki.</p></div>
       </div>
     </div>
 
@@ -417,10 +595,15 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
       </div>
     </div>
 
+    <div id="testWrap">
+      <div class="section-title"><h2>Tes Penelitian</h2><span class="small muted">Kerjakan saat diminta guru</span></div>
+      <div class="cards" id="testCards"></div>
+    </div>
     <div class="section-title">
       <h2>Sub-Bab Pembelajaran</h2>
-      <span class="small muted">Setiap sub-bab memuat 5 langkah inkuiri</span>
+      <span class="small muted">Setiap sub-bab memuat 6 sintaks inkuiri</span>
     </div>
+    <div class="callout acc small hidden" id="lockNote">🔒 Kerjakan <b>Pretest</b> terlebih dahulu untuk membuka sub-bab pembelajaran.</div>
     <div class="cards" id="sbCards"></div>
   </div>
 </section>
@@ -452,6 +635,37 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
   </footer>
 </section>
 
+<!-- ======================= VIEW: TES PENELITIAN ======================= -->
+<section id="viewTest" class="hidden" aria-label="Tes Penelitian">
+  <header class="subhead"><div class="subhead-row"><button class="btn ghost sm" onclick="location.hash='#/home'">← Menu Utama</button>
+    <div class="subhead-title"><span class="eyebrow">Tes Penelitian</span><h1>Kesetimbangan Kimia</h1></div></div></header>
+  <main class="content" id="testContent"></main>
+</section>
+
+<!-- ======================= MODAL: KODE TES ======================= -->
+<div class="modal hidden" id="modalCode" role="dialog" aria-modal="true" aria-labelledby="codeTitle">
+  <div class="modal-box small">
+    <div class="modal-head"><h2 id="codeTitle">Kode Tes</h2><button class="x" data-close="modalCode" aria-label="Tutup">✕</button></div>
+    <div class="modal-body"><p class="small muted" style="margin-top:0">Masukkan kode dari guru untuk membuka tes.</p>
+      <input type="text" id="inCode" autocomplete="off" placeholder="Kode tes" style="text-transform:uppercase"><p class="small err" id="errCode"></p></div>
+    <div class="modal-foot"><button class="btn ghost" data-close="modalCode">Batal</button><button class="btn" id="btnCodeOk">Buka Tes</button></div>
+  </div>
+</div>
+
+<!-- ======================= MODAL: PENILAIAN ESAI ======================= -->
+<div class="modal hidden" id="modalScore" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="modal-box wide">
+    <div class="modal-head"><h2 id="sTitle">Penilaian Esai</h2><button class="x" data-close="modalScore" aria-label="Tutup">✕</button></div>
+    <div class="modal-body">
+      <div class="row" style="justify-content:space-between"><div class="tabs" id="sTabs" style="margin:0;border:0"><button data-kind="pre" class="on">Pretest</button><button data-kind="post">Posttest</button></div>
+        <label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="scoreBlind"> Penilaian buta (sembunyikan label pre/post)</label></div>
+      <p class="small muted">Pilih skor 0–4 untuk setiap jawaban berdasarkan poin kunci. Skor tersimpan otomatis di perangkat ini.</p>
+      <div id="sBody"></div>
+    </div>
+    <div class="modal-foot"><button class="btn" data-close="modalScore">Selesai</button></div>
+  </div>
+</div>
+
 <!-- ======================= VIEW: DASBOR GURU ======================= -->
 <section id="viewTeacher" class="hidden" aria-label="Dasbor Guru">
   <div class="wrap">
@@ -466,7 +680,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
         <button class="btn ghost" id="tJson">⬇ Semua Data (JSON)</button>
         <button class="btn ghost" id="tPreview">👁 Coba sebagai Siswa</button>
         <button class="btn warn" id="tLogout">Keluar</button>
-        <input type="file" id="tFile" accept=".json,application/json" multiple="" hidden="">
+        <input type="file" id="tFile" accept=".json,application/json" multiple hidden>
       </div>
     </div>
     <p class="small muted" id="tSrc" style="margin:12px 2px"></p>
@@ -481,8 +695,13 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
         <div class="row"><select id="tKelas" class="f" style="width:auto" aria-label="Filter kelas"></select><input type="text" id="tCari" placeholder="Cari nama…" style="width:200px" aria-label="Cari nama"></div>
       </div>
       <div class="table-scroll" style="max-height:540px;margin-top:12px"><table class="data" id="tTable">
-        <thead><tr><th>No</th><th class="l">Nama</th><th>Kelas</th><th>Absen</th><th>SB 1</th><th>SB 2</th><th>SB 3</th><th>SB 4</th><th>Selesai</th><th>Miskonsepsi</th><th>Aktif terakhir</th><th>Sumber</th><th></th></tr></thead>
+        <thead><tr><th>No</th><th class="l">Nama</th><th>Kelas</th><th>Absen</th><th>SB 1</th><th>SB 2</th><th>SB 3</th><th>SB 4</th><th>Selesai</th><th>Miskonsepsi</th><th title="Keluar halaman (kali, total lama) · menjawab cepat/coba-coba · keluar saat tes">Keluar · Asal</th><th>Aktif terakhir</th><th>Sumber</th><th></th></tr></thead>
         <tbody></tbody></table></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">🔬 Data Penelitian: Berpikir Kritis &amp; Hasil Belajar Kognitif</h3>
+        <button class="btn sm" id="tResearchCsv">⬇ Ekspor Data Penelitian (CSV)</button></div>
+      <div id="tResearch" style="margin-top:12px"></div>
     </div>
     <details class="card settings" id="tSettings" style="margin-top:16px">
       <summary><h3 style="margin:0">⚙️ Pengaturan &amp; Distribusi</h3></summary>
@@ -506,7 +725,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
           <li>Unduh <b>File HTML untuk Siswa</b> (bagian berikutnya) agar URL ikut tertanam, lalu bagikan file itu ke siswa.</li>
         </ol>
         <div class="row" style="justify-content:space-between"><b class="small">Kode Apps Script</b><button class="btn ghost sm" id="tCopyCode">📋 Salin Kode</button></div>
-        <textarea class="code" id="tCode" readonly=""></textarea>
+        <textarea class="code" id="tCode" readonly></textarea>
         <div class="row2" style="grid-template-columns:2fr 1fr;margin-top:6px">
           <div><label class="f" for="tCloudUrl">URL Aplikasi Web (…/exec)</label><input type="url" id="tCloudUrl" placeholder="https://script.google.com/macros/s/…/exec"></div>
           <div><label class="f" for="tCloudKey">Kunci guru</label><input type="password" id="tCloudKey" placeholder="sama dengan KUNCI_GURU"></div>
@@ -518,7 +737,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
         <p class="small">Unduh salinan media ini untuk dibagikan. Nama kelas akan terisi otomatis di layar login, PIN guru ikut terkunci, dan URL Google Sheets (jika ada) ikut tertanam sehingga jawaban siswa terkirim otomatis.</p>
         <div class="row2" style="grid-template-columns:1fr auto;align-items:end">
           <div><label class="f" for="tClassName">Nama kelas (opsional)</label><input type="text" id="tClassName" placeholder="mis. XI MIPA 2"></div>
-          <label class="small" style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><input type="checkbox" id="tIncludeCloud" checked=""> Sertakan URL Google Sheets</label>
+          <label class="small" style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><input type="checkbox" id="tIncludeCloud" checked> Sertakan URL Google Sheets</label>
         </div>
         <button class="btn" id="tDownloadHtml" style="margin-top:8px">⬇ Unduh File HTML untuk Siswa</button>
       </div>
@@ -531,6 +750,17 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
           <div><label class="f" for="aiKey">API key</label><input type="password" id="aiKey"></div>
         </div>
         <div class="row" style="margin-top:10px"><button class="btn sm" id="btnSaveAI">Simpan</button><button class="btn ghost sm" id="btnClearAI">Hapus &amp; Gunakan AI Lokal</button><span class="small muted" id="aiStatus"></span></div>
+      </div>
+      <div class="set-sec">
+        <h4>🔬 Pengaturan Tes Penelitian</h4>
+        <p class="small">Kode dibagikan secara lisan di kelas saat tes dimulai. Kosongkan kode jika tes boleh dibuka tanpa kode. Pengaturan ini ikut tertanam saat mengunduh File HTML untuk Siswa.</p>
+        <div class="row2" style="grid-template-columns:1fr 1fr">
+          <div><label class="f" for="tPreCode">Kode pretest</label><input type="text" id="tPreCode" placeholder="mis. AWAL24" style="text-transform:uppercase"></div>
+          <div><label class="f" for="tPostCode">Kode posttest</label><input type="text" id="tPostCode" placeholder="mis. AKHIR24" style="text-transform:uppercase"></div>
+        </div>
+        <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="tLockPre"> Wajib mengerjakan pretest sebelum membuka Sub-Bab 1</label>
+        <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="tShowTests" checked> Tampilkan menu Tes Penelitian kepada siswa</label>
+        <div class="row" style="margin-top:10px"><button class="btn sm" id="tTestSave">Simpan Pengaturan Tes</button><span class="small muted" id="tTestMsg"></span></div>
       </div>
       <div class="set-sec">
         <h4>🗑 Data di Perangkat Ini</h4>
@@ -580,14 +810,16 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
         </ul>
       </div>
       <div id="tabGuide" class="hidden">
-        <h3>Alur 5 Langkah Inquiry-Based Learning</h3>
+        <h3>Alur 6 Sintaks Pembelajaran Inkuiri (Sanjaya)</h3>
         <ol>
-          <li><b>Orientasi Masalah</b> — amati fenomena, lalu tulis pertanyaan penyelidikanmu sendiri.</li>
-          <li><b>Hipotesis</b> — susun dugaan sementara yang bisa diuji beserta alasannya.</li>
-          <li><b>Investigasi &amp; Simulasi</b> — jalankan simulasi, ubah variabel, dan catat data dari grafik serta tabel.</li>
-          <li><b>Analisis &amp; Penalaran</b> — jawab pertanyaan analisis berdasarkan data; AI memberikan umpan balik bertahap.</li>
-          <li><b>Kesimpulan</b> — rumuskan kesimpulan, bandingkan dengan hipotesis awal, lalu validasi.</li>
+          <li><b>Orientasi</b> — kenali topik dan tujuan, pahami 6 langkah penyelidikan beserta tujuannya, temukan alasan materi ini penting, dan jawab apersepsi.</li>
+          <li><b>Merumuskan Masalah</b> — amati fenomena, lalu tulis pertanyaan penyelidikanmu sendiri.</li>
+          <li><b>Merumuskan Hipotesis</b> — susun dugaan sementara yang bisa diuji beserta alasannya.</li>
+          <li><b>Mengumpulkan Data</b> — jalankan simulasi, ubah variabel, dan catat data dari grafik serta tabel.</li>
+          <li><b>Menguji Hipotesis</b> — jawab pertanyaan analisis berdasarkan data, lalu putuskan apakah hipotesismu terbukti.</li>
+          <li><b>Merumuskan Kesimpulan</b> — rumuskan kesimpulan yang menjawab pertanyaan penyelidikan, lalu validasi.</li>
         </ol>
+        <p class="small muted">Setiap aktivitas diberi label indikator berpikir kritis Facione (interpretasi, analisis, evaluasi, inferensi, eksplanasi, regulasi diri).</p>
         <h3>Cara Kerja Umpan Balik AI</h3>
         <p>AI tidak langsung memberi jawaban. AI mengajukan pertanyaan pemantik (gaya Sokratik) dari datamu sendiri, dengan tiga tingkat bantuan:</p>
         <ul>
@@ -595,7 +827,8 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
           <li><b style="color:var(--l2)">Level 2 · Terarah Data</b> — menunjuk data spesifik dari simulasimu.</li>
           <li><b style="color:var(--l3)">Level 3 · Scaffolding Intensif</b> — langkah penalaran terperinci dan kasus pembanding.</li>
         </ul>
-        <p>Level bantuan naik otomatis jika kamu masih mengalami kesulitan setelah beberapa percobaan. Langkah berikutnya terbuka setelah tugas di langkah sebelumnya selesai.</p>
+        <p>Level bantuan naik otomatis jika kamu masih mengalami kesulitan setelah beberapa percobaan. Sintaks berikutnya terbuka setelah tugas di sintaks sebelumnya selesai.</p>
+        <p><b>Catatan aktivitas.</b> Aktivitas belajarmu di media, termasuk berpindah tab atau aplikasi, tercatat untuk guru. Pada soal pilihan ganda, tuliskan alasan singkatmu; pilihan yang sudah dicoba dan keliru akan dicoret, dan kamu perlu membaca petunjuk AI beberapa detik sebelum mencoba lagi.</p>
       </div>
     </div>
     <div class="modal-foot"><button class="btn" data-close="modalCP">Mengerti</button></div>
@@ -620,7 +853,7 @@ table.data td.wrap,table.data th.wrap{white-space:normal;text-align:left;min-wid
    KONFIGURASI TERTANAM — diisi otomatis saat guru mengunduh
    "File HTML untuk Siswa" dari Dasbor Guru. Jangan ubah format barisnya.
    ===================================================================== */
-const EMBED_CONFIG = {"cloudUrl":"https://script.google.com/macros/s/AKfycbx3bQayFqxkTX8tJ9pwavXxx3hH_TySwtT-TH0px9Oi1Ms6WKybgRSFpMqolHnSSdTXSQ/exec","className":"XI MIPA 1","pinHash":"806013f9"};
+const EMBED_CONFIG = {"cloudUrl":"","className":"","pinHash":"","preHash":"","postHash":"","lockPre":false,"showTests":true};
 /* Salinan asli dokumen (sebelum dirender) untuk membuat file siswa */
 const PRISTINE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 /* =====================================================================
@@ -643,7 +876,7 @@ function toast(msg) {
 /* =====================================================================
    DATA KONTEN
    ===================================================================== */
-const IBL_STEPS = ['Orientasi Masalah', 'Hipotesis', 'Investigasi & Simulasi', 'Analisis & Penalaran', 'Kesimpulan'];
+const IBL_STEPS = ['Orientasi', 'Merumuskan Masalah', 'Merumuskan Hipotesis', 'Mengumpulkan Data', 'Menguji Hipotesis', 'Merumuskan Kesimpulan'];
 const STEP_KEYS = ['orientasi', 'hipotesis', 'investigasi', 'analisis', 'kesimpulan'];
 const SUBBABS = [
   { id: 1, tp: 'TP 1', title: 'Kesetimbangan Dinamis dalam Sistem Tertutup', icon: '⇌', ready: true,
@@ -707,17 +940,22 @@ function defaultSB(id) {
 }
 function defaultStore() {
   return { completed: { 1: false, 2: false, 3: false, 4: false }, sb1: defaultSB(1), sb2: defaultSB(2), sb3: defaultSB(3), sb4: defaultSB(4),
-    meta: { created: Date.now(), updated: 0, syncedAt: 0, completedAt: {} } };
+    meta: { created: Date.now(), updated: 0, syncedAt: 0, completedAt: {} }, tests: {}, stepsV6: true, monitor: { exits: [], fast: [], fs: [] } };
 }
 function mergeStore(d) {
   const b = defaultStore();
   if (!d) return b;
-  const out = { completed: Object.assign({}, b.completed, d.completed || {}),
+  const out = { completed: Object.assign({}, b.completed, d.completed || {}), tests: d.tests || {}, monitor: Object.assign({ exits: [], fast: [], fs: [] }, d.monitor || {}),
     meta: Object.assign({}, b.meta, d.meta || {}, { completedAt: Object.assign({}, (d.meta || {}).completedAt || {}) }) };
   [1, 2, 3, 4].forEach(i => {
     const k = 'sb' + i, s = d[k] || {};
     out[k] = Object.assign({}, b[k], s, { hipotesis: Object.assign({}, b[k].hipotesis, s.hipotesis || {}) });
+    // Migrasi dari 5 langkah ke 6 sintaks Sanjaya: geser satu langkah (Orientasi baru di depan)
+    if (!d.stepsV6 && (out[k].maxStep > 1 || out[k].orientasi || out.completed[i])) {
+      out[k].step = Math.min(6, (out[k].step || 1) + 1); out[k].maxStep = out.completed[i] ? 6 : Math.min(6, (out[k].maxStep || 1) + 1);
+    }
   });
+  out.stepsV6 = true;
   return out;
 }
 /** Muat data milik siswa tertentu (data versi lama tanpa login dimigrasikan ke siswa pertama). */
@@ -727,7 +965,9 @@ function loadStore(id) {
     d = lsGet(STORAGE_KEY, null);
     if (d) lsSet('ibl_kk_migrated_v2', true);
   }
-  return mergeStore(d);
+  const out = mergeStore(d);
+  if (id === '__preview__') [1, 2, 3, 4].forEach(i => { out['sb' + i].maxStep = 6; out['sb' + i].hypTestPass = true; });
+  return out;
 }
 let store = (SESSION && SESSION.role === 'siswa') ? loadStore(SESSION.id) : defaultStore();
 const SB = id => store['sb' + (id || currentSub)];
@@ -1013,7 +1253,7 @@ const LOCAL_EVALUATORS = {
     const d = simData(sim);
     if (t.length < 40) {
       return makeFB(lvl(a), 'BELUM_LENGKAP', 'Kesimpulanmu masih terlalu singkat. Kesimpulan yang baik menjawab pertanyaan penyelidikanmu menggunakan bukti dari data.',
-        'Apa jawaban atas pertanyaan penyelidikan yang kamu tulis di langkah 1?', 'belum', { criteria: crit });
+        'Apa jawaban atas pertanyaan penyelidikan yang kamu tulis di sintaks 2 (Merumuskan Masalah)?', 'belum', { criteria: crit });
     }
     if (mentionsStop(t)) {
       return makeFB(lvl(a, true), 'MK_REAKSI_BERHENTI', `Kesimpulanmu menyiratkan reaksi berhenti. Padahal datamu mencatat ${d.cEv} saat setimbang. Bagaimana kamu menjelaskan hal itu?`,
@@ -1174,10 +1414,12 @@ async function runFeedback(targetEl, key, stepName, studentInput) {
    ROUTING & TAMPILAN (generik untuk 4 sub-bab)
    ===================================================================== */
 let currentSub = 1;
-function showView(id) { ['viewLogin', 'viewHome', 'viewSub', 'viewTeacher'].forEach(v => $('#' + v).classList.toggle('hidden', v !== id)); }
+function showView(id) { ['viewLogin', 'viewHome', 'viewSub', 'viewTeacher', 'viewTest'].forEach(v => $('#' + v).classList.toggle('hidden', v !== id)); if (id !== 'viewSub') { delete document.body.dataset.sb; document.body.classList.remove('compact'); } }
 function route() {
   if (!SESSION) { showLogin(); return; }
   if (SESSION.role === 'guru') { showTeacher(); return; }
+  const tm = (location.hash || '').match(/^#\/tes\/(pre|post)$/);
+  if (tm && testsVisible()) { showTest(tm[1]); return; }
   const m = (location.hash || '').match(/^#\/sub\/([1-4])$/);
   if (m) showSub(+m[1]); else showHome();
 }
@@ -1194,39 +1436,43 @@ function showHome() {
 function subStarted(id) { const s = SB(id); return s.maxStep > 1 || !!s.orientasi; }
 function renderHome() {
   renderUserbar();
+  renderTestCards();
   const done = [1, 2, 3, 4].filter(i => store.completed[i]).length;
   $('#progNum').textContent = done + '/4';
   $('#progBar').style.width = (done / 4 * 100) + '%';
   const running = [1, 2, 3, 4].find(i => !store.completed[i] && subStarted(i));
   $('#progNote').textContent = done === 4
     ? '🎉 Luar biasa! Seluruh sub-bab Kesetimbangan Kimia telah kamu selesaikan.'
-    : running ? `Sub-Bab ${running} sedang berjalan (langkah ${SB(running).maxStep}/5). Progres tersimpan otomatis di perangkat ini.`
+    : running ? `Sub-Bab ${running} sedang berjalan (sintaks ${SB(running).maxStep}/6). Progres tersimpan otomatis di perangkat ini.`
     : (done ? 'Progres tersimpan otomatis. Lanjutkan ke sub-bab berikutnya.' : 'Mulai dari Sub-Bab 1. Progres tersimpan otomatis di perangkat ini.');
   $('#btnContinue').textContent = done === 4 ? '↻ Tinjau Ulang Materi' : (done || running ? '▶ Lanjutkan Belajar' : '▶ Mulai Belajar');
   $('#sbCards').innerHTML = SUBBABS.map(s => {
     const sb = SB(s.id);
     let status, steps = 0;
     if (store.completed[s.id]) { status = '<span class="tag ok">✓ Selesai</span>'; steps = 5; }
-    else if (subStarted(s.id)) { status = `<span class="tag run">● Sedang Berjalan · Langkah ${sb.step}/5</span>`; steps = sb.maxStep - 1; }
+    else if (subStarted(s.id)) { status = `<span class="tag run">● Sedang Berjalan · Sintaks ${sb.step}/6</span>`; steps = sb.maxStep - 1; }
     else status = '<span class="tag">Belum Dimulai</span>';
     const btnLabel = store.completed[s.id] ? 'Tinjau Ulang' : (steps > 0 ? 'Lanjutkan' : 'Mulai');
-    return `<article class="sb-card">
-      <div class="top"><div class="sb-icon" aria-hidden="true">${s.icon}</div>
-        <div><span class="eyebrow">Sub-Bab ${s.id} · ${s.tp}</span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div></div>
+    const col = SB_COLORS[s.id];
+    return `<article class="sb-card ${lockedByPretest() ? 'locked' : ''}" style="--c:${col[0]};--c2:${col[1]}">
+      <div class="sb-band"><div><span class="sb-no">${s.id}</span><small>Sub-Bab ${s.id} · ${s.tp}</small></div><div class="sb-icon" aria-hidden="true">${s.icon}</div></div>
+      <div class="sb-body"><div class="top"><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div>
       <div class="foot">
-        <div>${status}<div class="mini-steps" style="margin-top:6px" aria-label="${steps} dari 5 langkah">${[0, 1, 2, 3, 4].map(i => `<i class="${i < steps ? 'on' : ''}"></i>`).join('')}</div></div>
-        <button class="btn sm" data-open="${s.id}">${btnLabel} →</button>
-      </div></article>`;
+        <div>${status}<div class="mini-steps" style="margin-top:6px" aria-label="${steps} dari 6 sintaks">${[0, 1, 2, 3, 4, 5].map(i => `<i class="${i < steps ? 'on' : ''}"></i>`).join('')}</div></div>
+        ${lockedByPretest() ? '<span class="tag">🔒 Setelah pretest</span>' : `<button class="btn sm" data-open="${s.id}">${btnLabel} →</button>`}
+      </div></div></article>`;
   }).join('');
   $$('#sbCards [data-open]').forEach(b => b.addEventListener('click', () => { location.hash = '#/sub/' + b.dataset.open; }));
 }
 
 function showSub(id) {
+  if (lockedByPretest()) { toast('Kerjakan Pretest terlebih dahulu.'); location.hash = '#/home'; return; }
   stopAll();
   currentSub = id;
   showView('viewSub');
+  document.body.dataset.sb = id;
   const s = SUBBABS[id - 1];
-  $('#subEyebrow').textContent = `Sub-Bab ${id} · ${s.tp}`;
+  $('#subEyebrow').textContent = `Sub-Bab ${id} · ${s.tp}` + (SESSION && SESSION.preview ? ' · 👁 Pratinjau guru' : '');
   $('#subTitle').textContent = s.title;
   $('#selSub').innerHTML = SUBBABS.map(x => `<option value="${x.id}" ${x.id === id ? 'selected' : ''}>${x.id}. ${esc(x.title)}${store.completed[x.id] ? ' ✓' : ''}</option>`).join('');
   $('#btnPrevSub').disabled = id === 1;
@@ -1250,7 +1496,7 @@ function updateFooter() {
   const sb = SB();
   $('#btnPrevStep').disabled = sb.step <= 1;
   const next = $('#btnNextStep');
-  if (sb.step >= 5) {
+  if (sb.step >= 6) {
     const done = store.completed[currentSub];
     if (done && currentSub < 4) { next.textContent = 'Sub-Bab ' + (currentSub + 1) + ' →'; next.onclick = () => { location.hash = '#/sub/' + (currentSub + 1); }; }
     else { next.textContent = 'Menu Utama →'; next.onclick = () => { location.hash = '#/home'; }; }
@@ -1260,12 +1506,12 @@ function updateFooter() {
     next.textContent = 'Lanjut: ' + IBL_STEPS[sb.step] + ' →';
     next.disabled = sb.maxStep <= sb.step;
     next.onclick = () => renderStep(sb.step + 1);
-    $('#stepHint').textContent = next.disabled ? 'Selesaikan tugas pada langkah ini untuk membuka langkah berikutnya.' : 'Langkah berikutnya sudah terbuka.';
+    $('#stepHint').textContent = next.disabled ? 'Selesaikan tugas pada sintaks ini untuk membuka sintaks berikutnya.' : 'Sintaks berikutnya sudah terbuka.';
   }
 }
 function unlock(step) {
   const sb = SB();
-  if (sb.maxStep < step) { sb.maxStep = step; saveStore(); renderStepper(); updateFooter(); toast('🔓 Langkah ' + step + ': ' + IBL_STEPS[step - 1] + ' terbuka'); }
+  if (sb.maxStep < step) { sb.maxStep = step; saveStore(); renderStepper(); updateFooter(); toast('🔓 Sintaks ' + step + ': ' + IBL_STEPS[step - 1] + ' terbuka'); }
 }
 
 /* Render langkah ke-n pada sub-bab aktif */
@@ -1281,7 +1527,9 @@ function renderStep(n) {
 }
 const renderSB1Step = renderStep; // kompatibilitas Tahap 1
 function stepHead(n, lead) {
-  return `<div class="step-head"><span class="eyebrow">Langkah ${n} dari 5</span><h2>${IBL_STEPS[n - 1]}</h2><p class="muted" style="margin:0">${lead}</p></div>`;
+  const kb = typeof STEP_KBK !== 'undefined' ? `<div class="kbk-row">${kbkBadges(STEP_KBK[n])}</div>` : '';
+  const inti = typeof INTI !== 'undefined' && INTI[n] && lead !== 'Kesimpulanmu telah divalidasi.' ? `<div class="inti"><b>👉 Inti tugasmu:</b><span>${INTI[n]}</span></div>` : '';
+  return `<div class="step-head" data-n="${n}"><span class="eyebrow">Sintaks ${n} dari 6</span><h2>${IBL_STEPS[n - 1]}</h2>${kb}<p class="muted" style="margin:0">${lead}</p>${inti}</div>`;
 }
 
 /* ---------- LANGKAH 1: ORIENTASI MASALAH ---------- */
@@ -1313,7 +1561,7 @@ function bottleSVG() {
 }
 function renderS1() {
   const sb = store.sb1;
-  $('#subContent').innerHTML = stepHead(1, 'Amati fenomena berikut dengan cermat, lalu rumuskan pertanyaan yang ingin kamu selidiki.') + `
+  $('#subContent').innerHTML = stepHead(2, 'Amati fenomena berikut dengan cermat, lalu rumuskan pertanyaan yang ingin kamu selidiki.') + `
   <div class="two">
     <div class="card">
       <h3>🥤 Fenomena: Misteri Minuman Bersoda</h3>
@@ -1355,7 +1603,7 @@ function renderS1() {
     e.target.disabled = true;
     const fb = await runFeedback($('#fbOrientasi'), 'orientasi', 'orientasi', { text: ta.value });
     e.target.disabled = false;
-    if (fb.status !== 'belum') unlock(2);
+    if (fb.status !== 'belum') unlock(3);
   });
 }
 
@@ -1372,7 +1620,7 @@ function hypSentence(h) {
 function renderS2() {
   const sb = store.sb1, h = sb.hipotesis;
   const sel = (k) => `<select id="h_${k}" aria-label="${k}"><option value="">— pilih —</option>${HYP_OPTIONS[k].map(o => `<option value="${o[0]}" ${h[k] === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>`;
-  $('#subContent').innerHTML = stepHead(2, 'Susun dugaan sementara yang dapat diuji dengan simulasi. Hipotesis tidak harus benar, tetapi harus dapat dibuktikan atau dibantah oleh data.') + `
+  $('#subContent').innerHTML = stepHead(3, 'Susun dugaan sementara yang dapat diuji dengan simulasi. Hipotesis tidak harus benar, tetapi harus dapat dibuktikan atau dibantah oleh data.') + `
   ${sb.orientasi ? `<div class="callout"><b>Pertanyaan penyelidikanmu:</b> ${esc(sb.orientasi)}</div>` : ''}
   <div class="card">
     <h3>🧪 Kerangka Hipotesis</h3>
@@ -1394,7 +1642,7 @@ function renderS2() {
     e.target.disabled = true;
     const fb = await runFeedback($('#fbHyp'), 'hipotesis', 'hipotesis', { hipotesis: Object.assign({}, h) });
     e.target.disabled = false;
-    if (fb.status === 'tepat') unlock(3);
+    if (fb.status === 'tepat') unlock(4);
   });
 }
 
@@ -1714,8 +1962,9 @@ function getSimState1() {
 function renderS3() {
   const sb = store.sb1;
   if (!sim) sim = newSim();
-  $('#subContent').innerHTML = stepHead(3, 'Uji hipotesismu. Bandingkan wadah tertutup dan wadah terbuka, amati partikel, grafik, dan tabel data.') + `
+  $('#subContent').innerHTML = stepHead(4, 'Uji hipotesismu. Bandingkan wadah tertutup dan wadah terbuka, amati partikel, grafik, dan tabel data.') + `
   <div class="callout small"><b>Hipotesismu:</b> ${hypSentence(sb.hipotesis)}</div>
+  <div class="card task-top"><div class="task-head"><h3>🧭 Langkah Investigasimu</h3><span class="small muted">Ikuti urutan ini. Setiap langkah tercentang otomatis setelah kamu menyelesaikannya.</span></div><ul class="checklist steps" id="taskList"></ul></div>
   <div class="card">
     <div class="controls">
       <div class="ctl-row"><span class="lbl">Jenis wadah</span>
@@ -1765,9 +2014,7 @@ function renderS3() {
   </div>
   <div class="two" style="margin-top:16px">
     <div class="card">
-      <h3>✅ Daftar Tugas Investigasi</h3>
-      <ul class="checklist" id="taskList"></ul>
-      <h3 style="margin-top:16px">⚖️ Perbandingan Hasil</h3>
+      <h3>⚖️ Perbandingan Hasil</h3>
       <div class="compare" id="cmpBox"></div>
     </div>
     <div class="card">
@@ -1819,7 +2066,7 @@ function renderRunPanels() {
       <dt>Setimbang?</dt><dd class="${r.tEq != null ? 'st-eq' : 'st-open'}">${r.tEq != null ? 'Ya, t ≈ ' + fmt(r.tEq, 0) + ' s' : 'Tidak'}</dd></dl>` : '<p class="small muted" style="margin:0">Belum ada data.</p>'}</div>`;
     cb.innerHTML = box('🔒 Tertutup', c) + box('🔓 Terbuka', o);
   }
-  if (c && o && norm(sb.observasi).length >= 20) unlock(4);
+  if (c && o && norm(sb.observasi).length >= 20) unlock(5);
 }
 
 /* ---------- LANGKAH 4: ANALISIS & PENALARAN ---------- */
@@ -1920,7 +2167,7 @@ function makeKesimpulanEval(o) {
   return (sim, inp) => {
     const t = norm(inp.text || ''), a = inp.attempt || 1, crit = o.criteria(inp.text || ''), d = o.data(sim);
     const okCount = crit.filter(c => c.ok).length, core = o.core.every(id => crit.find(c => c.id === id).ok);
-    if (t.length < 40) return makeFB(lvl(a), 'BELUM_LENGKAP', 'Kesimpulanmu masih terlalu singkat. Kesimpulan yang baik menjawab pertanyaan penyelidikanmu dengan bukti dari data.', 'Apa jawaban atas pertanyaan penyelidikan yang kamu tulis di langkah 1?', 'belum', { criteria: crit });
+    if (t.length < 40) return makeFB(lvl(a), 'BELUM_LENGKAP', 'Kesimpulanmu masih terlalu singkat. Kesimpulan yang baik menjawab pertanyaan penyelidikanmu dengan bukti dari data.', 'Apa jawaban atas pertanyaan penyelidikan yang kamu tulis di sintaks 2 (Merumuskan Masalah)?', 'belum', { criteria: crit });
     for (const f of o.misc) { const m = f(stripNeg(t), d); if (m) return makeFB(lvl(a, true), m.tag, m.text, m.next, 'belum', { criteria: crit }); }
     if (!inp.refleksi || norm(inp.refleksiAlasan).length < 10) return makeFB(1, 'BELUM_LENGKAP', 'Isi kesimpulanmu sudah berkembang. Lengkapi juga refleksi: apakah hipotesis awalmu terbukti, dan data apa yang menjadi alasannya?', 'Bagian mana dari hipotesis awalmu yang dibuktikan atau dibantah oleh data?', okCount >= o.min && core ? 'parsial' : 'belum', { criteria: crit });
     if (okCount >= o.min && core) return makeFB(1, 'NONE', o.success(d), o.next, 'tepat', { criteria: crit });
@@ -1936,7 +2183,7 @@ function makeKesimpulanEval(o) {
 /* ---------- Render generik: Orientasi, Hipotesis, Analisis, Kesimpulan ---------- */
 function renderOrientation(cfg) {
   const sb = SB();
-  $('#subContent').innerHTML = stepHead(1, cfg.lead) + cfg.phenomenon + `
+  $('#subContent').innerHTML = stepHead(2, cfg.lead) + cfg.phenomenon + `
   <div class="card">
     <h3>✍️ Tugasmu: Rumuskan Pertanyaan Penyelidikan</h3>
     <p class="muted small">${cfg.hint}</p>
@@ -1955,14 +2202,14 @@ function renderOrientation(cfg) {
     e.target.disabled = true;
     const fb = await runFeedback($('#fbOrientasi'), 'orientasi', 'orientasi', { text: ta.value });
     e.target.disabled = false;
-    if (fb.status !== 'belum') unlock(2);
+    if (fb.status !== 'belum') unlock(3);
   });
 }
 function labelOf(fields, k, v) { const f = (fields[k] || []).find(o => o[0] === v); return f ? f[1] : '…'; }
 function renderHypothesis(cfg) {
   const sb = SB(), h = sb.hipotesis;
   const sel = k => `<select id="h_${k}" aria-label="${k}"><option value="">— pilih —</option>${cfg.fields[k].map(o => `<option value="${o[0]}" ${h[k] === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>`;
-  $('#subContent').innerHTML = stepHead(2, cfg.lead) + `
+  $('#subContent').innerHTML = stepHead(3, cfg.lead) + `
   ${sb.orientasi ? `<div class="callout"><b>Pertanyaan penyelidikanmu:</b> ${esc(sb.orientasi)}</div>` : ''}
   <div class="card">
     <h3>🧪 Kerangka Hipotesis</h3>
@@ -1981,62 +2228,113 @@ function renderHypothesis(cfg) {
     e.target.disabled = true;
     const fb = await runFeedback($('#fbHyp'), 'hipotesis', 'hipotesis', { hipotesis: Object.assign({}, h) });
     e.target.disabled = false;
-    if (fb.status === 'tepat') unlock(3);
+    if (fb.status === 'tepat') unlock(4);
   });
 }
 function qBodyHTML(q, st) {
-  if (q.type === 'mc') return `<div class="opts" role="radiogroup">${q.options.map(o => `<label class="opt ${st.answer === o[0] ? 'sel' : ''}"><input type="radio" name="${q.id}" value="${o[0]}" ${st.answer === o[0] ? 'checked' : ''}><span><b>${o[0].toUpperCase()}.</b> ${o[1]}</span></label>`).join('')}</div>`;
+  if (q.type === 'mc') { const wr = st.wrong || []; return `<div class="opts" role="radiogroup">${q.options.map(o => { const x = wr.indexOf(o[0]) >= 0 && !st.pass; return `<label class="opt ${st.answer === o[0] ? 'sel' : ''} ${x ? 'struck' : ''}" ${x ? 'title="Pilihan ini sudah dicoba dan keliru"' : ''}><input type="radio" name="${q.id}" value="${o[0]}" ${st.answer === o[0] ? 'checked' : ''} ${x ? 'disabled' : ''}><span><b>${o[0].toUpperCase()}.</b> ${o[1]}</span></label>`; }).join('')}</div>
+    <div class="why-row"><label>Alasanmu (wajib): <input type="text" data-why="${q.id}" maxlength="240" value="${esc(st.why || '')}" placeholder="Saya memilih ini karena data …"></label></div>`; }
   if (q.type === 'num') return `<div class="num-grid">${q.fields.map(f => `<label>${f.label}<span class="in"><input type="text" inputmode="decimal" data-num="${f.key}" value="${esc((st.values || {})[f.key] || '')}" placeholder="angka"><span class="small muted">${f.unit || ''}</span></span></label>`).join('')}</div>`;
   if (q.type === 'reco') return q.renderBody(st);
+  if (q.type === 'arg') { const g = st.arg || {};
+    return `<div class="opts" role="radiogroup">${ARG_OPTS.map(o => `<label class="opt ${g.stance === o[0] ? 'sel' : ''}"><input type="radio" name="arg_${q.id}" value="${o[0]}" ${g.stance === o[0] ? 'checked' : ''}><span>${o[1]}</span></label>`).join('')}</div>
+      <textarea data-argtext="${q.id}" maxlength="900" style="margin:0 0 12px" placeholder="Alasan berdasarkan data dan konsep…">${esc(g.text || '')}</textarea>`; }
+  if (q.type === 'cer') { const c = st.cer || {};
+    return `<div class="cer-grid"><label>Klaim <span class="small muted" style="font-weight:400">(jawabanmu dalam satu kalimat)</span><textarea data-cer="claim" maxlength="300">${esc(c.claim || '')}</textarea></label>
+      <label>Bukti <span class="small muted" style="font-weight:400">(data/angka dari simulasimu)</span><textarea data-cer="evidence" maxlength="600">${esc(c.evidence || '')}</textarea></label>
+      <label>Penalaran <span class="small muted" style="font-weight:400">(konsep yang menghubungkan bukti dengan klaim)</span><textarea data-cer="reasoning" maxlength="600">${esc(c.reasoning || '')}</textarea></label></div>`; }
   return `<textarea id="ta_${q.id}" maxlength="900" style="margin:12px 0" placeholder="${esc(q.placeholder || 'Tulis penjelasanmu…')}">${esc(st.text || '')}</textarea>`;
 }
 function renderAnalysis(QS, lead, summaryHTML) {
   const sb = SB();
-  $('#subContent').innerHTML = stepHead(4, lead) + summaryHTML + `
+  $('#subContent').innerHTML = stepHead(5, lead) + summaryHTML + `
   <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">🧠 Pertanyaan Analisis</h3><span class="tag" id="anProg"></span></div>
-    <div id="qList" style="margin-top:14px"></div></div>`;
-  $('#qList').innerHTML = QS.map((q, i) => {
-    const st = sb.analysis[q.id] || {};
+    <div id="qList" style="margin-top:14px"></div></div>` + hypTestCardHTML();
+  // Bagian A: pemahaman konsep (hasil belajar kognitif) · Bagian B: berpikir kritis
+  const isA = q => q.type === 'mc' || q.type === 'num';
+  const QA = QS.filter(isA), QB = QS.filter(q => !isA(q)), ORD = QA.concat(QB);
+  const lv = q => (QBLOOM[currentSub] || {})[q.id];
+  const card = (q) => {
+    const st = sb.analysis[q.id] || {}, i = ORD.indexOf(q);
+    const badge = isA(q) ? (lv(q) ? `<div class="kbk-row"><span class="bloom-badge">🎯 ${lv(q)} · ${BLOOM_NAME[lv(q)]}</span></div>` : '') : (q.kbk ? `<div class="kbk-row">${kbkBadges(q.kbk)}</div>` : '');
     return `<div class="q-card ${st.pass ? 'pass' : ''}" id="card_${q.id}">
-      <div class="q-head"><div style="display:flex;gap:10px"><span class="q-num">${st.pass ? '✓' : i + 1}</span><div>${q.prompt}</div></div></div>
+      <div class="q-head"><div style="display:flex;gap:10px"><span class="q-num">${st.pass ? '✓' : i + 1}</span><div>${badge}${q.prompt}</div></div></div>
       ${qBodyHTML(q, st)}
+      <div class="conf-row" role="radiogroup" aria-label="Tingkat keyakinan"><span class="small muted">Seberapa yakin kamu dengan jawabanmu?</span>${CONF_LABELS.map((c, k) => `<label class="${st.conf === k + 1 ? 'sel' : ''}"><input type="radio" name="conf_${q.id}" value="${k + 1}" ${st.conf === k + 1 ? 'checked' : ''}>${k + 1} · ${c}</label>`).join('')}</div>
       <div class="row"><button class="btn sm" data-check="${q.id}">🤖 Periksa dengan AI</button><span class="small muted">Percobaan: <span id="att_${q.id}">${sb.attempts[q.id] || 0}</span></span></div>
       <div id="fb_${q.id}">${feedbackHTML(sb.feedbackLog[q.id])}</div></div>`;
-  }).join('');
+  };
+  $('#qList').innerHTML = `<div class="q-part a"><div class="q-part-head"><h4>Bagian A · Pemahaman Konsep</h4><span class="small muted">${QA.length} soal pilihan ganda dan hitungan untuk mengecek penguasaan konsep (hasil belajar kognitif).</span></div>${QA.map(card).join('')}</div>
+    <div class="q-part b"><div class="q-part-head"><h4>Bagian B · Berpikir Kritis</h4><span class="small muted">${QB.length} soal menilai argumen, menjelaskan dengan data, dan menyusun Klaim–Bukti–Penalaran.</span></div>${QB.map(card).join('')}</div>`;
   const upd = (q, patch) => { sb.analysis[q.id] = Object.assign(sb.analysis[q.id] || {}, patch); saveStore(); };
   QS.forEach(q => {
     const card = $('#card_' + q.id);
-    if (q.type === 'mc') $$(`input[name=${q.id}]`, card).forEach(r => r.addEventListener('change', () => { upd(q, { answer: r.value }); $$('.opt', card).forEach(l => l.classList.toggle('sel', l.querySelector('input').checked)); }));
+    card.addEventListener('input', () => { if (!(sb.analysis[q.id] || {}).t0) upd(q, { t0: Date.now() }); }, true);
+    card.addEventListener('change', () => { if (!(sb.analysis[q.id] || {}).t0) upd(q, { t0: Date.now() }); }, true);
+    if (q.type === 'mc') { $$(`input[name=${q.id}]`, card).forEach(r => r.addEventListener('change', () => { upd(q, { answer: r.value }); $$('.opt', card).forEach(l => l.classList.toggle('sel', l.querySelector('input').checked)); }));
+      $('[data-why]', card).addEventListener('input', e => upd(q, { why: e.target.value })); }
     else if (q.type === 'num') $$('[data-num]', card).forEach(inp => inp.addEventListener('input', () => { const st = sb.analysis[q.id] || {}; upd(q, { values: Object.assign({}, st.values, { [inp.dataset.num]: inp.value }) }); }));
     else if (q.type === 'reco') q.bind(card, patch => { const st = sb.analysis[q.id] || {}; upd(q, { reco: Object.assign({}, st.reco, patch) }); });
+    else if (q.type === 'arg') {
+      $$(`input[name=arg_${q.id}]`, card).forEach(r => r.addEventListener('change', () => { const st = sb.analysis[q.id] || {}; upd(q, { arg: Object.assign({}, st.arg, { stance: r.value }) }); $$(`input[name=arg_${q.id}]`, card).forEach(o => o.closest('.opt').classList.toggle('sel', o.checked)); }));
+      $('[data-argtext]', card).addEventListener('input', e => { const st = sb.analysis[q.id] || {}; upd(q, { arg: Object.assign({}, st.arg, { text: e.target.value }) }); });
+    } else if (q.type === 'cer') $$('[data-cer]', card).forEach(ta => ta.addEventListener('input', () => { const st = sb.analysis[q.id] || {}; upd(q, { cer: Object.assign({}, st.cer, { [ta.dataset.cer]: ta.value }) }); }));
     else $('#ta_' + q.id).addEventListener('input', e => upd(q, { text: e.target.value }));
+    $$(`input[name=conf_${q.id}]`, card).forEach(r => r.addEventListener('change', () => { upd(q, { conf: +r.value }); $$(`input[name=conf_${q.id}]`, card).forEach(o => o.closest('label').classList.toggle('sel', o.checked)); }));
   });
   $$('[data-check]').forEach(b => b.addEventListener('click', async () => {
     const q = QS.find(x => x.id === b.dataset.check), st = sb.analysis[q.id] || {};
+    if (st.cd && st.cd > Date.now()) { startCooldown(b, st.cd); return; }
+    if (q.type === 'mc' && st.answer && norm(st.why || '').length < 10) { toast('Tuliskan dulu alasan singkatmu: data apa yang membuatmu memilih jawaban itu?'); const w = $(`#card_${q.id} [data-why]`); if (w) { w.focus(); w.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; }
+    const sig = JSON.stringify([st.answer || '', st.text || '', st.values || {}, st.reco || {}, st.arg || {}, st.cer || {}]);
+    if (sb.attempts[q.id] && st.lastSig === sig && !st.pass) { toast('Jawabanmu belum berubah. Baca petunjuk AI, lalu perbaiki jawabanmu dulu.'); return; }
+    if (!st.conf) { toast('Pilih dulu seberapa yakin kamu dengan jawabanmu.'); $(`#card_${q.id} .conf-row`).scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     b.disabled = true;
-    const fb = await runFeedback($('#fb_' + q.id), q.id, 'analisis', { questionId: q.id, answer: st.answer || '', text: st.text || '', values: st.values || {}, reco: st.reco || {} });
+    const fb = await runFeedback($('#fb_' + q.id), q.id, 'analisis', { questionId: q.id, answer: st.answer || '', text: st.text || '', values: st.values || {}, reco: st.reco || {}, arg: st.arg || {}, cer: st.cer || {} });
+    if (sb.attempts[q.id] === 1) upd(q, { firstOk: fb.status === 'tepat', firstConf: st.conf });
     b.disabled = false;
+    { const now = Date.now(), prev = st.lastAt || st.t0 || now, sec = (now - prev) / 1000, patch = { lastAt: now, lastSig: sig };
+      if (fb.status !== 'tepat' && fb.status !== 'parsial' && sec < FAST_SEC) logFast(q.id, sec);
+      if (fb.status !== 'tepat') {
+        patch.cd = now + COOLDOWN_MS;
+        if (q.type === 'mc' && st.answer) {
+          patch.wrong = Array.from(new Set((st.wrong || []).concat([st.answer]))); patch.answer = '';
+          const inp = $(`#card_${q.id} input[name=${q.id}][value=${st.answer}]`);
+          if (inp) { inp.checked = false; inp.disabled = true; const l = inp.closest('.opt'); l.classList.remove('sel'); l.classList.add('struck'); }
+        }
+      }
+      upd(q, patch);
+      if (patch.cd) startCooldown(b, patch.cd); }
     $('#att_' + q.id).textContent = sb.attempts[q.id];
     // Esai/rekomendasi: lolos jika tepat, atau parsial setelah ≥3 percobaan (scaffolding level 3 sudah diberikan)
-    const pass = fb.status === 'tepat' || ((q.type === 'essay' || q.type === 'reco') && fb.status === 'parsial' && sb.attempts[q.id] >= 3);
+    const pass = fb.status === 'tepat' || (['essay', 'reco', 'arg', 'cer'].indexOf(q.type) >= 0 && fb.status === 'parsial' && sb.attempts[q.id] >= 3);
     upd(q, { pass });
     const card = $('#card_' + q.id);
     card.classList.toggle('pass', pass);
-    card.querySelector('.q-num').textContent = pass ? '✓' : QS.indexOf(q) + 1;
+    card.querySelector('.q-num').textContent = pass ? '✓' : ORD.indexOf(q) + 1;
     updAnalysisProgress(QS);
   }));
+  QS.forEach(q => { const st = sb.analysis[q.id] || {}; if (st.cd && st.cd > Date.now()) startCooldown($(`[data-check="${q.id}"]`), st.cd); });
+  bindHypTest(QS);
   updAnalysisProgress(QS);
 }
+const BLOOM_NAME = { C1: 'Mengingat', C2: 'Memahami', C3: 'Menerapkan', C4: 'Menganalisis', C5: 'Mengevaluasi', C6: 'Mencipta' };
+const QBLOOM = {
+  1: { q1: 'C2', q2: 'C2', q3: 'C4' },
+  2: { q1: 'C3', q2: 'C3', q3: 'C3', q4: 'C3' },
+  3: { q1: 'C3', q2: 'C4', q3: 'C3', q4: 'C4', q5: 'C3' },
+  4: { q1: 'C5', q2: 'C5', q3: 'C2', q5: 'C4' }
+};
 function analysisPassed(q) { const a = SB().analysis[q.id]; return !!(a && a.pass); }
 function updAnalysisProgress(QS) {
-  const n = QS.filter(analysisPassed).length;
-  const el = $('#anProg'); if (el) { el.textContent = `${n}/${QS.length} terjawab`; el.className = 'tag ' + (n === QS.length ? 'ok' : 'run'); }
-  if (n === QS.length) unlock(5);
+  const n = QS.filter(analysisPassed).length, ht = !!SB().hypTestPass;
+  const el = $('#anProg'); if (el) { el.textContent = `${n}/${QS.length} soal · uji hipotesis ${ht ? '✓' : 'belum'}`; el.className = 'tag ' + (n === QS.length && ht ? 'ok' : 'run'); }
+  if (n === QS.length && ht) unlock(6);
 }
 function renderConclusion(cfg) {
   const id = currentSub, sb = SB();
   if (store.completed[id]) { renderCompleted(cfg); return; }
-  $('#subContent').innerHTML = stepHead(5, 'Rumuskan kesimpulan yang menjawab pertanyaan penyelidikanmu, lalu bandingkan dengan hipotesis awal.') + `
+  $('#subContent').innerHTML = stepHead(6, 'Rumuskan kesimpulan yang menjawab pertanyaan penyelidikanmu berdasarkan data dan hasil uji hipotesis.') + `
   <div class="two">
     <div class="card">
       <h3>🔁 Kembali ke Awal Penyelidikan</h3>
@@ -2048,13 +2346,7 @@ function renderConclusion(cfg) {
     <div class="card">
       <h3>✍️ Kesimpulanmu</h3>
       <textarea id="tConc" maxlength="1500" style="min-height:160px" placeholder="${esc(cfg.placeholder)}">${esc(sb.kesimpulan)}</textarea>
-      <label class="f" for="selRef">Refleksi: hipotesis awalku …</label>
-      <select class="f" id="selRef"><option value="">— pilih —</option>
-        <option value="terbukti" ${sb.refleksi === 'terbukti' ? 'selected' : ''}>Terbukti oleh data</option>
-        <option value="sebagian" ${sb.refleksi === 'sebagian' ? 'selected' : ''}>Terbukti sebagian</option>
-        <option value="tidak" ${sb.refleksi === 'tidak' ? 'selected' : ''}>Tidak terbukti (dibantah data)</option></select>
-      <label class="f" for="tRefA">Alasan berdasarkan data</label>
-      <textarea id="tRefA" maxlength="500" style="min-height:70px" placeholder="Karena data menunjukkan …">${esc(sb.refleksiAlasan)}</textarea>
+      <div class="callout small" style="margin-top:12px"><b>Hasil uji hipotesis (sintaks 5):</b> ${sb.refleksi ? esc({ terbukti: 'Terbukti', sebagian: 'Terbukti sebagian', tidak: 'Tidak terbukti' }[sb.refleksi]) + ' — ' + esc(sb.refleksiAlasan) : '<span class="st-open">belum diuji. Kembali ke sintaks 5 dan selesaikan kartu Uji Hipotesis.</span>'}</div>
       <button class="btn acc" id="btnValidate" style="margin-top:10px">✔ Validasi Kesimpulan dengan AI</button>
       <div id="fbConc">${feedbackHTML(sb.feedbackLog.kesimpulan)}</div>
     </div>
@@ -2062,23 +2354,21 @@ function renderConclusion(cfg) {
   const updChips = () => { $('#critChips').innerHTML = cfg.criteria($('#tConc').value).map(c => `<span class="chip-c ${c.ok ? 'on' : ''}">${c.label}</span>`).join(''); };
   updChips();
   $('#tConc').addEventListener('input', e => { sb.kesimpulan = e.target.value; saveStore(); updChips(); });
-  $('#selRef').addEventListener('change', e => { sb.refleksi = e.target.value; saveStore(); });
-  $('#tRefA').addEventListener('input', e => { sb.refleksiAlasan = e.target.value; saveStore(); });
   $('#btnValidate').addEventListener('click', async e => {
     e.target.disabled = true;
     const fb = await runFeedback($('#fbConc'), 'kesimpulan', 'kesimpulan', { text: sb.kesimpulan, refleksi: sb.refleksi, refleksiAlasan: sb.refleksiAlasan });
     e.target.disabled = false;
     if (fb.status === 'tepat') {
       store.completed[id] = true; store.meta.completedAt[id] = Date.now(); saveStore(); syncNow();
-      setTimeout(() => { if (currentSub === id && SB().step === 5) { renderStepper(); renderCompleted(cfg); updateFooter(); } }, 1600);
+      setTimeout(() => { if (currentSub === id && SB().step === 6) { renderStepper(); renderCompleted(cfg); updateFooter(); } }, 1600);
     }
   });
 }
 function renderCompleted(cfg) {
   const id = currentSub, sb = SB();
   const allDone = [1, 2, 3, 4].every(i => store.completed[i]);
-  $('#subContent').innerHTML = stepHead(5, 'Kesimpulanmu telah divalidasi.') + `
-  <div class="success">
+  $('#subContent').innerHTML = stepHead(6, 'Kesimpulanmu telah divalidasi.') + `
+  <div class="success">${Date.now() - ((store.meta.completedAt || {})[id] || 0) < 8000 ? confettiHTML() : ''}
     <div class="big">${allDone ? '🎓' : '🏆'}</div>
     <h2>Sub-Bab ${id} Selesai!</h2>
     <p class="muted" style="max-width:640px;margin:0 auto 14px">${cfg.successText}</p>
@@ -2148,7 +2438,7 @@ function renderS4() {
       <div class="box"><h4>🔒 Tertutup</h4><p class="small" style="margin:0">${d.c ? `${d.cConc}; ${d.cRate}; setimbang ${d.cEq}; ${d.cEv}.` : 'Belum ada data.'}</p></div>
       <div class="box"><h4>🔓 Terbuka</h4><p class="small" style="margin:0">${d.o ? `${d.oRate}; ${d.oConc}.` : 'Belum ada data.'}</p></div>
     </div>
-    <p class="small muted" style="margin:10px 0 0">Ingin data tambahan? Kembali ke langkah 3 kapan saja; jawabanmu di sini tetap tersimpan.</p>
+    <p class="small muted" style="margin:10px 0 0">Ingin data tambahan? Kembali ke sintaks 4 (Mengumpulkan Data) kapan saja; jawabanmu di sini tetap tersimpan.</p>
   </div>`);
 }
 function renderS5() {
@@ -2285,8 +2575,9 @@ function renderS2_2() {
 function renderS2_3() {
   const sb = SB(2);
   if (!sb.runs.log) sb.runs.log = [];
-  $('#subContent').innerHTML = stepHead(3, 'Ubah mol awal, catat beberapa percobaan, lalu temukan rumus mana yang nilainya tetap. Uji juga reaksi heterogen.') + `
+  $('#subContent').innerHTML = stepHead(4, 'Ubah mol awal, catat beberapa percobaan, lalu temukan rumus mana yang nilainya tetap. Uji juga reaksi heterogen.') + `
   <div class="callout small"><b>Hipotesismu:</b> ${hyp2Text(sb.hipotesis)}</div>
+  <div class="card task-top"><div class="task-head"><h3>🧭 Langkah Investigasimu</h3><span class="small muted">Ikuti urutan ini. Setiap langkah tercentang otomatis setelah kamu menyelesaikannya.</span></div><ul class="checklist steps" id="taskList"></ul></div>
   <div class="sim-grid">
     <div class="card">
       <h3>⚗️ Reaksi &amp; Kondisi Awal</h3>
@@ -2320,8 +2611,7 @@ function renderS2_3() {
       <thead><tr><th>#</th><th class="l">Reaksi</th><th class="l">Mol awal</th><th class="l">Konsentrasi setimbang (M)</th><th>Rumus 1</th><th>Rumus 2</th><th>Rumus 3</th><th>K<sub>p</sub></th><th>α</th></tr></thead>
       <tbody></tbody></table></div>
   </div>
-  <div class="two" style="margin-top:16px">
-    <div class="card"><h3>✅ Daftar Tugas Investigasi</h3><ul class="checklist" id="taskList"></ul></div>
+  <div style="margin-top:16px">
     ${obsCardHTML(sb, 'Rumus mana yang nilainya tetap? Apa yang terjadi pada zat padat dan cairan? Gunakan angka dari log.', 'Pada reaksi H₂ + I₂ ⇌ 2HI, percobaan #… dan #… …')}
   </div>`;
   $('#s2Rx').addEventListener('change', e => { s2.rx = e.target.value; buildS2Sliders(); updS2(); });
@@ -2424,7 +2714,7 @@ function s2Tasks() {
     [p.kp, '(Opsional) Amati K<sub>p</sub> dan derajat disosiasi α pada N₂O₄ atau PCl₅'],
     [norm(sb.observasi).length >= 20, 'Tulis catatan pengamatan berbasis data (min. 20 karakter)']
   ]);
-  if (p.hom && p.het && norm(sb.observasi).length >= 20) unlock(4);
+  if (p.hom && p.het && norm(sb.observasi).length >= 20) unlock(5);
 }
 const Q2 = [
   { id: 'q1', type: 'mc', correct: 'b', prompt: 'Berdasarkan log percobaan heterogenmu, bagaimana rumusan K<sub>c</sub> yang benar untuk reaksi <span class="chem">CaCO₃(s) ⇌ CaO(s) + CO₂(g)</span>?',
@@ -2732,7 +3022,7 @@ function s3Tasks() {
     [!!(k.inert || k.katalis), 'Uji <b>pembanding</b>: gas inert pada V tetap atau katalis'],
     [norm(sb.observasi).length >= 20, 'Tulis catatan pengamatan berbasis data (min. 20 karakter)']
   ]);
-  if (k.konsentrasi && k.suhu && k.volume && (k.inert || k.katalis) && norm(sb.observasi).length >= 20) unlock(4);
+  if (k.konsentrasi && k.suhu && k.volume && (k.inert || k.katalis) && norm(sb.observasi).length >= 20) unlock(5);
 }
 function simData3(sim) {
   const log = (((sim && sim.runs) || {}).log) || [];
@@ -2793,8 +3083,9 @@ function renderS3_3() {
   sb.runs.log = sb.runs.log || []; sb.runs.kinds = sb.runs.kinds || {};
   sim3Reset();
   const btn = (k, t) => `<button class="btn ghost" data-p="${k}">${t}</button>`;
-  $('#subContent').innerHTML = stepHead(3, 'Biarkan sistem setimbang, lalu berikan satu gangguan setiap kali. Amati warna, Qc terhadap Kc, laju v₁ dan v₂, serta arah pergeseran.') + `
+  $('#subContent').innerHTML = stepHead(4, 'Biarkan sistem setimbang, lalu berikan satu gangguan setiap kali. Amati warna, Qc terhadap Kc, laju v₁ dan v₂, serta arah pergeseran.') + `
   <div class="callout small"><b>Hipotesismu:</b> ${hyp3Text(sb.hipotesis)}</div>
+  <div class="card task-top"><div class="task-head"><h3>🧭 Langkah Investigasimu</h3><span class="small muted">Ikuti urutan ini. Setiap langkah tercentang otomatis setelah kamu menyelesaikannya.</span></div><ul class="checklist steps" id="taskList"></ul></div>
   <div class="sim-grid">
     <div class="card" style="padding:14px">
       <h3 style="font-size:1rem">🧪 Silinder Berpiston: N₂O₄(g) ⇌ 2NO₂(g) · ΔH = +57 kJ/mol</h3>
@@ -2839,8 +3130,7 @@ function renderS3_3() {
       <thead><tr><th>#</th><th class="l">Gangguan</th><th>Q<sub>c</sub> sesaat vs K<sub>c</sub></th><th>v₁ / v₂ sesaat (M/s)</th><th>[NO₂] sesaat → baru (M)</th><th>K<sub>c</sub> sebelum → sesudah</th><th class="l">Arah pergeseran</th></tr></thead>
       <tbody></tbody></table></div>
   </div>
-  <div class="two" style="margin-top:16px">
-    <div class="card"><h3>✅ Daftar Tugas Investigasi</h3><ul class="checklist" id="taskList"></ul></div>
+  <div style="margin-top:16px">
     ${obsCardHTML(sb, 'Untuk setiap gangguan, catat arah pergeseran beserta buktinya (Qc vs Kc, v₁ vs v₂, warna). Bandingkan dengan hipotesismu.', 'Saat NO₂ ditambah, Qc = … > Kc, v₂ … sehingga …')}
   </div>`;
   $$('[data-p]').forEach(b => b.addEventListener('click', () => perturb3(b.dataset.p)));
@@ -3062,8 +3352,9 @@ function renderS4_2() {
 function renderS4_3() {
   const sb = SB(4);
   sb.runs.log = sb.runs.log || [];
-  $('#subContent').innerHTML = stepHead(3, 'Jelajahi kondisi operasi proses Haber-Bosch dan kesetimbangan hemoglobin–oksigen. Catat setiap kondisi yang kamu uji.') + `
+  $('#subContent').innerHTML = stepHead(4, 'Jelajahi kondisi operasi proses Haber-Bosch dan kesetimbangan hemoglobin–oksigen. Catat setiap kondisi yang kamu uji.') + `
   <div class="callout small"><b>Hipotesismu:</b> ${hyp4Text(sb.hipotesis)}</div>
+  <div class="card task-top"><div class="task-head"><h3>🧭 Langkah Investigasimu</h3><span class="small muted">Ikuti urutan ini. Setiap langkah tercentang otomatis setelah kamu menyelesaikannya.</span></div><ul class="checklist steps" id="taskList"></ul></div>
   <div class="sim-grid">
     <div class="card">
       <h3>🏭 Reaktor Haber-Bosch</h3>
@@ -3105,8 +3396,7 @@ function renderS4_3() {
       <div class="chart-box"><div class="legend"><span style="color:#14213d">Kurva saturasi Hb terhadap pO₂</span></div><canvas id="cvHb" aria-label="Kurva saturasi hemoglobin"></canvas></div>
     </div>
   </div>
-  <div class="two" style="margin-top:16px">
-    <div class="card"><h3>✅ Daftar Tugas Investigasi</h3><ul class="checklist" id="taskList"></ul></div>
+  <div style="margin-top:16px">
     ${obsCardHTML(sb, 'Bandingkan kondisi yang kamu uji: rendemen, laju, biaya, dan risiko. Kondisi mana yang paling seimbang? Apa yang terjadi pada Hb di ketinggian?', 'Pada 250 °C rendemen … tetapi laju …; pada 1000 atm …')}
   </div>`;
   const setSeg = () => $$('#s4Cat button').forEach(b => b.classList.toggle('on', b.dataset.v === s4.cat));
@@ -3183,7 +3473,7 @@ function s4Tasks() {
     [!!sb.runs.hbAdapt, '(Opsional) Naikkan kadar Hb di ketinggian untuk melihat adaptasi tubuh'],
     [norm(sb.observasi).length >= 20, 'Tulis catatan pengamatan berbasis data (min. 20 karakter)']
   ]);
-  if (c1 && c2 && norm(sb.observasi).length >= 20) unlock(4);
+  if (c1 && c2 && norm(sb.observasi).length >= 20) unlock(5);
 }
 const T_OPTS = [200, 250, 300, 350, 400, 450, 500, 550, 600, 700], P_OPTS = [50, 100, 150, 200, 250, 300, 400, 700, 1000];
 const Q4 = [
@@ -3459,18 +3749,18 @@ Object.assign(LOCAL_EVALUATORS, {
 });
 
 const MODULES = {
-  1: { steps: [renderS1, renderS2, renderS3, renderS4, renderS5], simState: () => getSimState1() },
-  2: { steps: [renderS2_1, renderS2_2, renderS2_3,
+  1: { steps: [() => renderApersepsi(1), renderS1, renderS2, renderS3, renderS4, renderS5], simState: () => getSimState1() },
+  2: { steps: [() => renderApersepsi(2), renderS2_1, renderS2_2, renderS2_3,
       () => renderAnalysis(Q2, 'Jawab pertanyaan analisis tentang Kc, Kp, tabel MRS, dan zat heterogen menggunakan log percobaanmu.', s2Summary()),
       () => renderConclusion({ hypText: hyp2Text, criteria: t => critList(CRIT2, t), placeholder: 'Berdasarkan log percobaan, tetapan kesetimbangan Kc …',
         successText: 'Kamu telah menemukan dari data bahwa Kc bernilai tetap pada suhu tetap jika konsentrasi dipangkatkan koefisiennya, zat padat dan cairan murni tidak dimasukkan, serta Kp = Kc(RT)<sup>Δn</sup> dengan Δn hanya untuk zat gas.' })],
     simState: () => ({ runs: SB(2).runs, reaksi_aktif: s2.rx }) },
-  3: { steps: [renderS3_1, renderS3_2, renderS3_3,
+  3: { steps: [() => renderApersepsi(3), renderS3_1, renderS3_2, renderS3_3,
       () => renderAnalysis(Q3, 'Jelaskan arah pergeseran menggunakan Qc–Kc, laju v₁/v₂, dan fase zat dari log gangguanmu.', s3Summary()),
       () => renderConclusion({ hypText: hyp3Text, criteria: t => critList(CRIT3, t), placeholder: 'Jika sistem kesetimbangan diberi gangguan, sistem akan …',
         successText: 'Kamu telah membuktikan prinsip Le Chatelier dengan data: gangguan konsentrasi dan volume mengubah Qc, gangguan suhu mengubah Kc, dan pergeseran berlangsung karena v₁ ≠ v₂ sampai kesetimbangan baru tercapai.' })],
     simState: () => ({ runs: SB(3).runs, kondisi_kini: sim3 ? { T: sim3.T, V: sim3.V, katalis: sim3.cat } : null }) },
-  4: { steps: [renderS4_1, renderS4_2, renderS4_3,
+  4: { steps: [() => renderApersepsi(4), renderS4_1, renderS4_2, renderS4_3,
       () => renderAnalysis(Q4, 'Evaluasi kondisi operasi industri dan kesetimbangan di alam menggunakan data simulasimu.', s4Summary()),
       () => renderConclusion({ hypText: hyp4Text, criteria: t => critList(CRIT4, t), placeholder: 'Kondisi optimum proses Haber-Bosch adalah … karena …',
         successText: 'Kamu telah mengevaluasi kondisi optimum Haber-Bosch sebagai kompromi antara termodinamika, kinetika, ekonomi, dan keselamatan, serta menerapkan prinsip yang sama pada kesetimbangan hemoglobin–oksigen di tubuh.' })],
@@ -3482,7 +3772,7 @@ function s2Summary() {
   return `<div class="card"><h3>📌 Ringkasan Data Percobaanmu</h3>
     <div class="compare"><div class="box"><h4>Reaksi homogen</h4><p class="small" style="margin:0">${d.homTxt}; ${d.ratioTxt}.</p></div>
     <div class="box"><h4>Reaksi heterogen</h4><p class="small" style="margin:0">${d.hetTxt}.</p></div></div>
-    <p class="small muted" style="margin:10px 0 0">Butuh data tambahan? Kembali ke langkah 3 kapan saja; jawabanmu tetap tersimpan.</p></div>`;
+    <p class="small muted" style="margin:10px 0 0">Butuh data tambahan? Kembali ke sintaks 4 (Mengumpulkan Data) kapan saja; jawabanmu tetap tersimpan.</p></div>`;
 }
 function s3Summary() {
   const d = simData3({ runs: SB(3).runs });
@@ -3522,7 +3812,10 @@ function buildReport(profile, st) {
     const analysis = {};
     Object.keys(s.analysis || {}).forEach(q => {
       const a = s.analysis[q] || {};
-      analysis[q] = { answer: a.answer || '', text: cut(a.text, 1200), values: a.values || {}, reco: a.reco ? Object.assign({}, a.reco, { text: cut(a.reco.text, 1200) }) : null, pass: !!a.pass };
+      analysis[q] = { answer: a.answer || '', text: cut(a.text, 1200), values: a.values || {}, reco: a.reco ? Object.assign({}, a.reco, { text: cut(a.reco.text, 1200) }) : null, pass: !!a.pass,
+        arg: a.arg ? { stance: a.arg.stance || '', text: cut(a.arg.text, 900) } : null,
+        cer: a.cer ? { claim: cut(a.cer.claim, 300), evidence: cut(a.cer.evidence, 600), reasoning: cut(a.cer.reasoning, 600) } : null,
+        conf: a.conf || null, firstConf: a.firstConf || null, firstOk: a.firstOk == null ? null : !!a.firstOk };
     });
     const tags = {};
     Object.keys(s.feedbackLog || {}).forEach(k => { const f = s.feedbackLog[k]; if (f) tags[k] = { l: f.scaffolding_level, tag: f.misconception_tag, st: f.status }; });
@@ -3535,7 +3828,14 @@ function buildReport(profile, st) {
   const meta = st.meta || {};
   return { v: 2, id: profile.id, profil: { nama: profile.nama, kelas: profile.kelas, absen: profile.absen },
     updated: meta.updated || 0, completed: Object.assign({}, st.completed), completedAt: meta.completedAt || {},
-    selesai: [1, 2, 3, 4].filter(i => st.completed && st.completed[i]).length, sb };
+    selesai: [1, 2, 3, 4].filter(i => st.completed && st.completed[i]).length, sb, tests: compactTests(st.tests), monitor: monSummary(st.monitor) };
+}
+function compactTests(tt) {
+  const out = {};
+  ['pre', 'post'].forEach(k => { const t = (tt || {})[k]; if (!t) return;
+    const essay = {}; Object.keys(t.essay || {}).forEach(e => { essay[e] = String(t.essay[e] || '').slice(0, 1200); });
+    out[k] = { ans: t.ans || {}, essay, started: t.started || null, submitted: t.submitted || null, dur: t.dur || null }; });
+  return out;
 }
 const myReport = () => buildReport(SESSION, store);
 
@@ -3719,6 +4019,8 @@ async function showTeacher() {
   $('#tCloudUrl').value = SETTINGS.cloudUrl || EMBED_CONFIG.cloudUrl || '';
   $('#tCloudKey').value = SETTINGS.cloudKey || '';
   $('#tClassName').value = SETTINGS.className || EMBED_CONFIG.className || '';
+  $('#tPreCode').value = SETTINGS.preCode || ''; $('#tPostCode').value = SETTINGS.postCode || '';
+  $('#tLockPre').checked = !!rcfg('lockPre'); $('#tShowTests').checked = rcfg('showTests') !== false;
   $('#aiEndpoint').value = SETTINGS.ai.endpoint || ''; $('#aiModel').value = SETTINGS.ai.model || ''; $('#aiKey').value = SETTINGS.ai.apiKey || '';
   $('#aiStatus').textContent = SETTINGS.ai.endpoint && SETTINGS.ai.apiKey ? 'Status: AI eksternal aktif' : 'Status: AI lokal aktif';
   if (effPinHash() === DEFAULT_PIN_HASH) $('#tPinMsg').innerHTML = '⚠ Anda masih memakai PIN bawaan <b>guru123</b>. Segera ganti agar siswa tidak dapat membuka dasbor.';
@@ -3758,7 +4060,7 @@ function studentMkTags(r) { const s = new Set(); [1, 2, 3, 4].forEach(i => ((r.s
 function statusCell(r, i) {
   const s = r.sb[i] || {};
   if (r.completed[i]) return '<span class="tag ok">✓</span>';
-  if (s.maxStep > 1 || s.orientasi) return `<span class="tag run">L${s.maxStep}/5</span>`;
+  if (s.maxStep > 1 || s.orientasi) return `<span class="tag run">S${s.maxStep}/6</span>`;
   return '<span class="muted">–</span>';
 }
 function renderTeacher() {
@@ -3769,7 +4071,8 @@ function renderTeacher() {
   $('#tStats').innerHTML = `<div class="stat"><b>${n}</b><span>siswa${$('#tKelas').value ? ' di kelas ini' : ''}</span></div>
     <div class="stat"><b>${fmt(avg, 1)}/4</b><span>rata-rata sub-bab selesai</span></div>
     <div class="stat"><b>${tuntas}</b><span>siswa tuntas 4/4 sub-bab</span></div>
-    <div class="stat"><b>${aktif}</b><span>aktif dalam 24 jam terakhir</span></div>`;
+    <div class="stat"><b>${aktif}</b><span>aktif dalam 24 jam terakhir</span></div>
+    <div class="stat"><b>${list.filter(r => r.monitor && (r.monitor.exitN >= 3 || r.monitor.fastN >= 3 || r.monitor.testExitN >= 1)).length}</b><span>siswa perlu diperhatikan (sering keluar halaman / menjawab asal)</span></div>`;
   $('#tSubStats').innerHTML = n ? SUBBABS.map(s => {
     const done = list.filter(r => r.completed[s.id]).length, start = list.filter(r => !r.completed[s.id] && ((r.sb[s.id] || {}).maxStep > 1 || (r.sb[s.id] || {}).orientasi)).length;
     return gaugeHTML(`Sub-Bab ${s.id} · ${esc(s.title)}`, `${done} selesai · ${start} berjalan`, done / n * 100, '#3730a3');
@@ -3782,16 +4085,19 @@ function renderTeacher() {
     const mkn = studentMkTags(r).length;
     return `<tr><td>${i + 1}</td><td class="l"><b>${esc(r.profil.nama)}</b></td><td>${esc(r.profil.kelas)}</td><td>${esc(r.profil.absen)}</td>
       ${[1, 2, 3, 4].map(k => `<td>${statusCell(r, k)}</td>`).join('')}<td><b>${r.selesai}/4</b></td>
-      <td>${mkn ? `<span class="mk-chip">${mkn} jenis</span>` : '<span class="muted">–</span>'}</td><td class="small">${timeStr(r.updated)}</td><td class="small muted">${esc(r._src)}</td>
+      <td>${mkn ? `<span class="mk-chip">${mkn} jenis</span>` : '<span class="muted">–</span>'}</td><td>${monCell(r)}</td><td class="small">${timeStr(r.updated)}</td><td class="small muted">${esc(r._src)}</td>
       <td><button class="btn sm" data-detail="${esc(r.id)}">Detail</button></td></tr>`;
-  }).join('') : '<tr><td colspan="13" class="muted">Belum ada data. Siswa dapat mengerjakan di perangkat ini, mengirim berkas jawaban (.json) untuk diimpor, atau terhubung lewat Google Sheets.</td></tr>';
+  }).join('') : '<tr><td colspan="14" class="muted">Belum ada data. Siswa dapat mengerjakan di perangkat ini, mengirim berkas jawaban (.json) untuk diimpor, atau terhubung lewat Google Sheets.</td></tr>';
   $$('[data-detail]').forEach(b => b.addEventListener('click', () => showDetail(b.dataset.detail)));
+  renderResearch(list);
 }
 function ansText(q, a) {
   const none = '<span class="muted">belum dijawab</span>';
   if (!a) return none;
   if (q.type === 'mc') { if (!a.answer) return none; const o = q.options.find(x => x[0] === a.answer); return `<b>${a.answer.toUpperCase()}.</b> ${esc(stripTags(o ? o[1] : ''))}${a.answer === q.correct ? ' <span class="st-eq">(kunci)</span>' : ''}`; }
   if (q.type === 'num') return q.fields.map(f => `${esc(stripTags(f.label))} = <b>${esc((a.values || {})[f.key] || '–')}</b>`).join('; ');
+  if (q.type === 'arg') { const g = a.arg || {}; if (!g.stance) return none; const o = ARG_OPTS.find(x => x[0] === g.stance); return `<b>${esc(o ? o[1] : g.stance)}</b>${g.stance === q.correct ? ' <span class="st-eq">(kunci)</span>' : ''}<br>${esc(g.text || '')}`; }
+  if (q.type === 'cer') { const c = a.cer || {}; if (!c.claim && !c.evidence) return none; return `<b>K:</b> ${esc(c.claim || '–')}<br><b>B:</b> ${esc(c.evidence || '–')}<br><b>P:</b> ${esc(c.reasoning || '–')}`; }
   if (q.type === 'reco') { const r = a.reco || {}; if (!r.T && !r.text) return none; return `<b>${esc(r.T || '–')} °C, ${esc(r.P || '–')} atm, ${r.cat && CATS[r.cat] ? esc(stripTags(CATS[r.cat].label)) : '–'}</b><br>${esc(r.text || '')}`; }
   return a.text ? esc(a.text) : none;
 }
@@ -3802,15 +4108,15 @@ function showDetail(id) {
   detailId = id;
   $('#dTitle').textContent = `${r.profil.nama} · ${r.profil.kelas} · No. ${r.profil.absen}`;
   const refl = { terbukti: 'Terbukti oleh data', sebagian: 'Terbukti sebagian', tidak: 'Tidak terbukti' };
-  $('#dBody').innerHTML = `<p class="small muted" style="margin-top:0">Diperbarui ${timeStr(r.updated)} · Sumber: ${esc(r._src)} · Sub-bab selesai: <b>${r.selesai}/4</b></p>` + SUBBABS.map(S => {
+  $('#dBody').innerHTML = `<p class="small muted" style="margin-top:0">Diperbarui ${timeStr(r.updated)} · Sumber: ${esc(r._src)} · Sub-bab selesai: <b>${r.selesai}/4</b></p>` + researchDetailHTML(r) + monDetailHTML(r) + SUBBABS.map(S => {
     const i = S.id, s = r.sb[i] || {};
-    const status = r.completed[i] ? `✓ Selesai ${timeStr((r.completedAt || {})[i])}` : (s.maxStep > 1 || s.orientasi ? `Sedang berjalan · langkah ${s.maxStep}/5` : 'Belum dimulai');
+    const status = r.completed[i] ? `✓ Selesai ${timeStr((r.completedAt || {})[i])}` : (s.maxStep > 1 || s.orientasi ? `Sedang berjalan · sintaks ${s.maxStep}/6` : 'Belum dimulai');
     const mkc = {}; (s.mkLog || []).forEach(m => { if (String(m.tag).indexOf('MK_') === 0) mkc[m.tag] = (mkc[m.tag] || 0) + 1; });
     const QS = QSETS[i];
     const rows = QS.map((q, k) => {
       const a = (s.analysis || {})[q.id];
-      return `<tr><td>${k + 1}</td><td class="wrap small">${esc(stripTags(q.prompt).slice(0, 140))}${stripTags(q.prompt).length > 140 ? '…' : ''}</td><td class="wrap">${ansText(q, a)}</td>
-        <td>${a && a.pass ? '<span class="tag ok">✓ tuntas</span>' : (a ? '<span class="tag run">belum</span>' : '–')}</td><td>${(s.attempts || {})[q.id] || 0}</td><td class="wrap">${tagHTML((s.tags || {})[q.id])}</td></tr>`;
+      return `<tr><td>${k + 1}${q.kbk ? `<br>${kbkBadges(q.kbk)}` : ''}</td><td class="wrap small">${esc(stripTags(q.prompt).slice(0, 140))}${stripTags(q.prompt).length > 140 ? '…' : ''}</td><td class="wrap">${ansText(q, a)}</td>
+        <td>${a && a.pass ? '<span class="tag ok">✓ tuntas</span>' : (a ? '<span class="tag run">belum</span>' : '–')}${a && a.firstConf ? `<br><span class="small muted">yakin ${a.firstConf}/4</span>` : ''}</td><td>${(s.attempts || {})[q.id] || 0}</td><td class="wrap">${tagHTML((s.tags || {})[q.id])}</td></tr>`;
     }).join('');
     return `<details class="dsec" ${s.maxStep > 1 || r.completed[i] ? 'open' : ''}><summary>Sub-Bab ${i} · ${esc(S.title)} <span class="small muted" style="font-weight:600">— ${status}</span></summary>
       <div class="dgrid">
@@ -3833,13 +4139,14 @@ function showDetail(id) {
 const csvCell = v => '"' + String(v == null ? '' : v).replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
 function exportCSV() {
   const list = filteredList();
-  const st = (r, i) => r.completed[i] ? 'Selesai' : ((r.sb[i] || {}).maxStep > 1 || (r.sb[i] || {}).orientasi ? `Langkah ${(r.sb[i] || {}).maxStep}/5` : 'Belum');
+  const st = (r, i) => r.completed[i] ? 'Selesai' : ((r.sb[i] || {}).maxStep > 1 || (r.sb[i] || {}).orientasi ? `Sintaks ${(r.sb[i] || {}).maxStep}/6` : 'Belum');
   const head = ['Nama', 'Kelas', 'No Absen', 'Diperbarui', 'Sub-Bab Selesai', 'SB1', 'SB2', 'SB3', 'SB4', 'Total Percobaan Jawaban', 'Miskonsepsi Terdeteksi',
-    'Kesimpulan SB1', 'Kesimpulan SB2', 'Kesimpulan SB3', 'Kesimpulan SB4'];
+    'Kesimpulan SB1', 'Kesimpulan SB2', 'Kesimpulan SB3', 'Kesimpulan SB4', 'Keluar Halaman (kali)', 'Total Keluar (detik)', 'Keluar saat Tes (kali)', 'Keluar Layar Penuh saat Tes (kali)', 'Menjawab Cepat/Coba-coba (kali)'];
   const rows = list.map(r => {
     const att = [1, 2, 3, 4].reduce((t, i) => t + Object.values((r.sb[i] || {}).attempts || {}).reduce((a, b) => a + (+b || 0), 0), 0);
     return [r.profil.nama, r.profil.kelas, r.profil.absen, timeStr(r.updated), r.selesai, st(r, 1), st(r, 2), st(r, 3), st(r, 4), att,
-      studentMkTags(r).map(t => MISCONCEPTIONS[t] || t).join(' | '), ...[1, 2, 3, 4].map(i => (r.sb[i] || {}).kesimpulan || '')];
+      studentMkTags(r).map(t => MISCONCEPTIONS[t] || t).join(' | '), ...[1, 2, 3, 4].map(i => (r.sb[i] || {}).kesimpulan || ''),
+      ...(r.monitor ? [r.monitor.exitN, r.monitor.exitSec, r.monitor.testExitN, r.monitor.fsN, r.monitor.fastN] : ['', '', '', '', ''])];
   });
   // Pemisah titik koma (;) agar langsung terbaca rapi di Excel berbahasa Indonesia
   const csv = '﻿' + [head].concat(rows).map(row => row.map(csvCell).join(';')).join('\r\n');
@@ -3900,7 +4207,8 @@ $('#tCloudTest').addEventListener('click', async () => {
 $('#tDownloadHtml').addEventListener('click', () => {
   const cls = $('#tClassName').value.trim();
   SETTINGS.className = cls; saveSettings();
-  const cfg = { cloudUrl: $('#tIncludeCloud').checked ? effCloudUrl() : '', className: cls, pinHash: effPinHash() };
+  const cfg = { cloudUrl: $('#tIncludeCloud').checked ? effCloudUrl() : '', className: cls, pinHash: effPinHash(),
+    preHash: rcfg('preHash') || '', postHash: rcfg('postHash') || '', lockPre: !!rcfg('lockPre'), showTests: rcfg('showTests') !== false };
   const html = PRISTINE_HTML.replace(/const EMBED_CONFIG = \{[^\n]*\};/, 'const EMBED_CONFIG = ' + JSON.stringify(cfg) + ';');
   downloadFile(`kesetimbangan-kimia-siswa${cls ? '-' + slug(cls) : ''}.html`, html, 'text/html;charset=utf-8');
   toast(cfg.cloudUrl ? 'File siswa diunduh, lengkap dengan sinkronisasi Google Sheets.' : 'File siswa diunduh (tanpa sinkronisasi otomatis).');
@@ -3937,6 +4245,898 @@ $('#dDelete').addEventListener('click', () => {
 });
 
 /* =====================================================================
+   PENELITIAN: BERPIKIR KRITIS (FACIONE) & HASIL BELAJAR
+   - Label indikator KBK pada setiap aktivitas
+   - Aktivitas tambahan: Evaluasi Argumen & Klaim–Bukti–Penalaran (CER)
+   - Rating keyakinan (regulasi diri)
+   - Pretest/posttest tanpa bantuan AI + panel penelitian di Dasbor Guru
+   ===================================================================== */
+const FACIONE = {
+  interpretasi: { label: 'Interpretasi', desc: 'Memahami dan mengungkapkan makna data, grafik, atau situasi' },
+  analisis: { label: 'Analisis', desc: 'Mengidentifikasi hubungan antar-pernyataan, data, dan konsep' },
+  evaluasi: { label: 'Evaluasi', desc: 'Menilai kredibilitas klaim dan kekuatan argumen' },
+  inferensi: { label: 'Inferensi', desc: 'Menarik kesimpulan beralasan dan memprediksi akibat' },
+  eksplanasi: { label: 'Eksplanasi', desc: 'Menyatakan dan membenarkan penalaran dengan bukti' },
+  regulasi: { label: 'Regulasi diri', desc: 'Memantau, memeriksa, dan mengoreksi pemikiran sendiri' }
+};
+const KBK_KEYS = Object.keys(FACIONE);
+const STEP_KBK = { 1: [], 2: ['interpretasi'], 3: ['inferensi'], 4: ['interpretasi', 'analisis'], 5: ['analisis', 'evaluasi', 'inferensi', 'regulasi'], 6: ['eksplanasi', 'regulasi'] };
+const kbkBadges = keys => (keys || []).map(k => `<span class="kbk-badge" title="${esc(FACIONE[k].desc)}">🧠 ${FACIONE[k].label}</span>`).join('');
+const CONF_LABELS = ['Menebak', 'Ragu-ragu', 'Cukup yakin', 'Sangat yakin'];
+
+/* ---------- Evaluator generik: Evaluasi Argumen & CER ---------- */
+function evalArg(q, d, inp, a) {
+  const g = inp.arg || {}, t = norm(g.text || '');
+  if (!g.stance) return makeFB(1, 'BELUM_LENGKAP', 'Tentukan dulu penilaianmu terhadap argumen tersebut, lalu tulis alasannya.', 'Data apa yang bisa kamu pakai untuk menguji argumen itu?', 'belum');
+  if (g.stance !== q.correct) { const L = lvl(a, true); return makeFB(L, q.wrongTag, q.wrongL[L - 1](d), 'Bukti apa dari datamu yang mendukung atau membantah argumen itu?', 'belum'); }
+  const concept = q.conceptRx.test(t), data = /\d/.test(t);
+  if (t.length >= 30 && concept && data) return makeFB(1, 'NONE', q.correct_(d), q.deeper, 'tepat');
+  const L = lvl(a);
+  const miss = [!concept ? 'alasan konseptual' : null, !data ? 'bukti angka dari data' : null, t.length < 30 ? 'penjelasan yang lebih lengkap' : null].filter(Boolean);
+  return makeFB(L, data ? 'BELUM_LENGKAP' : 'BELUM_BERBASIS_DATA', [
+    `Penilaianmu sudah tepat. Agar menjadi evaluasi yang kuat, lengkapi dengan ${miss.join(' dan ')}.`,
+    `Penilaianmu sudah tepat. ${!data ? q.hintEvidence(d) : ''} ${!concept ? q.hintConcept : ''}`,
+    `Susun dengan pola: <i>"Argumen tersebut tidak valid karena data menunjukkan … (angka). Hal ini berarti … (konsep), sehingga kesimpulan … tidak didukung."</i> ${q.hintEvidence(d)}`][L - 1],
+    'Bagaimana kamu akan meyakinkan temanmu dengan data?', 'parsial');
+}
+function evalCER(q, d, inp, a) {
+  const c = inp.cer || {}, cl = norm(c.claim || ''), ev = norm(c.evidence || ''), rs = norm(c.reasoning || '');
+  if (cl.length < 3 || ev.length < 5 || rs.length < 5) return makeFB(1, 'BELUM_LENGKAP', 'Isi ketiga bagian: <b>Klaim</b> (jawabanmu), <b>Bukti</b> (data dari simulasi), dan <b>Penalaran</b> (konsep yang menghubungkan bukti dengan klaim).', 'Apa jawaban singkatmu atas pertanyaan itu?', 'belum');
+  if (q.claimWrong && q.claimWrong.test(cl) && !q.claimAll.every(rx => rx.test(cl))) { const L = lvl(a, true); return makeFB(L, q.wrongTag, q.wrongL[L - 1](d), 'Apakah klaimmu sesuai dengan data yang kamu tulis sebagai bukti?', 'belum'); }
+  const okClaim = q.claimAll.every(rx => rx.test(cl)), okEv = /\d/.test(ev) && q.evidenceRx.test(ev), okRs = q.reasonAll.every(rx => rx.test(rs));
+  if (okClaim && okEv && okRs) return makeFB(1, 'NONE', q.correct_(d), q.deeper, 'tepat');
+  const parts = [[okClaim, 'Klaim', q.hints.claim], [okEv, 'Bukti', q.hints.evidence], [okRs, 'Penalaran', q.hints.reasoning]].filter(p => !p[0]);
+  const L = lvl(a);
+  return makeFB(L, okEv ? 'BELUM_LENGKAP' : 'BELUM_BERBASIS_DATA', [
+    `Bagian yang perlu diperkuat: ${parts.map(p => '<b>' + p[1] + '</b>').join(', ')}. Periksa kembali apakah ketiganya saling mendukung.`,
+    parts.map(p => `<b>${p[1]}:</b> ${p[2](d)}`).join('<br>'),
+    `<b>Klaim</b> menjawab pertanyaan dalam satu kalimat. <b>Bukti</b> memuat angka dari simulasimu. <b>Penalaran</b> menjelaskan konsep yang membuat bukti itu mendukung klaim.<br>` + parts.map(p => `• ${p[1]}: ${p[2](d)}`).join('<br>')][L - 1],
+    'Apakah buktimu benar-benar mendukung klaim, atau hanya berhubungan?', okClaim ? 'parsial' : 'belum');
+}
+const ARG_OPTS = [['valid', 'Argumen tersebut valid'], ['sebagian', 'Valid sebagian'], ['tidak', 'Argumen tersebut tidak valid']];
+
+/* ---------- Aktivitas KBK tambahan per sub-bab ---------- */
+const KBK_EXTRA = {
+  1: [
+    { id: 'a1', type: 'arg', kbk: ['evaluasi'], correct: 'tidak', wrongTag: 'MK_REAKSI_BERHENTI',
+      prompt: '<b>Evaluasi argumen.</b> Raka berpendapat: <i>“Warna gas di wadah tertutup sudah tidak berubah lagi. Artinya, tidak ada lagi molekul N₂O₄ yang terurai.”</i> Nilailah argumen Raka berdasarkan data simulasimu.',
+      conceptRx: /((masih|tetap|terus)[^.]{0,30}(terurai|bereaksi|berlangsung|terjadi))|v1 ?= ?v2|(laju[^.]{0,40}sama)|dinamis|tidak berhenti/,
+      hintEvidence: d => `Kutip data: ${d.cEv}, atau ${d.cRate}.`, hintConcept: 'Jelaskan arti warna yang tetap: tidak ada reaksi, atau dua reaksi berlawanan dengan laju sama?',
+      wrongL: [d => 'Apakah warna yang tetap pasti berarti tidak ada reaksi? Amati lagi panel partikel di akhir simulasi.', d => `Penghitung mencatat ${d.cEv}. Apakah itu sesuai dengan argumen Raka?`, d => `Warna ditentukan oleh [NO₂]. [NO₂] dapat tetap jika NO₂ terbentuk dan terurai sama cepat (${d.cRate}). Apakah kesimpulan Raka didukung data?`],
+      correct_: d => `Tepat: argumen Raka tidak valid. Warna tetap karena laju penguraian dan pembentukan sama (${d.cRate}), bukan karena reaksi berhenti.`,
+      deeper: 'Pengamatan makroskopis apa lagi yang bisa menyesatkan kita dalam menilai keadaan mikroskopis?' },
+    { id: 'c1', type: 'cer', kbk: ['inferensi', 'eksplanasi'], wrongTag: 'MK_SISTEM_TERBUKA',
+      prompt: '<b>Klaim–Bukti–Penalaran.</b> Apakah sistem di wadah <b>terbuka</b> dapat mencapai kesetimbangan?',
+      claimAll: [/(tidak|tak|belum)[^.]{0,30}(dapat|bisa|akan|mencapai|setimbang)|tidak setimbang/], claimWrong: /^(ya|iya|bisa|dapat)\b/,
+      evidenceRx: /(v1|v2|laju|konsentrasi|no2|n2o4|partikel|lolos|keluar)/, reasonAll: [/(keluar|lolos|lepas|terbuka|tertutup)/],
+      hints: { claim: () => 'Jawab pertanyaannya secara langsung: dapat atau tidak?', evidence: d => `Kutip angka dari wadah terbuka: ${d.oRate}; ${d.oConc}.`, reasoning: () => 'Mengapa zat yang keluar membuat v₁ dan v₂ tidak pernah sama?' },
+      wrongL: [d => 'Bandingkan grafik wadah terbuka dan tertutup. Apakah v₁ dan v₂ di wadah terbuka pernah berimpit lama?', d => `Datamu: ${d.oRate}. Apakah itu ciri kesetimbangan?`, d => `Syarat setimbang: v₁ = v₂ dan konsentrasi tetap. Pada wadah terbuka, ${d.oConc}. Apakah syarat itu terpenuhi?`],
+      correct_: d => `Klaim, bukti, dan penalaranmu saling mendukung. Datamu: ${d.oRate}.`, deeper: 'Sistem apa di sekitarmu yang terbuka sehingga tidak pernah setimbang?' }
+  ],
+  2: [
+    { id: 'a2', type: 'arg', kbk: ['evaluasi'], correct: 'tidak', wrongTag: 'MK_K_BERUBAH_KONSENTRASI',
+      prompt: '<b>Evaluasi argumen.</b> Sinta berpendapat: <i>“Pada percobaanku, ketika H₂ awal ditambah, [HI] setimbang menjadi lebih besar. Jadi nilai Kc juga pasti bertambah.”</i> Nilailah argumen Sinta berdasarkan log percobaanmu.',
+      conceptRx: /((kc|tetapan|rumus 3)[^.]{0,60}(tetap|sama|konstan|tidak berubah))|(hanya[^.]{0,20}suhu)/,
+      hintEvidence: d => `Kutip data log: ${d.homTxt}.`, hintConcept: 'Bedakan konsentrasi setimbang dengan nilai Kc: mana yang berubah, mana yang tetap?',
+      wrongL: [d => 'Periksa kolom Rumus 3 pada percobaan dengan mol awal berbeda. Apakah nilainya ikut naik?', d => `Datamu: ${d.homTxt}. Apakah Kc bertambah?`, d => '[HI] memang naik, tetapi [H₂] juga berubah. Kc = [HI]²/([H₂][I₂]) menggabungkan semuanya. Hitung dari log: apakah hasilnya berubah?'],
+      correct_: d => `Tepat: argumen Sinta tidak valid. Konsentrasi setimbang berubah, tetapi Kc tetap pada suhu tetap (${d.homTxt}).`,
+      deeper: 'Faktor apa satu-satunya yang dapat mengubah nilai Kc?' },
+    { id: 'c2', type: 'cer', kbk: ['inferensi', 'eksplanasi'], wrongTag: 'MK_FASE_PADAT',
+      prompt: '<b>Klaim–Bukti–Penalaran.</b> Apakah jumlah CaCO₃ di dalam tanur memengaruhi konsentrasi (tekanan) CO₂ saat setimbang?',
+      claimAll: [/(tidak|tak)[^.]{0,30}(memengaruhi|mempengaruhi|berpengaruh|mengubah)/], claimWrong: /^(ya|iya|memengaruhi|mempengaruhi|berpengaruh)/,
+      evidenceRx: /(co2|rumus|kc|tekanan|konsentrasi|caco3)/, reasonAll: [/(padat|\(s\)|konstan|tidak masuk|tidak dimasukkan|tidak diperhitungkan)/],
+      hints: { claim: () => 'Jawab langsung: memengaruhi atau tidak?', evidence: d => `Kutip angka dari log heterogen: ${d.hetTxt}.`, reasoning: () => 'Mengapa zat padat tidak masuk rumus K?' },
+      wrongL: [d => 'Bandingkan dua percobaan CaCO₃ dengan jumlah padatan berbeda. Apakah [CO₂] setimbang berubah?', d => `Datamu: ${d.hetTxt}.`, d => '“Konsentrasi” zat padat ditentukan kerapatannya sendiri, jadi konstan. Kc = [CO₂]. Apakah jumlah CaCO₃ muncul di rumus itu?'],
+      correct_: d => `Klaim, bukti, dan penalaranmu konsisten: ${d.hetTxt}.`, deeper: 'Bagaimana dengan cairan murni seperti H₂O(l) dalam reaksi larutan?' }
+  ],
+  3: [
+    { id: 'a3', type: 'arg', kbk: ['evaluasi'], correct: 'tidak', wrongTag: 'MK_TEKANAN_TOTAL',
+      prompt: '<b>Evaluasi argumen.</b> Dimas berpendapat: <i>“Menambahkan gas argon ke dalam wadah tertutup menaikkan tekanan, jadi kesetimbangan N₂O₄ ⇌ 2NO₂ pasti bergeser ke kiri.”</i> Nilailah argumen Dimas berdasarkan log gangguanmu.',
+      conceptRx: /((konsentrasi|tekanan parsial|qc)[^.]{0,60}(tetap|tidak berubah|sama))|qc ?= ?kc|tidak bergeser/,
+      hintEvidence: d => `Kutip data: ${d.inert}.`, hintConcept: 'Yang menentukan pergeseran: tekanan total, atau konsentrasi (tekanan parsial) zat yang bereaksi?',
+      wrongL: [d => 'Apakah konsentrasi N₂O₄ dan NO₂ berubah ketika argon ditambahkan pada volume tetap?', d => `Datamu: ${d.inert}.`, d => 'Qc = [NO₂]²/[N₂O₄]. Jika jumlah mol dan volume tidak berubah, apakah Qc berubah? Lalu apakah ada alasan untuk bergeser?'],
+      correct_: d => `Tepat: argumen Dimas tidak valid. ${d.inert}.`, deeper: 'Bagaimana jika argon ditambahkan pada tekanan tetap (volume membesar)?' },
+    { id: 'c3', type: 'cer', kbk: ['inferensi', 'eksplanasi'], wrongTag: 'MK_TUKAR_ENDO_EKSO',
+      prompt: '<b>Klaim–Bukti–Penalaran.</b> Ke mana kesetimbangan N₂O₄ ⇌ 2NO₂ (ΔH = +57 kJ) bergeser jika sistem <b>didinginkan</b>, dan apa yang terjadi pada nilai Kc?',
+      claimAll: [/(kiri|n2o4 bertambah)/, /(kc|tetapan|nilai k)[^.]{0,40}(turun|berkurang|mengecil|lebih kecil|menurun)/], claimWrong: /kanan/,
+      evidenceRx: /(kc|warna|no2|n2o4|laju|v1|v2|suhu)/, reasonAll: [/(endoterm|eksoterm|kalor|panas)/],
+      hints: { claim: () => 'Sebutkan dua hal: arah pergeseran dan perubahan Kc.', evidence: d => `Gunakan data suhu dari log-mu, misalnya: ${d.heat}.`, reasoning: () => 'Reaksi ke kanan endoterm. Arah mana yang diuntungkan saat kalor dikurangi?' },
+      wrongL: [d => 'Reaksi ke kanan menyerap kalor. Jika kalor dikurangi, reaksi mana yang diuntungkan?', d => `Bandingkan dengan pemanasan di log-mu: ${d.heat}. Pendinginan adalah kebalikannya.`, d => 'Pemanasan → ke kanan, Kc naik. Maka pendinginan → ke arah sebaliknya, dan Kc …?'],
+      correct_: () => 'Klaim, bukti, dan penalaranmu konsisten: pendinginan menguntungkan arah eksoterm (ke kiri) sehingga Kc mengecil.', deeper: 'Mengapa hanya suhu yang mengubah nilai Kc?' }
+  ],
+  4: [
+    { id: 'a4', type: 'arg', kbk: ['evaluasi'], correct: 'tidak', wrongTag: 'MK_KONDISI_EKSTREM',
+      prompt: '<b>Evaluasi argumen.</b> Seorang manajer berpendapat: <i>“Jalankan reaktor pada 200 °C saja karena rendemen NH₃ paling tinggi. Laju tidak penting, reaktor bisa menunggu.”</i> Nilailah argumen ini berdasarkan data simulasimu.',
+      conceptRx: /(laju|lambat|kinetik|waktu|per jam|hasil per lintasan|produksi)/,
+      hintEvidence: d => `Kutip data: ${d.low}.`, hintConcept: 'Pabrik menjual NH₃ per satuan waktu. Apa akibat laju yang sangat lambat?',
+      wrongL: [d => 'Rendemen kesetimbangan memang tinggi. Berapa lama waktu untuk mencapainya?', d => `Datamu: ${d.low}.`, d => 'Bandingkan hasil per lintasan dan skor kelayakan pada 250 °C dan 450 °C di simulasi. Apakah “reaktor bisa menunggu” masuk akal secara ekonomi?'],
+      correct_: d => `Tepat: argumen manajer tidak valid. ${d.low}.`, deeper: 'Apa yang bisa dilakukan agar suhu dapat lebih rendah tanpa reaksi menjadi terlalu lambat?' },
+    { id: 'c4', type: 'cer', kbk: ['inferensi', 'eksplanasi'], wrongTag: 'MK_KATALIS_GESER',
+      prompt: '<b>Klaim–Bukti–Penalaran.</b> Apakah memasang katalis besi meningkatkan produksi NH₃ pabrik per jam? Apakah katalis mengubah % NH₃ saat setimbang?',
+      claimAll: [/(ya|iya|meningkat|bertambah|naik|lebih banyak)/], claimWrong: /^(tidak|tak)\b/,
+      evidenceRx: /(rendemen|hasil|laju|%|nh3|lintasan)/, reasonAll: [/(laju|cepat|mempercepat|energi aktivasi)/, /((tidak (mengubah|menggeser|menambah|menaikkan))|sama|tetap)/],
+      hints: { claim: () => 'Jawab dua hal: produksi per jam, dan % NH₃ setimbang.', evidence: d => `Kutip data: ${d.cat}.`, reasoning: () => 'Jelaskan bahwa katalis mempercepat v₁ dan v₂ sama besar, sehingga posisi kesetimbangan tidak berubah.' },
+      wrongL: [d => 'Bandingkan gauge “hasil per lintasan” dengan dan tanpa katalis. Apakah sama?', d => `Datamu: ${d.cat}.`, d => 'Katalis tidak mengubah % NH₃ setimbang, tetapi kesetimbangan tercapai jauh lebih cepat. Apa akibatnya bagi NH₃ yang dihasilkan per jam?'],
+      correct_: d => `Klaim, bukti, dan penalaranmu konsisten: ${d.cat}.`, deeper: 'Mengapa katalis memungkinkan pabrik memakai suhu yang lebih rendah?' }
+  ]
+};
+/* Label indikator untuk aktivitas yang sudah ada */
+const KBK_MAP = {
+  1: { q1: ['interpretasi'], q2: ['interpretasi', 'analisis'], q3: ['analisis'], q4: ['eksplanasi'] },
+  2: { q1: ['analisis'], q2: ['analisis'], q3: ['analisis'], q4: ['analisis'], q5: ['eksplanasi'] },
+  3: { q1: ['inferensi'], q2: ['analisis'], q3: ['inferensi'], q4: ['evaluasi'], q5: ['analisis'], q6: ['eksplanasi'] },
+  4: { q1: ['evaluasi'], q2: ['evaluasi'], q3: ['interpretasi'], q4: ['inferensi', 'evaluasi', 'eksplanasi'], q5: ['inferensi'] }
+};
+[[1, SB1_QUESTIONS], [2, Q2], [3, Q3], [4, Q4]].forEach(([i, QS]) => {
+  QS.forEach(q => { if (KBK_MAP[i][q.id]) q.kbk = KBK_MAP[i][q.id]; });
+  KBK_EXTRA[i].forEach(q => {
+    q.evaluate = q.type === 'arg' ? (d, inp, a) => evalArg(q, d, inp, a) : (d, inp, a) => evalCER(q, d, inp, a);
+    const esIdx = QS.findIndex(x => x.type === 'essay' || x.type === 'reco');
+    if (q.type === 'arg' && esIdx >= 0) QS.splice(esIdx, 0, q); else QS.push(q);
+  });
+});
+/* Sub-Bab 1 memakai evaluator khusus; teruskan soal baru ke evaluator generik */
+const _evalSB1 = LOCAL_EVALUATORS['1:analisis'];
+LOCAL_EVALUATORS['1:analisis'] = (sim, inp) => {
+  const q = SB1_QUESTIONS.find(x => x.id === inp.questionId);
+  if (q && q.evaluate) return evalQuestion(q, simData(sim), inp);
+  return _evalSB1(sim, inp);
+};
+
+/* =====================================================================
+   INSTRUMEN TES PENELITIAN (pretest = posttest, instrumen yang sama)
+   ===================================================================== */
+const TEST_HB = [
+  { id: 'h1', tp: 'TP 1', lv: 'C2', a: 1, q: 'Pernyataan yang tepat tentang keadaan kesetimbangan dinamis adalah …',
+    o: ['Reaksi maju dan reaksi balik telah berhenti', 'Laju reaksi maju sama dengan laju reaksi balik dan konsentrasi zat tidak berubah', 'Konsentrasi reaktan selalu sama dengan konsentrasi produk', 'Kesetimbangan hanya dapat terjadi pada sistem terbuka', 'Seluruh reaktan telah habis bereaksi menjadi produk'] },
+  { id: 'h2', tp: 'TP 1', lv: 'C4', a: 2, q: 'Data reaksi A(g) ⇌ 2B(g) dalam wadah tertutup:<table class="data tdata"><tr><th>t (s)</th><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td></tr><tr><th>[A] (M)</th><td>1,00</td><td>0,62</td><td>0,50</td><td>0,50</td><td>0,50</td></tr><tr><th>[B] (M)</th><td>0</td><td>0,76</td><td>1,00</td><td>1,00</td><td>1,00</td></tr></table>Kesetimbangan mulai tercapai pada …',
+    o: ['0 s', '10 s', '20 s', '30 s', '40 s'] },
+  { id: 'h3', tp: 'TP 1', lv: 'C2', a: 3, q: 'Sebotol air ditutup rapat dan disimpan berhari-hari; ketinggian airnya tetap. Penjelasan yang paling tepat adalah …',
+    o: ['Air berhenti menguap karena botol tertutup', 'Uap air di dalam botol telah habis', 'Penguapan berlangsung lebih cepat daripada pengembunan', 'Laju penguapan air sama dengan laju pengembunan uap air', 'Air dan uap air tidak lagi saling berubah wujud'] },
+  { id: 'h4', tp: 'TP 2', lv: 'C3', a: 0, q: 'Rumus K<sub>c</sub> untuk reaksi 2SO₂(g) + O₂(g) ⇌ 2SO₃(g) adalah …',
+    o: ['[SO₃]² / ([SO₂]²[O₂])', '[SO₃] / ([SO₂][O₂])', '[SO₂]²[O₂] / [SO₃]²', '2[SO₃] / (2[SO₂][O₂])', '[SO₃]² / [SO₂]²'] },
+  { id: 'h5', tp: 'TP 2', lv: 'C3', a: 4, q: 'Rumus K<sub>c</sub> untuk reaksi Fe₃O₄(s) + 4H₂(g) ⇌ 3Fe(s) + 4H₂O(g) adalah …',
+    o: ['[Fe]³[H₂O]⁴ / ([Fe₃O₄][H₂]⁴)', '[H₂]⁴ / [H₂O]⁴', '[Fe]³ / [Fe₃O₄]', '[H₂O] / [H₂]', '[H₂O]⁴ / [H₂]⁴'] },
+  { id: 'h6', tp: 'TP 2', lv: 'C3', a: 2, q: 'Sebanyak 2,0 mol PCl₅ dipanaskan dalam wadah 1 L: PCl₅(g) ⇌ PCl₃(g) + Cl₂(g). Saat setimbang tersisa 1,2 mol PCl₅. Nilai K<sub>c</sub> adalah …',
+    o: ['0,32', '0,40', '0,53', '0,67', '1,88'] },
+  { id: 'h7', tp: 'TP 3', lv: 'C3', a: 3, q: 'Untuk reaksi 2NO₂(g) ⇌ N₂O₄(g), hubungan K<sub>p</sub> dan K<sub>c</sub> yang benar adalah …',
+    o: ['K<sub>p</sub> = K<sub>c</sub>', 'K<sub>p</sub> = K<sub>c</sub>(RT)', 'K<sub>p</sub> = K<sub>c</sub>(RT)²', 'K<sub>p</sub> = K<sub>c</sub>(RT)⁻¹', 'K<sub>p</sub> = K<sub>c</sub>(RT)⁻²'] },
+  { id: 'h8', tp: 'TP 3', lv: 'C3', a: 0, q: 'Reaksi N₂(g) + 3H₂(g) ⇌ 2NH₃(g) pada 500 K memiliki K<sub>c</sub> = 0,50. Nilai K<sub>p</sub> (R = 0,082 L·atm·mol⁻¹·K⁻¹) adalah …',
+    o: ['2,97 × 10⁻⁴', '1,22 × 10⁻²', '0,50', '20,5', '840'] },
+  { id: 'h9', tp: 'TP 3', lv: 'C4', a: 1, q: 'Pada reaksi CaCO₃(s) ⇌ CaO(s) + CO₂(g), pernyataan yang benar adalah …',
+    o: ['K<sub>c</sub> = [CaO][CO₂] / [CaCO₃]', 'K<sub>p</sub> = P<sub>CO₂</sub>', 'Menambah CaCO₃ menaikkan tekanan CO₂ saat setimbang', 'Δn reaksi ini adalah +2', 'K<sub>p</sub> = K<sub>c</sub> karena ada zat padat'] },
+  { id: 'h10', tp: 'TP 4', lv: 'C4', a: 4, q: 'Pada proses Kontak, 2SO₂(g) + O₂(g) ⇌ 2SO₃(g), ΔH = −198 kJ. Menurut prinsip Le Chatelier, kondisi yang menghasilkan SO₃ sebanyak-banyaknya adalah …',
+    o: ['suhu dinaikkan dan tekanan diturunkan', 'suhu dinaikkan dan tekanan dinaikkan', 'suhu diturunkan dan tekanan diturunkan', 'ditambah katalis dan volume diperbesar', 'suhu diturunkan dan tekanan dinaikkan'] },
+  { id: 'h11', tp: 'TP 4', lv: 'C4', a: 2, q: 'Pada kesetimbangan H₂(g) + I₂(g) ⇌ 2HI(g), volume wadah diperkecil pada suhu tetap. Yang terjadi adalah …',
+    o: ['bergeser ke kanan karena tekanan naik', 'bergeser ke kiri karena tekanan naik', 'tidak bergeser karena jumlah koefisien gas di kedua ruas sama', 'nilai K<sub>c</sub> bertambah', 'nilai K<sub>c</sub> berkurang'] },
+  { id: 'h12', tp: 'TP 4', lv: 'C3', a: 3, q: 'Larutan kesetimbangan Fe³⁺(aq) + SCN⁻(aq) ⇌ FeSCN²⁺(aq) berwarna merah. Jika ditambahkan larutan KSCN, maka …',
+    o: ['warna memudar karena bergeser ke kiri', 'warna tetap karena K<sub>c</sub> tetap', 'warna makin merah karena K<sub>c</sub> bertambah', 'warna makin merah karena kesetimbangan bergeser ke kanan', 'tidak terjadi perubahan karena K⁺ tidak bereaksi'] },
+  { id: 'h13', tp: 'TP 5', lv: 'C5', a: 1, q: 'Industri amonia memakai suhu sekitar 450 °C walaupun % NH₃ setimbang lebih tinggi pada suhu rendah. Alasan yang paling tepat adalah …',
+    o: ['Pada suhu rendah kesetimbangan bergeser ke kiri', 'Suhu 450 °C merupakan kompromi antara laju reaksi yang memadai dan rendemen yang masih cukup', 'Suhu 450 °C memberi rendemen kesetimbangan tertinggi', 'Katalis besi hanya bekerja di atas 700 °C', 'Reaksi pembentukan amonia bersifat endoterm'] },
+  { id: 'h14', tp: 'TP 5', lv: 'C2', a: 4, q: 'Pada proses Kontak digunakan katalis V₂O₅. Fungsi katalis tersebut adalah …',
+    o: ['menggeser kesetimbangan ke arah SO₃', 'memperbesar nilai K<sub>c</sub>', 'mengubah reaksi menjadi endoterm', 'mengurangi jumlah SO₂ yang bereaksi', 'mempercepat tercapainya kesetimbangan tanpa mengubah jumlah SO₃ saat setimbang'] },
+  { id: 'h15', tp: 'TP 5', lv: 'C4', a: 0, q: 'Terumbu karang tersusun dari CaCO₃: CaCO₃(s) + CO₂(aq) + H₂O(l) ⇌ Ca²⁺(aq) + 2HCO₃⁻(aq). Kenaikan CO₂ terlarut di laut akibat emisi akan …',
+    o: ['menggeser kesetimbangan ke kanan sehingga CaCO₃ karang lebih banyak larut', 'menggeser kesetimbangan ke kiri sehingga karang bertambah', 'tidak berpengaruh karena CaCO₃ berwujud padat', 'mengubah nilai K sehingga karang terlindungi', 'menurunkan kadar HCO₃⁻ di laut'] }
+];
+const RUBRIC = [
+  [0, 'Tidak menjawab atau jawaban tidak relevan'],
+  [1, 'Memuat 1 poin kunci, atau mengandung miskonsepsi'],
+  [2, 'Memuat 2 poin kunci, atau poin benar tetapi tanpa dukungan data/alasan'],
+  [3, 'Memuat 3 poin kunci dengan penalaran cukup runtut'],
+  [4, 'Memuat semua (4) poin kunci, didukung data/perhitungan, penalaran runtut']
+];
+const TEST_KBK = [
+  { id: 'K1', ind: 'interpretasi', q: 'Data reaksi N₂O₄(g) ⇌ 2NO₂(g) dalam wadah tertutup:<table class="data tdata"><tr><th>t (s)</th><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td></tr><tr><th>v₁ maju (M/s)</th><td>0,100</td><td>0,064</td><td>0,051</td><td>0,050</td><td>0,050</td></tr><tr><th>v₂ balik (M/s)</th><td>0</td><td>0,031</td><td>0,048</td><td>0,050</td><td>0,050</td></tr><tr><th>[NO₂] (M)</th><td>0</td><td>0,72</td><td>0,98</td><td>1,00</td><td>1,00</td></tr></table>Tafsirkan data tersebut: apa yang terjadi pada laju reaksi maju dan balik, dan sejak kapan sistem setimbang? Kutip data yang mendukung jawabanmu.',
+    key: ['v₁ menurun dan v₂ meningkat seiring waktu', 'v₁ = v₂ = 0,050 M/s mulai t = 30 s', '[NO₂] tetap 1,00 M sejak t = 30 s (sistem setimbang)', 'Laju tidak nol, sehingga reaksi tetap berlangsung (kesetimbangan dinamis)'] },
+  { id: 'K2', ind: 'analisis', q: 'Tiga percobaan N₂O₄(g) ⇌ 2NO₂(g) pada suhu sama menghasilkan data setimbang:<table class="data tdata"><tr><th>Percobaan</th><td>1</td><td>2</td><td>3</td></tr><tr><th>[N₂O₄] (M)</th><td>0,50</td><td>2,00</td><td>0,125</td></tr><tr><th>[NO₂] (M)</th><td>1,00</td><td>2,00</td><td>0,50</td></tr></table>Siswa A menulis K<sub>c</sub> = [NO₂]/[N₂O₄], sedangkan siswa B menulis K<sub>c</sub> = [NO₂]²/[N₂O₄]. Analisislah rumus mana yang benar dengan menghitung nilainya untuk ketiga percobaan.',
+    key: ['Rumus A menghasilkan 2; 1; 4 (berubah-ubah)', 'Rumus B menghasilkan 2; 2; 2 (tetap)', 'Rumus B benar karena tetapan harus bernilai sama pada suhu tetap', 'Koefisien 2 pada NO₂ menjadi pangkat dalam rumus K<sub>c</sub>'] },
+  { id: 'K3', ind: 'evaluasi', q: 'Andi menyatakan: <i>“Menaikkan tekanan (memperkecil volume) selalu memperbanyak produk pada setiap reaksi kesetimbangan gas.”</i> Evaluasilah pernyataan tersebut menggunakan reaksi (a) N₂ + 3H₂ ⇌ 2NH₃, (b) H₂ + I₂ ⇌ 2HI, dan (c) PCl₅ ⇌ PCl₃ + Cl₂ (semua fase gas).',
+    key: ['(a) produk bertambah karena koefisien gas 4 → 2', '(b) tidak bergeser karena koefisien gas 2 = 2', '(c) produk berkurang karena bergeser ke kiri (koefisien gas 1 < 2)', 'Pernyataan Andi tidak valid; arah bergantung pada jumlah koefisien gas'] },
+  { id: 'K4', ind: 'inferensi', q: 'Tabung berisi campuran kesetimbangan 2NO₂(g) ⇌ N₂O₄(g) (NO₂ cokelat, N₂O₄ tidak berwarna) dimasukkan ke air es dan warnanya memudar. (a) Apakah reaksi pembentukan N₂O₄ endoterm atau eksoterm? (b) Bagaimana nilai K<sub>c</sub> reaksi ini jika suhu dinaikkan? Jelaskan alasanmu.',
+    key: ['Warna memudar berarti NO₂ berkurang, kesetimbangan bergeser ke kanan saat didinginkan', 'Pendinginan menguntungkan arah eksoterm, jadi pembentukan N₂O₄ eksoterm', 'Jika suhu dinaikkan, kesetimbangan bergeser ke kiri (arah endoterm)', 'K<sub>c</sub> = [N₂O₄]/[NO₂]² mengecil ketika suhu dinaikkan'] },
+  { id: 'K5', ind: 'eksplanasi', q: 'Jelaskan mengapa industri amonia memakai suhu ± 450 °C, tekanan ± 200 atm, dan katalis besi, padahal % NH₃ setimbang tertinggi diperoleh pada suhu rendah dan tekanan sangat tinggi. Gunakan konsep kesetimbangan dan laju reaksi.',
+    key: ['Reaksi eksoterm: suhu rendah memberi rendemen tinggi tetapi laju sangat lambat; 450 °C adalah kompromi', 'Tekanan tinggi menggeser ke ruas dengan koefisien gas lebih kecil (NH₃), sehingga rendemen naik', 'Tekanan dibatasi karena biaya energi/peralatan dan risiko keselamatan', 'Katalis mempercepat tercapainya kesetimbangan tanpa menggeser posisinya'] },
+  { id: 'K6', ind: 'regulasi', q: 'Soal: 2,0 mol N₂O₄ dimasukkan ke wadah 2,0 L; derajat disosiasi α = 0,25. Hitung K<sub>c</sub> reaksi N₂O₄(g) ⇌ 2NO₂(g).<br><i>Penyelesaian seorang siswa:</i> N₂O₄ terurai = 0,25 × 2,0 = 0,5 mol; NO₂ terbentuk = 0,5 mol; N₂O₄ sisa = 1,5 mol; K<sub>c</sub> = (0,5)² / 1,5 = 0,17.<br>Anggaplah ini pekerjaanmu sendiri. Periksa kembali setiap langkah, tunjukkan kesalahannya, perbaiki perhitungannya, dan tuliskan apa yang akan kamu lakukan agar tidak mengulang kesalahan yang sama.',
+    key: ['Menemukan kesalahan koefisien: NO₂ terbentuk seharusnya 2 × 0,5 = 1,0 mol', 'Menemukan kesalahan satuan: harus diubah ke konsentrasi (dibagi 2,0 L)', 'Perbaikan benar: [NO₂] = 0,50 M, [N₂O₄] = 0,75 M, K<sub>c</sub> = 0,25/0,75 ≈ 0,33', 'Strategi pengecekan konkret (cek koefisien, satuan, dan kewajaran hasil)'] }
+];
+const HB_N = TEST_HB.length, KBK_MAX = TEST_KBK.length * 4;
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+/* ---------- Konfigurasi penelitian (perangkat guru → SETTINGS; file siswa → EMBED_CONFIG) ---------- */
+const rcfg = k => (SETTINGS[k] !== undefined && SETTINGS[k] !== '') ? SETTINGS[k] : EMBED_CONFIG[k];
+const testsVisible = () => rcfg('showTests') !== false;
+const testOf = kind => ((store.tests || {})[kind]) || null;
+const preDone = () => !!(testOf('pre') && testOf('pre').submitted);
+const lockedByPretest = () => !!rcfg('lockPre') && testsVisible() && !preDone() && !(SESSION && SESSION.preview);
+
+/* ---------- Kartu tes di Menu Utama siswa ---------- */
+function renderTestCards() {
+  const wrap = $('#testWrap'); if (!wrap) return;
+  wrap.classList.toggle('hidden', !testsVisible());
+  if (!testsVisible()) return;
+  const card = (kind, title, desc) => {
+    const t = testOf(kind), done = t && t.submitted, started = t && t.started && !done;
+    const status = done ? `<span class="tag ok">✓ Dikumpulkan ${timeStr(t.submitted)}</span>` : started ? '<span class="tag run">● Sedang dikerjakan</span>' : '<span class="tag">Belum dikerjakan</span>';
+    return `<article class="sb-card"><div class="top"><div class="sb-icon" aria-hidden="true">${kind === 'pre' ? '📝' : '🏁'}</div>
+      <div><span class="eyebrow">Tes Penelitian</span><h3>${title}</h3><p>${desc}</p></div></div>
+      <div class="foot"><div>${status}</div>${done ? '' : `<button class="btn sm" data-test="${kind}">${started ? 'Lanjutkan' : 'Mulai'} →</button>`}</div></article>`;
+  };
+  $('#testCards').innerHTML = card('pre', 'Pretest (Tes Awal)', 'Kerjakan sebelum Sub-Bab 1. 15 soal pilihan ganda (hasil belajar kognitif) + 6 soal uraian berpikir kritis, tanpa bantuan AI.')
+    + card('post', 'Posttest (Tes Akhir)', 'Kerjakan setelah menyelesaikan keempat sub-bab, saat diminta guru. Soalnya sama dengan pretest.');
+  $$('#testCards [data-test]').forEach(b => b.addEventListener('click', () => openTest(b.dataset.test)));
+  $('#lockNote').classList.toggle('hidden', !lockedByPretest());
+}
+function openTest(kind) {
+  const t = testOf(kind);
+  if (t && t.started) { location.hash = '#/tes/' + kind; return; }
+  const h = rcfg(kind === 'pre' ? 'preHash' : 'postHash');
+  if (!h) { location.hash = '#/tes/' + kind; return; }
+  $('#codeTitle').textContent = kind === 'pre' ? 'Kode Pretest' : 'Kode Posttest';
+  $('#inCode').value = ''; $('#errCode').textContent = '';
+  $('#btnCodeOk').onclick = () => {
+    if (hashPin($('#inCode').value.trim().toUpperCase()) !== h) { $('#errCode').textContent = 'Kode salah. Tanyakan kode kepada guru.'; return; }
+    closeModal('modalCode'); location.hash = '#/tes/' + kind;
+  };
+  openModal('modalCode');
+}
+
+/* ---------- Halaman tes ---------- */
+let testTimer = null;
+function showTest(kind) {
+  stopAll(); clearInterval(testTimer);
+  showView('viewTest');
+  store.tests = store.tests || {};
+  const t = store.tests[kind] = store.tests[kind] || { ans: {}, essay: {} };
+  const title = kind === 'pre' ? 'Pretest (Tes Awal)' : 'Posttest (Tes Akhir)';
+  if (t.submitted) {
+    $('#testContent').innerHTML = `<div class="success"><div class="big">✅</div><h2>${title} sudah dikumpulkan</h2><p class="muted">Dikumpulkan ${timeStr(t.submitted)}. Jawabanmu tersimpan dan akan dinilai oleh guru.</p><button class="btn" onclick="location.hash='#/home'">← Menu Utama</button></div>`;
+    window.scrollTo(0, 0); return;
+  }
+  if (!t.started) { t.started = Date.now(); saveStore(); }
+  const nAns = () => TEST_HB.filter(x => t.ans[x.id] != null).length + TEST_KBK.filter(x => norm(t.essay[x.id]).length >= 10).length;
+  $('#testContent').innerHTML = fsBarHTML() + `
+    <div class="card"><span class="eyebrow">Tes Penelitian</span><h2 style="margin-top:.2em">${title}</h2>
+      <ul class="small" style="margin:0;padding-left:1.2em">
+        <li>Kerjakan sendiri dengan jujur. Tidak ada umpan balik AI selama tes, dan nilai tidak memengaruhi progres belajarmu.</li>
+        <li><b>Bagian A:</b> 15 soal pilihan ganda (hasil belajar kognitif). <b>Bagian B:</b> 6 soal uraian berpikir kritis; tulis jawaban lengkap dengan alasan dan data.</li>
+        <li>Jawaban tersimpan otomatis. Setelah tombol <b>Kumpulkan</b> ditekan, jawaban tidak dapat diubah lagi.</li>
+        <li>Tes dikerjakan dalam <b>layar penuh</b>. Fokuslah pada soal dan jangan membuka tab atau aplikasi lain.</li></ul>
+      <p class="small muted" style="margin:10px 0 0">Waktu berjalan: <b id="testClock">0 menit</b> · Terjawab: <b id="testCount"></b></p></div>
+    <div class="card"><h3>Bagian A · Pilihan Ganda</h3>${TEST_HB.map((x, i) => `<div class="q-card"><div class="q-head"><div style="display:flex;gap:10px"><span class="q-num">${i + 1}</span><div>${x.q}</div></div></div>
+      <div class="opts">${x.o.map((o, k) => `<label class="opt ${t.ans[x.id] === k ? 'sel' : ''}"><input type="radio" name="t_${x.id}" value="${k}" ${t.ans[x.id] === k ? 'checked' : ''}><span><b>${LETTERS[k]}.</b> ${o}</span></label>`).join('')}</div></div>`).join('')}</div>
+    <div class="card"><h3>Bagian B · Uraian Berpikir Kritis</h3>${TEST_KBK.map((x, i) => `<div class="q-card"><div class="q-head"><div style="display:flex;gap:10px"><span class="q-num">${i + 16}</span><div>${x.q}</div></div></div>
+      <textarea data-essay="${x.id}" maxlength="1500" style="margin-top:12px;min-height:120px" placeholder="Tulis jawabanmu…">${esc(t.essay[x.id] || '')}</textarea></div>`).join('')}</div>
+    <div class="card" style="text-align:center"><p class="small muted">Periksa kembali jawabanmu sebelum mengumpulkan.</p><button class="btn acc" id="btnSubmitTest">📤 Kumpulkan ${kind === 'pre' ? 'Pretest' : 'Posttest'}</button></div>`;
+  const upd = () => { $('#testCount').textContent = `${nAns()}/${HB_N + TEST_KBK.length}`; };
+  const tick = () => { const el = $('#testClock'); if (el) el.textContent = Math.max(0, Math.round((Date.now() - t.started) / 60000)) + ' menit'; };
+  tick(); upd(); testTimer = setInterval(tick, 20000);
+  startTestMonitor();
+  TEST_HB.forEach(x => $$(`input[name=t_${x.id}]`).forEach(r => r.addEventListener('change', () => {
+    t.ans[x.id] = +r.value; saveStore(); upd();
+    $$(`input[name=t_${x.id}]`).forEach(o => o.closest('.opt').classList.toggle('sel', o.checked));
+  })));
+  $$('[data-essay]').forEach(ta => ta.addEventListener('input', () => { t.essay[ta.dataset.essay] = ta.value; saveStore(); upd(); }));
+  $('#btnSubmitTest').addEventListener('click', () => {
+    const kosong = HB_N + TEST_KBK.length - nAns();
+    askConfirm('Kumpulkan tes?', kosong ? `Masih ada ${kosong} soal yang belum dijawab. Setelah dikumpulkan, jawaban tidak dapat diubah.` : 'Setelah dikumpulkan, jawaban tidak dapat diubah.', 'Ya, Kumpulkan', () => {
+      t.submitted = Date.now(); t.dur = Math.round((t.submitted - t.started) / 1000);
+      clearInterval(testTimer); stopTestMonitor(); saveStore(); syncNow();
+      toast('Tes berhasil dikumpulkan. Terima kasih!');
+      location.hash = '#/home';
+    });
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Skor & N-gain ---------- */
+const hbScore = t => t && t.submitted ? TEST_HB.filter(x => (t.ans || {})[x.id] === x.a).length / HB_N * 100 : null;
+const K_SCORES = 'ibl_kk_scores_v2';
+const getScores = () => lsGet(K_SCORES, {});
+function kbkScore(id, kind) {
+  const s = ((getScores()[id] || {})[kind]) || {};
+  const n = TEST_KBK.filter(x => s[x.id] != null).length;
+  return { n, total: n === TEST_KBK.length ? TEST_KBK.reduce((a, x) => a + s[x.id], 0) / KBK_MAX * 100 : null, items: s };
+}
+const nGain = (pre, post) => (pre == null || post == null || pre >= 100) ? null : (post - pre) / (100 - pre);
+const hake = g => g == null ? '–' : g >= 0.7 ? 'Tinggi' : g >= 0.3 ? 'Sedang' : g >= 0 ? 'Rendah' : 'Menurun';
+const avg = arr => { const v = arr.filter(x => x != null && Number.isFinite(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const f1 = x => x == null ? '–' : fmt(x, 1);
+const f2 = x => x == null ? '–' : fmt(x, 2);
+
+/* ---------- KBK selama proses (aktivitas di media) ---------- */
+function processKBK(r) {
+  const res = {}; KBK_KEYS.forEach(k => { res[k] = { n: 0, first: 0 }; });
+  [1, 2, 3, 4].forEach(i => (QSETS[i] || []).forEach(q => {
+    const a = ((r.sb[i] || {}).analysis || {})[q.id];
+    if (!a || a.firstOk == null) return;
+    (q.kbk || []).forEach(k => { res[k].n++; if (a.firstOk) res[k].first++; });
+  }));
+  const confs = []; let calOk = [], calBad = [];
+  [1, 2, 3, 4].forEach(i => Object.values((r.sb[i] || {}).analysis || {}).forEach(a => {
+    if (a.firstConf) { confs.push(a.firstConf); (a.firstOk ? calOk : calBad).push(a.firstConf); }
+  }));
+  return { ind: res, conf: avg(confs), confOk: avg(calOk), confBad: avg(calBad) };
+}
+
+/* ---------- Panel penelitian (Dasbor Guru) ---------- */
+function renderResearch(list) {
+  const el = $('#tResearch'); if (!el) return;
+  const rows = list.map(r => {
+    const pre = (r.tests || {}).pre, post = (r.tests || {}).post;
+    const hp = hbScore(pre), hq = hbScore(post), kp = kbkScore(r.id, 'pre'), kq = kbkScore(r.id, 'post');
+    return { r, hp, hq, gh: nGain(hp, hq), kp, kq, gk: nGain(kp.total, kq.total), pre, post };
+  });
+  const pairs = rows.filter(x => x.hp != null && x.hq != null);
+  const indStats = KBK_KEYS.map((k, idx) => {
+    const id = TEST_KBK[idx].id;
+    const pr = rows.map(x => x.kp.items[id] != null ? x.kp.items[id] / 4 * 100 : null), po = rows.map(x => x.kq.items[id] != null ? x.kq.items[id] / 4 * 100 : null);
+    const g = rows.map((x, j) => nGain(pr[j], po[j]));
+    return { k, pre: avg(pr), post: avg(po), g: avg(g) };
+  });
+  const proc = KBK_KEYS.map(k => { let n = 0, f = 0; list.forEach(r => { const p = processKBK(r).ind[k]; n += p.n; f += p.first; }); return { k, pct: n ? f / n * 100 : null, n }; });
+  const gH = avg(rows.map(x => x.gh)), gK = avg(rows.map(x => x.gk));
+  el.innerHTML = `
+    <div class="stat-grid">
+      <div class="stat"><b>${rows.filter(x => x.pre && x.pre.submitted).length} / ${rows.filter(x => x.post && x.post.submitted).length}</b><span>siswa mengumpulkan pretest / posttest</span></div>
+      <div class="stat"><b>${f1(avg(rows.map(x => x.hp)))} → ${f1(avg(rows.map(x => x.hq)))}</b><span>rata-rata hasil belajar kognitif (pre → post)</span></div>
+      <div class="stat"><b>${f2(gH)}</b><span>rata-rata N-gain hasil belajar kognitif · ${hake(gH)}</span></div>
+      <div class="stat"><b>${f2(gK)}</b><span>rata-rata N-gain berpikir kritis · ${hake(gK)}</span></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div><h4>Berpikir kritis per indikator Facione (tes)</h4>
+        <div class="table-scroll" style="max-height:none"><table class="data"><thead><tr><th class="l">Indikator</th><th>Pre (0–100)</th><th>Post (0–100)</th><th>N-gain</th><th>Kategori</th></tr></thead>
+        <tbody>${indStats.map(s => `<tr><td class="l">${FACIONE[s.k].label}</td><td>${f1(s.pre)}</td><td>${f1(s.post)}</td><td>${f2(s.g)}</td><td>${hake(s.g)}</td></tr>`).join('')}</tbody></table></div>
+        <p class="small muted">Skor esai muncul setelah dinilai dengan rubrik (tombol <b>Nilai</b>). N-gain = (post − pre)/(100 − pre); kategori Hake: ≥ 0,7 tinggi, 0,3–0,7 sedang, < 0,3 rendah.</p></div>
+      <div><h4>Berpikir kritis selama pembelajaran (aktivitas di media)</h4>
+        ${proc.map(p => gaugeHTML(FACIONE[p.k].label, p.pct == null ? '–' : `${fmt(p.pct, 0)}% tuntas percobaan pertama`, p.pct || 0, '#0f766e')).join('')}
+        <p class="small muted">Data proses: persentase aktivitas berlabel indikator yang dijawab tepat pada percobaan pertama. Regulasi diri juga tercermin dari kalibrasi keyakinan di Detail siswa.</p></div>
+    </div>
+    <div class="table-scroll" style="max-height:480px;margin-top:12px"><table class="data">
+      <thead><tr><th class="l">Nama</th><th>Kelas</th><th>Pre HB</th><th>Post HB</th><th>N-gain HB</th><th>Pre KBK</th><th>Post KBK</th><th>N-gain KBK</th><th>Esai dinilai</th><th></th></tr></thead>
+      <tbody>${rows.length ? rows.map(x => `<tr><td class="l"><b>${esc(x.r.profil.nama)}</b></td><td>${esc(x.r.profil.kelas)}</td><td>${f1(x.hp)}</td><td>${f1(x.hq)}</td><td>${f2(x.gh)} <span class="small muted">${x.gh == null ? '' : hake(x.gh)}</span></td>
+        <td>${f1(x.kp.total)}</td><td>${f1(x.kq.total)}</td><td>${f2(x.gk)} <span class="small muted">${x.gk == null ? '' : hake(x.gk)}</span></td>
+        <td>${(x.pre && x.pre.submitted ? x.kp.n : 0) + (x.post && x.post.submitted ? x.kq.n : 0)}/${((x.pre && x.pre.submitted) ? 6 : 0) + ((x.post && x.post.submitted) ? 6 : 0)}</td>
+        <td>${(x.pre && x.pre.submitted) || (x.post && x.post.submitted) ? `<button class="btn sm" data-score="${esc(x.r.id)}">Nilai</button>` : '<span class="muted small">belum tes</span>'}</td></tr>`).join('') : '<tr><td colspan="10" class="muted">Belum ada data tes.</td></tr>'}</tbody></table></div>
+    <p class="small muted">${pairs.length} siswa memiliki pasangan pretest–posttest lengkap. Untuk uji statistik (uji-t berpasangan/Wilcoxon), gunakan ekspor CSV penelitian.</p>`;
+  $$('[data-score]', el).forEach(b => b.addEventListener('click', () => openScoring(b.dataset.score)));
+}
+let scoreCtx = { id: null, kind: 'pre' };
+function openScoring(id, kind) {
+  const r = T.list.find(x => x.id === id); if (!r) return;
+  scoreCtx = { id, kind: kind || (((r.tests || {}).pre || {}).submitted ? 'pre' : 'post') };
+  renderScoring(); openModal('modalScore');
+}
+function renderScoring() {
+  const r = T.list.find(x => x.id === scoreCtx.id); if (!r) return;
+  const kind = scoreCtx.kind, t = (r.tests || {})[kind] || {}, s = ((getScores()[r.id] || {})[kind]) || {};
+  const blind = $('#scoreBlind') && $('#scoreBlind').checked;
+  $('#sTitle').textContent = blind ? `Penilaian esai · ${r.profil.nama}` : `Penilaian esai ${kind === 'pre' ? 'Pretest' : 'Posttest'} · ${r.profil.nama}`;
+  $$('#sTabs button').forEach(b => { b.classList.toggle('on', b.dataset.kind === kind); b.textContent = blind ? (b.dataset.kind === 'pre' ? 'Lembar X' : 'Lembar Y') : (b.dataset.kind === 'pre' ? 'Pretest' : 'Posttest'); });
+  $('#sBody').innerHTML = !t.submitted ? '<p class="muted">Tes ini belum dikumpulkan.</p>' : TEST_KBK.map((x, i) => `<div class="q-card">
+      <div class="q-head"><div style="display:flex;gap:10px"><span class="q-num">${i + 16}</span><div><span class="kbk-badge">🧠 ${FACIONE[x.ind].label}</span><details style="margin-top:6px"><summary class="small">Lihat soal</summary><div class="small">${x.q}</div></details></div></div></div>
+      <div class="dgrid" style="grid-template-columns:3fr 2fr">
+        <div><h4>Jawaban siswa</h4>${(t.essay || {})[x.id] ? esc(t.essay[x.id]).replace(/\n/g, '<br>') : '<span class="muted">tidak dijawab</span>'}</div>
+        <div><h4>Poin kunci</h4><ol class="small" style="margin:0;padding-left:1.2em">${x.key.map(k => `<li>${k}</li>`).join('')}</ol></div></div>
+      <div class="rubric">${RUBRIC.map(([v, d]) => `<label class="opt ${s[x.id] === v ? 'sel' : ''}" title="${esc(d)}"><input type="radio" name="sc_${x.id}" value="${v}" ${s[x.id] === v ? 'checked' : ''}><span><b>${v}</b> · <span class="small">${d}</span></span></label>`).join('')}</div></div>`).join('');
+  $$('#sBody input[type=radio]').forEach(rd => rd.addEventListener('change', () => {
+    const all = getScores(); all[r.id] = all[r.id] || {}; all[r.id][kind] = all[r.id][kind] || {};
+    all[r.id][kind][rd.name.slice(3)] = +rd.value; lsSet(K_SCORES, all);
+    $$(`#sBody input[name=${rd.name}]`).forEach(o => o.closest('.opt').classList.toggle('sel', o.checked));
+    renderResearch(filteredList());
+  }));
+}
+function exportResearchCSV() {
+  const list = filteredList();
+  const head = ['Nama', 'Kelas', 'No Absen'];
+  ['Pre', 'Post'].forEach(P => { TEST_HB.forEach((x, i) => head.push(`${P}_HB_${i + 1}`)); head.push(`${P}_HB_Skor`); });
+  head.push('NGain_HB', 'Kategori_NGain_HB');
+  ['Pre', 'Post'].forEach(P => { TEST_KBK.forEach(x => head.push(`${P}_KBK_${FACIONE[x.ind].label.replace(/\s/g, '')}`)); head.push(`${P}_KBK_Skor`); });
+  head.push('NGain_KBK', 'Kategori_NGain_KBK', 'Pre_Durasi_menit', 'Post_Durasi_menit', 'SubBab_Selesai');
+  KBK_KEYS.forEach(k => head.push(`Proses_${FACIONE[k].label.replace(/\s/g, '')}_persen`));
+  head.push('Rata_Keyakinan', 'Keyakinan_saat_Benar', 'Keyakinan_saat_Salah', 'Pre_Keluar_Halaman_kali', 'Post_Keluar_Halaman_kali', 'Menjawab_Cepat_kali');
+  const rows = list.map(r => {
+    const out = [r.profil.nama, r.profil.kelas, r.profil.absen];
+    const pre = (r.tests || {}).pre, post = (r.tests || {}).post;
+    [pre, post].forEach(t => { TEST_HB.forEach(x => out.push(t && t.submitted ? ((t.ans || {})[x.id] === x.a ? 1 : 0) : '')); out.push(f1(hbScore(t)).replace('–', '')); });
+    const gh = nGain(hbScore(pre), hbScore(post)); out.push(f2(gh).replace('–', ''), gh == null ? '' : hake(gh));
+    const kp = kbkScore(r.id, 'pre'), kq = kbkScore(r.id, 'post');
+    [kp, kq].forEach(k => { TEST_KBK.forEach(x => out.push(k.items[x.id] != null ? k.items[x.id] : '')); out.push(f1(k.total).replace('–', '')); });
+    const gk = nGain(kp.total, kq.total); out.push(f2(gk).replace('–', ''), gk == null ? '' : hake(gk));
+    out.push(pre && pre.dur ? fmt(pre.dur / 60, 1) : '', post && post.dur ? fmt(post.dur / 60, 1) : '', r.selesai);
+    const pk = processKBK(r);
+    KBK_KEYS.forEach(k => out.push(pk.ind[k].n ? fmt(pk.ind[k].first / pk.ind[k].n * 100, 1) : ''));
+    out.push(f2(pk.conf).replace('–', ''), f2(pk.confOk).replace('–', ''), f2(pk.confBad).replace('–', ''));
+    out.push(r.monitor ? r.monitor.preExitN : '', r.monitor ? r.monitor.postExitN : '', r.monitor ? r.monitor.fastN : '');
+    return out;
+  });
+  const csv = '﻿' + [head].concat(rows).map(row => row.map(csvCell).join(';')).join('\r\n');
+  downloadFile(`data_penelitian_kesetimbangan_${slug($('#tKelas').value || 'semua-kelas')}.csv`, csv, 'text/csv;charset=utf-8');
+}
+
+/* ---------- Ringkasan penelitian di Detail siswa ---------- */
+function researchDetailHTML(r) {
+  const pre = (r.tests || {}).pre, post = (r.tests || {}).post;
+  const hp = hbScore(pre), hq = hbScore(post), kp = kbkScore(r.id, 'pre'), kq = kbkScore(r.id, 'post'), pk = processKBK(r);
+  const canScore = (pre && pre.submitted) || (post && post.submitted);
+  return `<details class="dsec" open><summary>🔬 Data penelitian</summary><div class="dgrid">
+    <div><h4>Hasil belajar kognitif (pilihan ganda)</h4>Pretest <b>${f1(hp)}</b> · Posttest <b>${f1(hq)}</b><br>N-gain <b>${f2(nGain(hp, hq))}</b> (${hake(nGain(hp, hq))})
+      <div class="small muted">Durasi: ${pre && pre.dur ? fmt(pre.dur / 60, 0) + ' menit' : '–'} / ${post && post.dur ? fmt(post.dur / 60, 0) + ' menit' : '–'}</div></div>
+    <div><h4>Berpikir kritis (uraian)</h4>Pretest <b>${f1(kp.total)}</b> (${kp.n}/6 dinilai) · Posttest <b>${f1(kq.total)}</b> (${kq.n}/6 dinilai)<br>N-gain <b>${f2(nGain(kp.total, kq.total))}</b>
+      ${canScore ? `<div style="margin-top:6px"><button class="btn sm" data-score-d="${esc(r.id)}">Nilai esai</button></div>` : ''}</div>
+    <div><h4>KBK selama pembelajaran</h4>${KBK_KEYS.map(k => `${FACIONE[k].label}: <b>${pk.ind[k].n ? fmt(pk.ind[k].first / pk.ind[k].n * 100, 0) + '%' : '–'}</b>`).join('<br>')}
+      <div class="small muted">% tuntas pada percobaan pertama. Keyakinan rata-rata ${f2(pk.conf)}/4 (saat benar ${f2(pk.confOk)}, saat salah ${f2(pk.confBad)}).</div></div>
+  </div></details>`;
+}
+$('#dBody').addEventListener('click', e => { const b = e.target.closest('[data-score-d]'); if (b) { closeModal('modalDetail'); openScoring(b.dataset.scoreD); } });
+$('#tResearchCsv').addEventListener('click', exportResearchCSV);
+$$('#sTabs button').forEach(b => b.addEventListener('click', () => { scoreCtx.kind = b.dataset.kind; renderScoring(); }));
+$('#scoreBlind').addEventListener('change', renderScoring);
+$('#tTestSave').addEventListener('click', () => {
+  const pc = $('#tPreCode').value.trim().toUpperCase(), qc = $('#tPostCode').value.trim().toUpperCase();
+  Object.assign(SETTINGS, { preCode: pc, postCode: qc, preHash: pc ? hashPin(pc) : '', postHash: qc ? hashPin(qc) : '', lockPre: $('#tLockPre').checked, showTests: $('#tShowTests').checked });
+  saveSettings();
+  $('#tTestMsg').textContent = '✓ Tersimpan. Unduh ulang File HTML untuk Siswa agar pengaturan ini berlaku di perangkat siswa.';
+});
+
+/* =====================================================================
+   SINTAKS INKUIRI SANJAYA (6 langkah)
+   1 Orientasi · 2 Merumuskan Masalah · 3 Merumuskan Hipotesis ·
+   4 Mengumpulkan Data · 5 Menguji Hipotesis · 6 Merumuskan Kesimpulan
+   ===================================================================== */
+const TP_TEXT = {
+  1: ['<b>TP 1</b> · Menganalisis kesetimbangan dinamis pada sistem tertutup berdasarkan data laju reaksi maju–balik dan perubahan konsentrasi terhadap waktu.'],
+  2: ['<b>TP 2</b> · Merumuskan persamaan tetapan kesetimbangan K<sub>c</sub> dan menghitung nilainya dari data konsentrasi kesetimbangan.',
+      '<b>TP 3</b> · Menghubungkan K<sub>p</sub> dengan K<sub>c</sub> melalui K<sub>p</sub> = K<sub>c</sub>(RT)<sup>Δn</sup> dan menerapkannya pada reaksi gas.'],
+  3: ['<b>TP 4</b> · Memprediksi dan menjelaskan arah pergeseran kesetimbangan akibat perubahan konsentrasi, tekanan/volume, dan suhu menggunakan prinsip Le Chatelier.'],
+  4: ['<b>TP 5</b> · Mengevaluasi kondisi optimum reaksi kesetimbangan dalam industri (proses Haber-Bosch) dan fenomena alam.']
+};
+const ORIENTASI = {
+  1: { motivasi: '<p>Minuman bersoda tetap bergas selama botolnya tersegel, dan darahmu dapat mengangkut oksigen ke seluruh tubuh berkat kesetimbangan kimia.</p><p>Hari ini kamu akan menyelidiki sendiri, seperti seorang ilmuwan, apa yang sebenarnya terjadi ketika sebuah reaksi <b>tampak</b> berhenti.</p>',
+    soal: [
+      { q: 'Apa yang terjadi pada laju reaksi jika konsentrasi pereaksi berkurang?', o: ['Laju bertambah', 'Laju berkurang', 'Laju tetap', 'Reaksi langsung berhenti'], a: 1, ex: 'Laju reaksi bergantung pada konsentrasi pereaksi: makin sedikit pereaksi, makin jarang tumbukan efektif terjadi.' },
+      { q: 'Manakah proses yang dapat berlangsung dua arah (bolak-balik)?', o: ['Pembakaran kertas', 'Penguapan dan pengembunan air dalam botol tertutup', 'Perkaratan besi', 'Pembusukan buah'], a: 1, ex: 'Air dapat menguap dan uapnya dapat mengembun kembali. Proses dua arah seperti inilah dasar kesetimbangan.' }] },
+  2: { motivasi: '<p>Dengan satu angka, yaitu <b>tetapan kesetimbangan</b>, kimiawan dapat memprediksi berapa banyak produk yang terbentuk sebelum reaksi dijalankan.</p><p>Industri memakai angka ini untuk merancang reaktor dan menghitung kebutuhan bahan baku. Hari ini kamu akan menemukan rumus tetapan itu sendiri dari data percobaan.</p>',
+    soal: [
+      { q: 'Sebanyak 2 mol gas dimasukkan ke wadah 4 L. Konsentrasinya adalah …', o: ['0,5 M', '2 M', '4 M', '8 M'], a: 0, ex: '[X] = n/V = 2 mol / 4 L = 0,5 M. Rumus K memakai konsentrasi, bukan mol.' },
+      { q: 'Pada reaksi N₂ + 3H₂ → 2NH₃, jika 1 mol N₂ habis bereaksi, NH₃ yang terbentuk adalah …', o: ['1 mol', '2 mol', '3 mol', '4 mol'], a: 1, ex: 'Perbandingan mol sama dengan perbandingan koefisien: N₂ : NH₃ = 1 : 2. Prinsip ini dipakai pada baris “Reaksi” tabel MRS.' }] },
+  3: { motivasi: '<p>Mengapa gas NO₂ makin cokelat saat dipanaskan? Mengapa pabrik menaikkan tekanan untuk memperbanyak produk?</p><p>Satu prinsip, yaitu <b>prinsip Le Chatelier</b>, menjelaskan semuanya: dari pabrik pupuk sampai cara tubuh menyesuaikan diri. Hari ini kamu akan menguji prinsip itu dengan berbagai gangguan.</p>',
+    soal: [
+      { q: 'Reaksi dengan ΔH bernilai positif disebut …', o: ['Eksoterm, melepas kalor', 'Endoterm, menyerap kalor', 'Reaksi netral', 'Reaksi tuntas'], a: 1, ex: 'ΔH > 0 berarti sistem menyerap kalor dari lingkungan (endoterm).' },
+      { q: 'Jika konsentrasi suatu pereaksi ditambah, laju reaksi yang memakai pereaksi itu akan …', o: ['Berkurang', 'Tetap', 'Bertambah', 'Menjadi nol'], a: 2, ex: 'Konsentrasi lebih besar membuat tumbukan lebih sering, sehingga laju bertambah. Ingat v₁ dan v₂ di Sub-Bab 1.' }] },
+  4: { motivasi: '<p>Sekitar setengah pangan dunia bergantung pada pupuk yang dibuat dari amonia.</p><p>Hari ini kamu berperan sebagai <b>konsultan pabrik</b> yang harus memilih kondisi terbaik. Kamu juga akan melihat bagaimana tubuh pendaki gunung beradaptasi dengan prinsip yang sama.</p>',
+    soal: [
+      { q: 'Reaksi N₂ + 3H₂ ⇌ 2NH₃ bersifat eksoterm. Jika suhu diturunkan, kesetimbangan bergeser ke arah …', o: ['Kiri (N₂ dan H₂)', 'Kanan (NH₃)', 'Tidak bergeser', 'Tidak dapat ditentukan'], a: 1, ex: 'Penurunan suhu menguntungkan arah eksoterm, yaitu pembentukan NH₃. Ingat Sub-Bab 3.' },
+      { q: 'Fungsi katalis dalam reaksi adalah …', o: ['Menggeser kesetimbangan ke kanan', 'Menaikkan nilai K', 'Mempercepat reaksi dengan menurunkan energi aktivasi', 'Mengubah ΔH reaksi'], a: 2, ex: 'Katalis menurunkan energi aktivasi sehingga reaksi maju dan balik sama-sama lebih cepat.' }] }
+};
+/* ---------- Orientasi Sanjaya: topik, hasil belajar, pokok kegiatan ---------- */
+const ORIENT_PLUS = {
+  1: { topik: 'Kesetimbangan dinamis: mengapa reaksi bolak-balik dalam wadah tertutup tampak berhenti, padahal tetap berlangsung.',
+    hasil: ['membedakan sistem tertutup dan sistem terbuka dalam mencapai kesetimbangan;', 'menjelaskan ciri kesetimbangan dinamis dari grafik laju dan konsentrasi;', 'menentukan kapan kesetimbangan tercapai dari data simulasi.'],
+    langkah: [['Membaca tujuan, alasan materi ini penting, dan menjawab 2 soal apersepsi.', 'Supaya kamu tahu arah belajar dan siap memakai materi prasyarat.'],
+      ['Mengamati botol soda tertutup dan terbuka beserta datanya, lalu menulis pertanyaanmu sendiri.', 'Menemukan masalah yang akan kamu selidiki.'],
+      ['Menulis dugaan jawaban tentang sistem, laju, dan konsentrasi beserta alasannya.', 'Membuat jawaban sementara yang dapat diuji.'],
+      ['Menjalankan simulasi wadah tertutup dan terbuka sesuai Langkah Investigasi.', 'Mengumpulkan bukti dari data, bukan tebakan.'],
+      ['Menjawab soal Bagian A dan B, lalu memutuskan apakah dugaanmu terbukti.', 'Menguji dugaan dengan data yang kamu kumpulkan.'],
+      ['Menulis kesimpulan tentang kesetimbangan dinamis.', 'Merangkum temuanmu menjadi konsep yang utuh.']] },
+  2: { topik: 'Tetapan kesetimbangan Kc dan Kp: satu angka yang tetap walaupun konsentrasi setimbangnya berbeda-beda.',
+    hasil: ['menemukan dan menuliskan rumus Kc reaksi homogen dan heterogen;', 'menghitung Kc dan derajat disosiasi dengan tabel MRS;', 'menghitung Kp dari Kc dengan Kp = Kc(RT)^Δn.'],
+    langkah: [['Membaca tujuan, alasan materi ini penting, dan menjawab 2 soal apersepsi.', 'Supaya kamu tahu arah belajar dan siap menghitung konsentrasi dan perbandingan mol.'],
+      ['Mengamati data empat kelompok praktikum dan tanur kapur, lalu menulis pertanyaanmu sendiri.', 'Menemukan masalah: besaran apa yang selalu tetap?'],
+      ['Menulis dugaan tentang Kc, zat padat, dan hubungan Kp–Kc beserta alasannya.', 'Membuat jawaban sementara yang dapat diuji.'],
+      ['Mencoba berbagai mol awal pada reaksi homogen dan heterogen sesuai Langkah Investigasi.', 'Mengumpulkan data untuk menemukan rumus yang hasilnya selalu tetap.'],
+      ['Menjawab soal Bagian A dan B, lalu memutuskan apakah dugaanmu terbukti.', 'Menguji dugaan dengan data percobaanmu.'],
+      ['Menulis kesimpulan tentang rumus Kc, Kp, dan sifatnya.', 'Merangkum temuanmu menjadi konsep yang utuh.']] },
+  3: { topik: 'Pergeseran kesetimbangan: bagaimana sistem setimbang merespons perubahan konsentrasi, tekanan/volume, dan suhu.',
+    hasil: ['memprediksi arah pergeseran akibat perubahan konsentrasi, tekanan/volume, dan suhu;', 'menjelaskan mengapa hanya suhu yang mengubah nilai K;', 'membandingkan Qc dengan Kc untuk menentukan arah reaksi.'],
+    langkah: [['Membaca tujuan, alasan materi ini penting, dan menjawab 2 soal apersepsi.', 'Supaya kamu tahu arah belajar dan ingat reaksi endoterm–eksoterm serta laju.'],
+      ['Mengamati perubahan warna gas NO₂ akibat suhu dan tekanan, lalu menulis pertanyaanmu sendiri.', 'Menemukan masalah yang akan kamu selidiki.'],
+      ['Memprediksi arah pergeseran untuk tiap gangguan beserta alasannya.', 'Membuat jawaban sementara yang dapat diuji.'],
+      ['Memberi gangguan satu per satu pada simulasi piston sesuai Langkah Investigasi.', 'Mengumpulkan bukti arah pergeseran dari data.'],
+      ['Menjawab soal Bagian A dan B, lalu memutuskan apakah prediksimu terbukti.', 'Menguji dugaan dengan data yang kamu kumpulkan.'],
+      ['Menulis kesimpulan tentang prinsip Le Chatelier.', 'Merangkum temuanmu menjadi konsep yang utuh.']] },
+  4: { topik: 'Kesetimbangan di industri dan alam: memilih kondisi terbaik untuk pabrik amonia dan memahami adaptasi tubuh di ketinggian.',
+    hasil: ['menjelaskan peran katalis yang mempercepat tanpa menggeser kesetimbangan;', 'mengevaluasi suhu, tekanan, dan katalis pada proses Haber-Bosch dan proses Kontak;', 'menerapkan konsep kesetimbangan pada fenomena alam.'],
+    langkah: [['Membaca tujuan, alasan materi ini penting, dan menjawab 2 soal apersepsi.', 'Supaya kamu tahu arah belajar dan ingat prinsip Le Chatelier serta fungsi katalis.'],
+      ['Mempelajari teka-teki pabrik amonia dan pendaki gunung, lalu menulis pertanyaanmu sendiri.', 'Menemukan masalah yang akan kamu selidiki.'],
+      ['Memprediksi suhu, tekanan, dan peran katalis terbaik beserta alasannya.', 'Membuat jawaban sementara yang dapat diuji.'],
+      ['Mencoba berbagai kondisi reaktor dan menjelajahi kurva hemoglobin sesuai Langkah Investigasi.', 'Mengumpulkan data rendemen, laju, biaya, dan risiko.'],
+      ['Menjawab soal Bagian A dan B, lalu memutuskan apakah dugaanmu terbukti.', 'Menguji dugaan dengan data yang kamu kumpulkan.'],
+      ['Menulis kesimpulan tentang kondisi optimum dan kesetimbangan di alam.', 'Merangkum temuanmu menjadi konsep yang utuh.']] }
+};
+const SYN_NAMES = ['Orientasi', 'Merumuskan Masalah', 'Merumuskan Hipotesis', 'Mengumpulkan Data', 'Menguji Hipotesis', 'Merumuskan Kesimpulan'];
+
+function renderApersepsi(id) {
+  const sb = SB(), O = ORIENTASI[id];
+  sb.apersepsi = sb.apersepsi || {};
+  const exHTML = (x, i) => { const v = sb.apersepsi[i]; if (v == null) return ''; const ok = v === x.a;
+    return `<div class="fb ${ok ? 'ok' : 'lv2'}"><div class="fb-head"><span>${ok ? '✓ Tepat' : '✎ Belum tepat · jawaban: ' + LETTERS[x.a] + '. ' + esc(x.o[x.a])}</span></div><div class="fb-body"><p>${x.ex}</p></div></div>`; };
+  const OP = ORIENT_PLUS[id];
+  $('#subContent').innerHTML = stepHead(1, 'Kenali topik dan tujuanmu, pahami langkah penyelidikan yang akan kamu jalani, temukan alasan materi ini penting, lalu siapkan pengetahuan awalmu.') + `
+  <div class="two">
+    <div class="card"><h3>🎯 Topik dan Tujuan Pembelajaran</h3>
+      <p class="or-topic"><b>Topik:</b> ${OP.topik}</p>
+      <ul class="goal-list">${TP_TEXT[id].map(t => `<li>${t}</li>`).join('')}</ul>
+      <p class="or-sub">Setelah sub-bab ini, kamu diharapkan dapat:</p>
+      <ul class="goal-list">${OP.hasil.map(t => `<li>${t}</li>`).join('')}</ul></div>
+    <div class="card"><h3>💡 Mengapa Ini Penting?</h3>${O.motivasi}</div>
+  </div>
+  <div class="card"><h3>🧭 Langkah Penyelidikanmu di Sub-Bab Ini</h3>
+    <p class="small muted" style="margin-top:-4px">Kamu akan belajar seperti ilmuwan melalui 6 langkah berikut. Bacalah apa yang akan kamu lakukan dan untuk apa langkah itu dilakukan.</p>
+    <ol class="or-steps">${OP.langkah.map((l, k) => `<li class="${k === 0 ? 'now' : ''}"><span class="or-n">${k + 1}</span><div><b>${SYN_NAMES[k]}</b>${k === 0 ? ' <span class="or-here">kamu di sini</span>' : ''}<div>${l[0]}</div><div class="or-why">Tujuannya: ${l[1]}</div></div></li>`).join('')}</ol>
+  </div>
+  <div class="card"><h3>🧠 Apersepsi: Cek Pengetahuan Awalmu</h3>
+    <p class="small muted" style="margin-top:-4px">Jawaban ini hanya untuk mengingat materi prasyarat dan tidak dinilai. Sintaks berikutnya terbuka setelah semua pertanyaan dijawab.</p>
+    ${O.soal.map((x, i) => `<div class="q-card"><div class="q-head"><div style="display:flex;gap:10px"><span class="q-num">${i + 1}</span><div>${x.q}</div></div></div>
+      <div class="opts">${x.o.map((o, k) => `<label class="opt ${sb.apersepsi[i] === k ? 'sel' : ''}"><input type="radio" name="ap_${i}" value="${k}" ${sb.apersepsi[i] === k ? 'checked' : ''}><span><b>${LETTERS[k]}.</b> ${o}</span></label>`).join('')}</div>
+      <div id="apx_${i}">${exHTML(x, i)}</div></div>`).join('')}
+  </div>`;
+  O.soal.forEach((x, i) => $$(`input[name=ap_${i}]`).forEach(r => r.addEventListener('change', () => {
+    sb.apersepsi[i] = +r.value; saveStore();
+    $$(`input[name=ap_${i}]`).forEach(o => o.closest('.opt').classList.toggle('sel', o.checked));
+    $('#apx_' + i).innerHTML = exHTML(x, i);
+    if (O.soal.every((_, j) => sb.apersepsi[j] != null)) unlock(2);
+  })));
+}
+
+/* ---------- Sintaks 5: Uji Hipotesis ---------- */
+const HYP_EXPECT = { 1: { sistem: 'tertutup', laju: 'sama', konsentrasi: 'tetap' }, 2: { kc: 'tetap', padat: 'tidak', kp: 'dn' },
+  3: { konsentrasi: 'kiri', suhu: 'kanan', volume: 'kiri' }, 4: { suhu: 'sedang', tekanan: 'sedang', katalis: 'laju' } };
+const HYP_FIELDS = { 1: HYP_OPTIONS, 2: HYP2, 3: HYP3, 4: HYP4 };
+const HYP_PART = { 1: { sistem: 'jenis wadah', laju: 'perilaku laju', konsentrasi: 'perilaku konsentrasi' }, 2: { kc: 'nilai Kc', padat: 'perlakuan zat padat/cair', kp: 'hubungan Kp–Kc' },
+  3: { konsentrasi: 'pengaruh penambahan NO₂', suhu: 'pengaruh kenaikan suhu', volume: 'pengaruh pengecilan volume' }, 4: { suhu: 'pilihan suhu', tekanan: 'pilihan tekanan', katalis: 'peran katalis' } };
+const HYP_DATA = { 1: d => ({ sistem: d.oRate + '; ' + d.oConc, laju: d.cRate, konsentrasi: d.cConc }), 2: d => ({ kc: d.homTxt, padat: d.hetTxt, kp: 'perbandingan nilai Kp dan Kc pada reaksi HI (Δn = 0) dan N₂O₄ (Δn = +1) di simulasi' }),
+  3: d => ({ konsentrasi: d.conc, suhu: d.heat, volume: d.vol }), 4: d => ({ suhu: d.low, tekanan: d.hiP, katalis: d.cat }) };
+const DATAFN = { 1: simData, 2: simData2, 3: simData3, 4: simData4 };
+const VERDICT = [['terbukti', 'Terbukti: seluruh hipotesisku didukung data'], ['sebagian', 'Terbukti sebagian: ada bagian yang didukung dan ada yang dibantah data'], ['tidak', 'Tidak terbukti: hipotesisku dibantah data']];
+function hypCheck(id, h) {
+  const E = HYP_EXPECT[id], keys = Object.keys(E), ok = keys.filter(k => h[k] === E[k]);
+  return { keys, ok, wrong: keys.filter(k => h[k] !== E[k]), verdict: ok.length === keys.length ? 'terbukti' : (ok.length ? 'sebagian' : 'tidak') };
+}
+function makeUjiHipotesisEval(id) {
+  return (sim, inp) => {
+    const a = inp.attempt || 1, h = inp.hipotesis || {}, t = norm(inp.alasan || '');
+    if (!inp.verdict) return makeFB(1, 'BELUM_LENGKAP', 'Tentukan dulu keputusanmu: apakah hipotesismu terbukti, terbukti sebagian, atau tidak terbukti?', 'Bagian mana dari hipotesismu yang paling mudah diuji dengan data?', 'belum');
+    const c = hypCheck(id, h), d = DATAFN[id](sim), D = HYP_DATA[id](d), P = HYP_PART[id], F = HYP_FIELDS[id];
+    const lab = k => labelOf(F, k, h[k]);
+    if (inp.verdict !== c.verdict) {
+      const L = lvl(a);
+      const focus = inp.verdict === 'terbukti' ? (c.wrong[0] || c.keys[0]) : (c.ok[0] || c.keys[0]);
+      const text = [
+        inp.verdict === 'terbukti' ? 'Periksa kembali setiap bagian hipotesismu satu per satu. Apakah semua bagian benar-benar didukung data?' : 'Periksa kembali setiap bagian hipotesismu. Adakah bagian yang justru didukung oleh data?',
+        `Periksa bagian <b>${P[focus]}</b>: hipotesismu menyatakan “${lab(focus)}”. Datamu: ${D[focus]}. Apakah keduanya sesuai?`,
+        'Bandingkan setiap bagian dengan datanya:<br>' + c.keys.map(k => `• <b>${P[k]}</b>: hipotesismu “${lab(k)}” · data: ${D[k]}`).join('<br>') + '<br>Bagian mana yang didukung, dan mana yang dibantah?'
+      ][L - 1];
+      return makeFB(L, 'BELUM_BERBASIS_DATA', text, 'Apa arti hipotesis yang dibantah data bagi seorang ilmuwan: gagal, atau justru penemuan?', 'belum');
+    }
+    if (t.length < 20 || !/\d/.test(t)) {
+      const L = lvl(a);
+      return makeFB(L, 'BELUM_BERBASIS_DATA', ['Keputusanmu sudah tepat. Sekarang tuliskan alasannya dengan data (angka) dari simulasimu.',
+        `Keputusanmu sudah tepat. Kutip data, misalnya: ${D[c.keys[0]]}.`,
+        'Gunakan pola: <i>“Hipotesisku … karena data menunjukkan … (angka), sedangkan aku memprediksi …”</i>'][L - 1],
+        'Data mana yang paling kuat menjadi dasar keputusanmu?', 'parsial');
+    }
+    const parts = c.keys.map(k => `${P[k]} ${c.ok.indexOf(k) >= 0 ? 'didukung' : 'dibantah'} data`).join('; ');
+    return makeFB(1, 'NONE', `Keputusanmu tepat dan berbasis data: ${parts}. Menguji hipotesis berarti menerima atau menolaknya berdasarkan bukti, bukan berdasarkan keyakinan awal.`,
+      c.verdict === 'terbukti' ? 'Apa yang membuat dugaan awalmu tepat? Apakah ada kondisi yang bisa membuatnya tidak berlaku?' : 'Bagaimana kamu akan merumuskan ulang hipotesis yang dibantah data agar sesuai dengan bukti?', 'tepat');
+  };
+}
+[1, 2, 3, 4].forEach(i => { LOCAL_EVALUATORS[i + ':ujihipotesis'] = makeUjiHipotesisEval(i); });
+function hypTestCardHTML() {
+  const id = currentSub, sb = SB();
+  return `<div class="card" id="hypTestCard">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">🧪 Uji Hipotesis</h3><span class="tag ${sb.hypTestPass ? 'ok' : ''}" id="htTag">${sb.hypTestPass ? '✓ Selesai' : 'Belum diuji'}</span></div>
+    <div class="kbk-row" style="margin-top:6px">${kbkBadges(['evaluasi', 'regulasi'])}</div>
+    <div class="callout small"><b>Hipotesismu (sintaks 3):</b><br>${HYPTEXT[id](sb.hipotesis)}</div>
+    <p class="small muted">Setelah menjawab pertanyaan analisis di atas, putuskan: apakah data mendukung hipotesismu?</p>
+    <div class="opts" role="radiogroup">${VERDICT.map(v => `<label class="opt ${sb.refleksi === v[0] ? 'sel' : ''}"><input type="radio" name="htVerdict" value="${v[0]}" ${sb.refleksi === v[0] ? 'checked' : ''}><span>${v[1]}</span></label>`).join('')}</div>
+    <label class="f" for="htAlasan">Alasan berdasarkan data</label>
+    <textarea id="htAlasan" maxlength="600" style="min-height:80px" placeholder="Hipotesisku … karena data menunjukkan …">${esc(sb.refleksiAlasan)}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn sm" id="btnHt">🤖 Uji dengan AI</button><span class="small muted">Percobaan: <span id="htAtt">${sb.attempts.ujihipotesis || 0}</span></span></div>
+    <div id="fbHt">${feedbackHTML(sb.feedbackLog.ujihipotesis)}</div>
+  </div>`;
+}
+function bindHypTest(QS) {
+  const sb = SB();
+  $$('input[name=htVerdict]').forEach(r => r.addEventListener('change', () => { sb.refleksi = r.value; saveStore(); $$('input[name=htVerdict]').forEach(o => o.closest('.opt').classList.toggle('sel', o.checked)); }));
+  $('#htAlasan').addEventListener('input', e => { sb.refleksiAlasan = e.target.value; saveStore(); });
+  $('#btnHt').addEventListener('click', async e => {
+    e.target.disabled = true;
+    const fb = await runFeedback($('#fbHt'), 'ujihipotesis', 'ujihipotesis', { verdict: sb.refleksi, alasan: sb.refleksiAlasan, hipotesis: Object.assign({}, sb.hipotesis) });
+    e.target.disabled = false;
+    $('#htAtt').textContent = sb.attempts.ujihipotesis;
+    sb.hypTestPass = fb.status === 'tepat' || (fb.status === 'parsial' && sb.attempts.ujihipotesis >= 3);
+    saveStore();
+    $('#htTag').textContent = sb.hypTestPass ? '✓ Selesai' : 'Belum diuji'; $('#htTag').className = 'tag ' + (sb.hypTestPass ? 'ok' : '');
+    updAnalysisProgress(QS);
+  });
+}
+
+/* =====================================================================
+   RUANG REAKSI HIDUP (hero & halaman masuk): N₂O₄ ⇌ 2NO₂
+   Jumlah molekul berhenti berubah, tetapi reaksi maju dan balik terus terjadi.
+   ===================================================================== */
+const CHAMBERS = [];
+function makeChamber(canvas, legend) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { parts: [], fx: [], ev: [], W: 0, H: 0, dpr: 1, frame: 0 };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const resize = () => {
+    const w = canvas.clientWidth || 320, h = canvas.clientHeight || 200, d = Math.min(2, window.devicePixelRatio || 1);
+    if (w === S.W && h === S.H && d === S.dpr) return;
+    S.W = w; S.H = h; S.dpr = d; canvas.width = w * d; canvas.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  };
+  const add = (t, x, y, vx, vy, cool) => S.parts.push({ t, x, y, vx, vy, cool: cool || 0 });
+  resize();
+  for (let i = 0; i < 16; i++) add('A', rnd(20, S.W - 20), rnd(20, S.H - 20), rnd(-1, 1), rnd(-1, 1));
+  function step() {
+    S.frame++;
+    const W = S.W, H = S.H, now = S.frame;
+    S.parts.forEach(p => {
+      p.x += p.vx; p.y += p.vy; if (p.cool) p.cool--;
+      const r = p.t === 'A' ? 9 : 6;
+      if (p.x < r) { p.x = r; p.vx = Math.abs(p.vx); } if (p.x > W - r) { p.x = W - r; p.vx = -Math.abs(p.vx); }
+      if (p.y < r) { p.y = r; p.vy = Math.abs(p.vy); } if (p.y > H - r) { p.y = H - r; p.vy = -Math.abs(p.vy); }
+    });
+    // reaksi maju: N₂O₄ → 2NO₂
+    for (let i = S.parts.length - 1; i >= 0; i--) {
+      const p = S.parts[i];
+      if (p.t === 'A' && !p.cool && Math.random() < 0.0045) {
+        S.parts.splice(i, 1);
+        const a = rnd(0, Math.PI * 2), v = 1.1;
+        add('B', p.x + Math.cos(a) * 5, p.y + Math.sin(a) * 5, Math.cos(a) * v, Math.sin(a) * v, 40);
+        add('B', p.x - Math.cos(a) * 5, p.y - Math.sin(a) * 5, -Math.cos(a) * v, -Math.sin(a) * v, 40);
+        S.fx.push({ x: p.x, y: p.y, k: 0, c: '#f0a27c' }); S.ev.push({ t: now, f: 1 });
+      }
+    }
+    // reaksi balik: 2NO₂ → N₂O₄ (saat dua NO₂ bertumbukan)
+    const B = S.parts.filter(p => p.t === 'B' && !p.cool);
+    const used = new Set();
+    for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+      const a = B[i], b = B[j]; if (used.has(a) || used.has(b)) continue;
+      const dx = a.x - b.x, dy = a.y - b.y;
+      if (dx * dx + dy * dy < 140 && Math.random() < 0.45) {
+        used.add(a); used.add(b);
+        add('A', (a.x + b.x) / 2, (a.y + b.y) / 2, (a.vx + b.vx) / 2 || rnd(-.6, .6), (a.vy + b.vy) / 2 || rnd(-.6, .6), 30);
+        S.fx.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, k: 0, c: '#cfe3f6' }); S.ev.push({ t: now, f: 0 });
+      }
+    }
+    if (used.size) S.parts = S.parts.filter(p => !used.has(p));
+    S.ev = S.ev.filter(e => now - e.t < 180);
+    S.fx.forEach(f => f.k++); S.fx = S.fx.filter(f => f.k < 18);
+  }
+  function draw() {
+    const W = S.W, H = S.H, nA = S.parts.filter(p => p.t === 'A').length, nB = S.parts.length - nA;
+    const brown = Math.min(1, nB / 32);
+    ctx.clearRect(0, 0, W, H);
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, `rgba(${Math.round(40 + 120 * brown)},${Math.round(52 + 20 * brown)},${Math.round(96 - 50 * brown)},0.55)`);
+    g.addColorStop(1, 'rgba(10,16,40,0.65)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    S.fx.forEach(f => { ctx.beginPath(); ctx.arc(f.x, f.y, 4 + f.k, 0, Math.PI * 2); ctx.strokeStyle = f.c; ctx.globalAlpha = 1 - f.k / 18; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; });
+    S.parts.forEach(p => {
+      if (p.t === 'A') {
+        ctx.fillStyle = '#a9cbea'; ctx.strokeStyle = '#e8f2fc'; ctx.lineWidth = 1;
+        [-4, 4].forEach(o => { ctx.beginPath(); ctx.arc(p.x + o, p.y, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+      } else {
+        ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.fillStyle = '#c2552a'; ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x - 1.6, p.y - 1.8, 1.8, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,214,190,.8)'; ctx.fill();
+      }
+    });
+    if (legend && S.frame % 20 === 0) {
+      const f = S.ev.filter(e => e.f).length, r = S.ev.length - f;
+      const q = s => legend.querySelector(s);
+      q('[data-a]').textContent = nA; q('[data-b]').textContent = nB;
+      q('[data-f]').textContent = Math.round(f / 3); q('[data-r]').textContent = Math.round(r / 3);
+    }
+  }
+  if (reduce) { for (let i = 0; i < 900; i++) step(); S.frame = 0; draw(); return; }
+  CHAMBERS.push({ canvas, resize, step, draw });
+}
+function chamberLoop() {
+  CHAMBERS.forEach(c => {
+    if (document.hidden || !c.canvas.offsetParent) return;
+    c.resize(); c.step(); c.draw();
+  });
+  requestAnimationFrame(chamberLoop);
+}
+function chamberLegendHTML() {
+  return `<span><i class="dot" style="background:#a9cbea"></i>N₂O₄ <b data-a>16</b></span><span><i class="dot" style="background:#c2552a"></i>NO₂ <b data-b>0</b></span><span>maju <b data-f>0</b>/s · balik <b data-r>0</b>/s</span>`;
+}
+document.querySelectorAll('.chamber-legend').forEach(l => { l.innerHTML = chamberLegendHTML(); });
+makeChamber(document.getElementById('chamberHome'), document.getElementById('legendHome'));
+makeChamber(document.getElementById('chamberLogin'), document.getElementById('legendLogin'));
+requestAnimationFrame(chamberLoop);
+
+// Kepala halaman ringkas saat digulir. Ambang masuk dan keluar dibuat berjauhan (histeresis)
+// agar perubahan tinggi kepala halaman tidak memicu bolak-balik (bergetar).
+let compactTick = false;
+window.addEventListener('scroll', () => {
+  if (compactTick) return; compactTick = true;
+  requestAnimationFrame(() => {
+    compactTick = false;
+    const b = document.body, y = window.scrollY;
+    if (!b.dataset.sb) { b.classList.remove('compact'); return; }
+    if (!b.classList.contains('compact') && y > 160) b.classList.add('compact');
+    else if (b.classList.contains('compact') && y < 8) b.classList.remove('compact');
+  });
+}, { passive: true });
+const SB_COLORS = { 1: ['#0f7c8c', '#0b5f6b'], 2: ['#6b3fd0', '#5530a8'], 3: ['#c2552a', '#9e4320'], 4: ['#2e8b57', '#236b43'] };
+function confettiHTML() {
+  const cols = ['#0f7c8c', '#6b3fd0', '#c2552a', '#2e8b57', '#a9cbea', '#f5b84a'];
+  return '<div class="confetti" aria-hidden="true">' + Array.from({ length: 28 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${cols[i % cols.length]};animation-delay:${(i % 7) * 0.12}s"></i>`).join('') + '</div>';
+}
+
+/* =====================================================================
+   PEMANTAUAN AKTIVITAS: keluar halaman, layar penuh saat tes, menjawab asal
+   Catatan: halaman web tidak dapat MENCEGAH siswa berpindah tab/aplikasi.
+   Yang dilakukan: mencatat (waktu, lama, posisi), memberi peringatan,
+   dan menampilkannya di Dasbor Guru.
+   ===================================================================== */
+const MON = { leaveAt: 0, leaveWhere: '', inTest: false, wasFs: false };
+const MON_KEY = 'ibl_kk_leave_pending';
+function monStore() {
+  store.monitor = store.monitor || {};
+  ['exits', 'fast', 'fs'].forEach(k => { if (!Array.isArray(store.monitor[k])) store.monitor[k] = []; });
+  return store.monitor;
+}
+function monWhere() {
+  const h = location.hash || '';
+  const m = h.match(/#\/sub\/(\d)/);
+  if (m) { const s = store['sb' + m[1]]; return `SB${m[1]}·S${(s && s.step) || 1}`; }
+  if (/#\/tes\/pre/.test(h)) return 'Pretest';
+  if (/#\/tes\/post/.test(h)) return 'Posttest';
+  return 'Menu';
+}
+function monActive() {
+  return !!(SESSION && SESSION.role === 'siswa' && !String(SESSION.id || '').startsWith('__') && $('#viewLogin').classList.contains('hidden'));
+}
+function monPush(arr, item) { arr.push(item); if (arr.length > 300) arr.splice(0, arr.length - 300); }
+function monLeave() {
+  if (!monActive() || MON.leaveAt) return;
+  MON.leaveAt = Date.now(); MON.leaveWhere = monWhere();
+  try { sessionStorage.setItem(MON_KEY, JSON.stringify({ t: MON.leaveAt, w: MON.leaveWhere, id: SESSION.id })); } catch (e) {}
+}
+function monRecord(t0, where, warn) {
+  const dur = Date.now() - t0;
+  if (dur < 2000) return;
+  monPush(monStore().exits, { t: t0, d: Math.round(dur / 1000), w: where });
+  saveStore();
+  if (warn) showLeaveWarn(Math.round(dur / 1000), where);
+}
+function monReturn() {
+  if (!MON.leaveAt) return;
+  const t0 = MON.leaveAt, where = MON.leaveWhere;
+  MON.leaveAt = 0;
+  try { sessionStorage.removeItem(MON_KEY); } catch (e) {}
+  if (monActive()) monRecord(t0, where, false);
+}
+function monCheckPending() {
+  // Halaman dimuat ulang / ditutup lalu dibuka lagi saat sedang "keluar"
+  let p = null; try { p = JSON.parse(sessionStorage.getItem(MON_KEY) || 'null'); sessionStorage.removeItem(MON_KEY); } catch (e) {}
+  if (p && p.t && SESSION && p.id === SESSION.id && monActive()) monRecord(p.t, p.w + ' (muat ulang)', false);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) monLeave(); else monReturn(); });
+window.addEventListener('blur', () => setTimeout(() => { if (!document.hasFocus()) monLeave(); }, 400));
+window.addEventListener('focus', monReturn);
+window.addEventListener('pagehide', monLeave);
+
+function showLeaveWarn(sec, where) {
+  let el = $('#leaveWarn');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'leaveWarn'; el.className = 'leave-warn'; el.setAttribute('role', 'alertdialog');
+    document.body.appendChild(el);
+  }
+  const isTest = /test/i.test(where) || /Pretest|Posttest/.test(where);
+  const durTxt = sec >= 60 ? `${Math.floor(sec / 60)} menit ${sec % 60} detik` : `${sec} detik`;
+  el.innerHTML = `<div class="leave-card"><div class="big">⚠️</div><h3>Kamu meninggalkan halaman</h3>
+    <p>Kamu tercatat keluar dari media selama <b>${durTxt}</b> (posisi: ${esc(where)}). Catatan ini <b>terlihat oleh guru</b>.</p>
+    <p class="small muted">${isTest ? 'Selama tes, jangan membuka tab atau aplikasi lain. Kerjakan dengan jujur sesuai kemampuanmu.' : 'Jawablah berdasarkan data simulasimu sendiri. Jawaban dari internet belum tentu sesuai dengan datamu.'}</p>
+    <div class="row" style="justify-content:center">${MON.inTest && fsSupported() && !fsEl() ? '<button class="btn ghost" id="lwFs">⛶ Kembali ke layar penuh</button>' : ''}<button class="btn" id="lwOk">Saya mengerti, lanjutkan</button></div></div>`;
+  el.classList.add('show');
+  $('#lwOk').addEventListener('click', () => el.classList.remove('show'));
+  const fsb = $('#lwFs'); if (fsb) fsb.addEventListener('click', () => { enterFs(); el.classList.remove('show'); });
+}
+
+/* ---------- Layar penuh saat tes ---------- */
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+const fsSupported = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+function enterFs() {
+  const d = document.documentElement, fn = d.requestFullscreen || d.webkitRequestFullscreen;
+  if (!fn || fsEl()) return;
+  try { const p = fn.call(d); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+}
+function exitFs() {
+  const fn = document.exitFullscreen || document.webkitExitFullscreen;
+  if (fsEl() && fn) { try { const p = fn.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+}
+function fsBarHTML() {
+  return `<div class="fsbar" id="fsBar"><div>🎯 Kerjakan tes dalam <b>layar penuh</b> agar lebih fokus.</div>
+    ${fsSupported() ? '<button class="btn sm" id="btnFs" type="button">⛶ Masuk layar penuh</button>' : ''}</div>`;
+}
+function updFsBar() {
+  const b = $('#btnFs'); if (!b) return;
+  const on = !!fsEl(); b.classList.toggle('hidden', on);
+  const bar = $('#fsBar'); if (bar) bar.classList.toggle('on', on);
+}
+function startTestMonitor() {
+  MON.inTest = true; MON.wasFs = false;
+  const b = $('#btnFs'); if (b) b.addEventListener('click', enterFs);
+  const tc = $('#testContent');
+  if (tc && !tc._fsHook) { tc._fsHook = true; tc.addEventListener('pointerdown', () => { if (MON.inTest && fsSupported() && !fsEl()) enterFs(); }); }
+  updFsBar();
+}
+function stopTestMonitor() { MON.inTest = false; MON.wasFs = false; exitFs(); }
+function onFsChange() {
+  const on = !!fsEl();
+  if (on) MON.wasFs = true;
+  else if (MON.inTest && MON.wasFs && monActive()) {
+    monPush(monStore().fs, { t: Date.now(), w: monWhere() }); saveStore();
+  }
+  updFsBar();
+}
+document.addEventListener('fullscreenchange', onFsChange);
+document.addEventListener('webkitfullscreenchange', onFsChange);
+window.addEventListener('hashchange', () => { if (!/#\/tes\//.test(location.hash) && MON.inTest) stopTestMonitor(); });
+
+/* ---------- Menjawab terlalu cepat / coba-coba ---------- */
+function logFast(qid, sec) {
+  if (!monActive()) return;
+  monPush(monStore().fast, { t: Date.now(), q: qid, s: Math.round(sec), w: monWhere() });
+}
+const COOLDOWN_MS = 8000, FAST_SEC = 15;
+function startCooldown(btn, until) {
+  if (!btn) return;
+  clearInterval(btn._cd);
+  const label = '🤖 Periksa dengan AI';
+  const tick = () => {
+    const left = Math.ceil((until - Date.now()) / 1000);
+    if (left <= 0 || !document.body.contains(btn)) { clearInterval(btn._cd); btn.disabled = false; btn.textContent = label; return; }
+    btn.disabled = true; btn.textContent = `⏳ Baca petunjuk dulu (${left})`;
+  };
+  tick(); btn._cd = setInterval(tick, 500);
+}
+const INTI = {
+  1: 'Baca topik, tujuan, dan 6 langkah penyelidikanmu, lalu jawab 2 soal apersepsi.',
+  2: 'Amati fenomena dan datanya, lalu tulis satu pertanyaan yang ingin kamu selidiki.',
+  3: 'Pilih dugaanmu pada kerangka Jika–maka, lalu tulis alasannya.',
+  4: 'Ikuti Langkah Investigasimu dari nomor 1, lalu tulis apa yang kamu amati.',
+  5: 'Jawab setiap soal dengan alasan dari datamu sendiri, lalu uji hipotesismu.',
+  6: 'Tulis kesimpulan yang menjawab pertanyaan penyelidikanmu, lalu validasi.'
+};
+
+/* ---------- Ringkasan untuk laporan guru ---------- */
+function monSummary(m) {
+  m = m || {};
+  const ex = m.exits || [], fa = m.fast || [], fs = m.fs || [];
+  const isT = w => /Pretest|Posttest/.test(w || '');
+  return { exitN: ex.length, exitSec: ex.reduce((a, e) => a + (e.d || 0), 0),
+    testExitN: ex.filter(e => isT(e.w)).length + fs.length, preExitN: ex.filter(e => /Pretest/.test(e.w)).length + fs.filter(e => /Pretest/.test(e.w)).length,
+    postExitN: ex.filter(e => /Posttest/.test(e.w)).length + fs.filter(e => /Posttest/.test(e.w)).length,
+    fsN: fs.length, fastN: fa.length, exits: ex.slice(-60), fast: fa.slice(-60), fs: fs.slice(-30) };
+}
+const durStr = s => !s ? '0 dtk' : s >= 60 ? `${Math.floor(s / 60)} mnt ${s % 60} dtk` : `${s} dtk`;
+function monCell(r) {
+  const m = r.monitor; if (!m) return '<span class="muted">–</span>';
+  const warn = m.exitN >= 3 || m.fastN >= 3 || m.testExitN >= 1;
+  return `<span class="${warn ? 'mon-warn' : 'small'}" title="Keluar halaman · menjawab cepat/coba-coba">${m.exitN}× (${durStr(m.exitSec)}) · ${m.fastN}${m.testExitN ? ` · tes ${m.testExitN}×` : ''}</span>`;
+}
+function monDetailHTML(r) {
+  const m = r.monitor;
+  if (!m) return '';
+  const ex = (m.exits || []).slice().reverse().map(e => `<tr><td class="small">${timeStr(e.t)}</td><td>${esc(e.w)}</td><td>${durStr(e.d)}</td></tr>`).join('');
+  const fa = (m.fast || []).slice().reverse().map(e => `<tr><td class="small">${timeStr(e.t)}</td><td>${esc(e.w)}</td><td>soal ${esc(e.q)} · ${e.s} dtk</td></tr>`).join('');
+  const fs = (m.fs || []).slice().reverse().map(e => `<tr><td class="small">${timeStr(e.t)}</td><td>${esc(e.w)}</td><td>keluar layar penuh</td></tr>`).join('');
+  return `<details class="dsec" ${m.exitN || m.fastN || m.fsN ? 'open' : ''}><summary>Pemantauan aktivitas <span class="small muted" style="font-weight:600">— keluar halaman ${m.exitN}× (${durStr(m.exitSec)}) · saat tes ${m.testExitN}× · menjawab cepat/coba-coba ${m.fastN}×</span></summary>
+    <p class="small muted">Dicatat saat siswa berpindah tab/aplikasi lebih dari 2 detik, keluar dari layar penuh saat tes, atau menjawab salah kurang dari ${FAST_SEC} detik setelah percobaan sebelumnya. Bisa terjadi catatan keliru (layar mati, notifikasi), jadi gunakan sebagai petunjuk, bukan bukti pasti.</p>
+    <div class="dgrid"><div><h4>Keluar halaman &amp; layar penuh</h4>${ex || fs ? `<div class="table-scroll" style="max-height:240px"><table class="data"><thead><tr><th>Waktu</th><th>Posisi</th><th>Lama/Jenis</th></tr></thead><tbody>${fs}${ex}</tbody></table></div>` : '<span class="small st-eq">Tidak ada.</span>'}</div>
+    <div><h4>Menjawab cepat / coba-coba</h4>${fa ? `<div class="table-scroll" style="max-height:240px"><table class="data"><thead><tr><th>Waktu</th><th>Posisi</th><th>Keterangan</th></tr></thead><tbody>${fa}</tbody></table></div>` : '<span class="small st-eq">Tidak ada.</span>'}</div></div></details>`;
+}
+
+setTimeout(monCheckPending, 600);
+
+/* =====================================================================
    MODAL & EVENT GLOBAL
    ===================================================================== */
 function openModal(id) { const m = $('#' + id); m.classList.remove('hidden'); const f = m.querySelector('button,input,select'); if (f) f.focus(); }
@@ -3944,9 +5144,9 @@ function closeModal(id) { $('#' + id).classList.add('hidden'); }
 $$('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
 $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.modal').forEach(m => m.classList.add('hidden')); });
-$$('.tabs button').forEach(b => b.addEventListener('click', () => {
-  const grp = b.closest('.tabs'), ids = $$('button', grp).map(x => x.dataset.tab);
-  $$('button', grp).forEach(x => x.classList.toggle('on', x === b));
+$$('.tabs button[data-tab]').forEach(b => b.addEventListener('click', () => {
+  const grp = b.closest('.tabs'), ids = $$('button[data-tab]', grp).map(x => x.dataset.tab);
+  $$('button[data-tab]', grp).forEach(x => x.classList.toggle('on', x === b));
   ids.forEach(t => $('#' + t).classList.toggle('hidden', t !== b.dataset.tab));
 }));
 $('#btnOpenCP').addEventListener('click', () => openModal('modalCP'));
@@ -3958,11 +5158,12 @@ function askConfirm(title, text, okLabel, fn) {
 $('#btnConfirmReset').addEventListener('click', () => { closeModal('modalConfirm'); const f = confirmFn; confirmFn = null; if (f) f(); });
 $('#btnReset').addEventListener('click', () => askConfirm('Reset Progres?', 'Semua jawaban, data simulasi, dan status sub-bab milikmu akan dihapus dari perangkat ini. Tindakan ini tidak dapat dibatalkan.', 'Ya, Reset', () => {
   resetRuntime();
-  const meta = store.meta;
-  store = defaultStore(); store.meta.created = meta.created; saveStore();
+  const meta = store.meta, tests = store.tests;
+  store = defaultStore(); store.meta.created = meta.created; store.tests = tests || {}; saveStore();
   renderHome(); toast('Progres telah direset.');
 }));
 $('#btnContinue').addEventListener('click', () => {
+  if (lockedByPretest()) { openTest('pre'); return; }
   const next = [1, 2, 3, 4].find(i => !store.completed[i]) || 1;
   location.hash = '#/sub/' + next;
 });
@@ -3985,4 +5186,6 @@ document.addEventListener('visibilitychange', () => {
 });
 
 route();
-</script></body></html>
+</script>
+</body>
+</html>
