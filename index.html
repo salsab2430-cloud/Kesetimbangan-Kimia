@@ -764,8 +764,8 @@ body.compact .stepper li.current .num{transform:scale(1.08);box-shadow:0 0 0 3px
       </div>
       <div class="set-sec">
         <h4>🗑 Data di Perangkat Ini</h4>
-        <div class="row"><button class="btn warn sm" id="tClearImports">Hapus berkas siswa yang diimpor</button><button class="btn warn sm" id="tClearLocal">Hapus semua data siswa di perangkat ini</button></div>
-        <p class="small muted">Data di Google Sheets tidak terhapus dari sini; hapus barisnya langsung di spreadsheet.</p>
+        <div class="row"><button class="btn warn sm" id="tClearImports">Hapus berkas siswa yang diimpor</button><button class="btn warn sm" id="tClearLocal">Hapus semua data siswa di perangkat ini</button><button class="btn warn sm" id="tClearCloud">Hapus semua data di Google Sheets</button></div>
+        <p class="small muted">Tombol “Hapus” pada data siswa juga menghapus barisnya di Google Sheets (jika URL &amp; kunci guru sudah diisi). Data lama dari HP siswa tidak masuk lagi secara otomatis; data masuk kembali jika siswa mengubah jawaban atau menekan “Kirim ke Guru”.</p>
       </div>
     </details>
   </div>
@@ -777,7 +777,7 @@ body.compact .stepper li.current .num{transform:scale(1.08);box-shadow:0 0 0 3px
     <div class="modal-head"><h2 id="dTitle">Detail Siswa</h2><button class="x" data-close="modalDetail" aria-label="Tutup">✕</button></div>
     <div class="modal-body" id="dBody"></div>
     <div class="modal-foot">
-      <button class="btn warn" id="dDelete">Hapus dari perangkat ini</button>
+      <button class="btn warn" id="dDelete">🗑 Hapus Data Siswa Ini</button>
       <span style="flex:1"></span>
       <button class="btn ghost" id="dDownload">⬇ Unduh Data Siswa Ini</button>
       <button class="btn" data-close="modalDetail">Tutup</button>
@@ -3922,7 +3922,8 @@ async function syncNow(manual) {
   if (!SESSION || SESSION.role !== 'siswa' || SESSION.preview) return;
   const url = effCloudUrl();
   if (!url) { if (manual) toast('Guru belum mengaktifkan pengiriman otomatis. Gunakan “Unduh Berkas Jawaban”.'); return; }
-  const body = JSON.stringify(myReport());
+  // kirimManual: siswa sengaja menekan “Kirim ke Guru” → tetap diterima walau datanya pernah dihapus guru
+  const body = JSON.stringify(manual === true ? Object.assign({}, myReport(), { kirimManual: true }) : myReport());
   try {
     setSync('☁ mengirim…');
     // mode no-cors + text/plain: tanpa preflight; Apps Script tetap menerima isi permintaan
@@ -3939,49 +3940,103 @@ async function syncNow(manual) {
 
 /* ---------- Dasbor Guru ---------- */
 const APPS_SCRIPT = [
-  '// Apps Script: penyimpan jawaban siswa — Media IBL Kesetimbangan Kimia',
+  "// Apps Script: penyimpan jawaban siswa — Media IBL Kesetimbangan Kimia",
   "const KUNCI_GURU = 'GANTI-DENGAN-KUNCI-RAHASIA'; // samakan dengan isian 'Kunci guru' di dasbor",
   "const NAMA_SHEET = 'Jawaban';",
-  '',
-  'function lembar_() {',
-  '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
-  '  const sh = ss.getSheetByName(NAMA_SHEET) || ss.insertSheet(NAMA_SHEET);',
+  "const NAMA_SHEET_HAPUS = 'Dihapus'; // catatan siswa yang dihapus guru (jangan diedit)",
+  "",
+  "function lembar_() {",
+  "  const ss = SpreadsheetApp.getActiveSpreadsheet();",
+  "  const sh = ss.getSheetByName(NAMA_SHEET) || ss.insertSheet(NAMA_SHEET);",
   "  if (sh.getLastRow() === 0) sh.appendRow(['id', 'nama', 'kelas', 'absen', 'diperbarui', 'subbab_selesai', 'data_json']);",
-  '  return sh;',
-  '}',
-  '',
-  '// Menerima kiriman jawaban siswa (satu baris per siswa, diperbarui setiap kiriman)',
-  'function doPost(e) {',
-  '  const lock = LockService.getScriptLock();',
-  '  lock.waitLock(20000);',
-  '  try {',
-  '    const d = JSON.parse(e.postData.contents);',
+  "  return sh;",
+  "}",
+  "",
+  "function lembarHapus_() {",
+  "  const ss = SpreadsheetApp.getActiveSpreadsheet();",
+  "  const sh = ss.getSheetByName(NAMA_SHEET_HAPUS) || ss.insertSheet(NAMA_SHEET_HAPUS);",
+  "  if (sh.getLastRow() === 0) sh.appendRow(['id', 'dihapus_ms', 'dihapus_pada']);",
+  "  return sh;",
+  "}",
+  "",
+  "// Waktu terakhir data siswa ini dihapus guru (0 = belum pernah)",
+  "function waktuHapus_(id) {",
+  "  const sh = lembarHapus_();",
+  "  const n = sh.getLastRow() - 1;",
+  "  if (n < 1) return 0;",
+  "  let t = 0;",
+  "  sh.getRange(2, 1, n, 2).getValues().forEach(function (r) {",
+  "    if (String(r[0]) === String(id)) t = Math.max(t, Number(r[1]) || 0);",
+  "  });",
+  "  return t;",
+  "}",
+  "",
+  "// Menerima kiriman jawaban siswa (satu baris per siswa, diperbarui setiap kiriman)",
+  "function doPost(e) {",
+  "  const lock = LockService.getScriptLock();",
+  "  lock.waitLock(20000);",
+  "  try {",
+  "    const d = JSON.parse(e.postData.contents);",
   "    if (!d || !d.id || !d.profil) throw new Error('data tidak valid');",
-  '    const sh = lembar_();',
-  '    const ids = sh.getRange(1, 1, sh.getLastRow(), 1).getValues().map(function (r) { return String(r[0]); });',
-  '    const baris = [d.id, d.profil.nama, d.profil.kelas, d.profil.absen, new Date(), d.selesai, JSON.stringify(d)];',
-  '    const i = ids.indexOf(String(d.id));',
-  '    if (i > 0) sh.getRange(i + 1, 1, 1, baris.length).setValues([baris]); else sh.appendRow(baris);',
-  '    return keluaran_({ ok: true });',
-  '  } catch (err) {',
-  '    return keluaran_({ ok: false, error: String(err) });',
-  '  } finally {',
-  '    lock.releaseLock();',
-  '  }',
-  '}',
-  '',
-  '// Mengirim seluruh data ke Dasbor Guru (wajib menyertakan kunci guru)',
-  'function doGet(e) {',
+  "    // Kiriman otomatis berisi data lama yang sudah dihapus guru diabaikan;",
+  "    // pekerjaan baru atau kiriman manual (tombol Kirim ke Guru) tetap diterima",
+  "    const manual = d.kirimManual === true;",
+  "    delete d.kirimManual;",
+  "    if (!manual && (Number(d.updated) || 0) <= waktuHapus_(d.id)) return keluaran_({ ok: true, diabaikan: true });",
+  "    const sh = lembar_();",
+  "    const ids = sh.getRange(1, 1, sh.getLastRow(), 1).getValues().map(function (r) { return String(r[0]); });",
+  "    const baris = [d.id, d.profil.nama, d.profil.kelas, d.profil.absen, new Date(), d.selesai, JSON.stringify(d)];",
+  "    const i = ids.indexOf(String(d.id));",
+  "    if (i > 0) sh.getRange(i + 1, 1, 1, baris.length).setValues([baris]); else sh.appendRow(baris);",
+  "    return keluaran_({ ok: true });",
+  "  } catch (err) {",
+  "    return keluaran_({ ok: false, error: String(err) });",
+  "  } finally {",
+  "    lock.releaseLock();",
+  "  }",
+  "}",
+  "",
+  "// Mengirim seluruh data ke Dasbor Guru, atau menghapus data (wajib menyertakan kunci guru)",
+  "function doGet(e) {",
   "  if (!e.parameter || e.parameter.key !== KUNCI_GURU) return keluaran_({ error: 'Kunci guru salah' });",
-  '  const sh = lembar_();',
-  '  const n = sh.getLastRow() - 1;',
-  '  const data = n > 0 ? sh.getRange(2, 7, n, 1).getValues().map(function (r) { return r[0]; }) : [];',
-  '  return keluaran_(data);',
-  '}',
-  '',
-  'function keluaran_(obj) {',
-  '  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);',
-  '}'
+  "  const aksi = e.parameter.aksi || '';",
+  "  if (aksi === 'hapus' || aksi === 'hapusSemua') return hapus_(aksi, String(e.parameter.id || ''));",
+  "  const sh = lembar_();",
+  "  const n = sh.getLastRow() - 1;",
+  "  const data = n > 0 ? sh.getRange(2, 7, n, 1).getValues().map(function (r) { return r[0]; }) : [];",
+  "  return keluaran_(data);",
+  "}",
+  "",
+  "function hapus_(aksi, id) {",
+  "  if (aksi === 'hapus' && !id) return keluaran_({ error: 'id siswa kosong' });",
+  "  const lock = LockService.getScriptLock();",
+  "  lock.waitLock(20000);",
+  "  try {",
+  "    const sh = lembar_(), log = lembarHapus_(), now = Date.now();",
+  "    const n = sh.getLastRow() - 1;",
+  "    let jumlah = 0;",
+  "    if (n > 0) {",
+  "      const ids = sh.getRange(2, 1, n, 1).getValues().map(function (r) { return String(r[0]); });",
+  "      for (let i = n - 1; i >= 0; i--) {",
+  "        if (aksi === 'hapusSemua' || ids[i] === id) {",
+  "          sh.deleteRow(i + 2);",
+  "          log.appendRow([ids[i], now, new Date(now)]);",
+  "          jumlah++;",
+  "        }",
+  "      }",
+  "    }",
+  "    if (aksi === 'hapus' && jumlah === 0) log.appendRow([id, now, new Date(now)]);",
+  "    return keluaran_({ ok: true, dihapus: jumlah });",
+  "  } catch (err) {",
+  "    return keluaran_({ ok: false, error: String(err) });",
+  "  } finally {",
+  "    lock.releaseLock();",
+  "  }",
+  "}",
+  "",
+  "function keluaran_(obj) {",
+  "  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);",
+  "}"
 ].join('\n');
 const QSETS = { 1: SB1_QUESTIONS, 2: Q2, 3: Q3, 4: Q4 };
 const HYPTEXT = { 1: hypSentence, 2: hyp2Text, 3: hyp3Text, 4: hyp4Text };
@@ -4132,7 +4187,7 @@ function showDetail(id) {
       <h4>Riwayat miskonsepsi</h4>${Object.keys(mkc).length ? Object.keys(mkc).map(t => `<span class="mk-chip">${esc(MISCONCEPTIONS[t] || t)} × ${mkc[t]}</span>`).join('') : '<span class="small st-eq">Tidak ada miskonsepsi tercatat.</span>'}
     </details>`;
   }).join('');
-  const canDel = r._src.indexOf('perangkat') >= 0 || r._src.indexOf('berkas') >= 0;
+  const canDel = r._src.indexOf('perangkat') >= 0 || r._src.indexOf('berkas') >= 0 || (r._src.indexOf('sheets') >= 0 && !!(effCloudUrl() && SETTINGS.cloudKey));
   $('#dDelete').classList.toggle('hidden', !canDel);
   openModal('modalDetail');
 }
@@ -4233,14 +4288,43 @@ $('#dDownload').addEventListener('click', () => {
   const c = Object.assign({}, r); delete c._src;
   downloadFile(`jawaban_${slug(r.profil.kelas)}_${r.profil.absen}_${slug(r.profil.nama)}.json`, JSON.stringify(c, null, 1), 'application/json');
 });
+/* Hapus baris di Google Sheets lewat Apps Script (doGet ?aksi=…) */
+async function cloudDelete(aksi, id) {
+  const url = effCloudUrl();
+  if (!url || !SETTINGS.cloudKey) return { skip: true };
+  try {
+    const q = 'key=' + encodeURIComponent(SETTINGS.cloudKey) + '&aksi=' + aksi + (id ? '&id=' + encodeURIComponent(id) : '');
+    const res = await fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + q);
+    const out = await res.json();
+    if (out && out.error) throw new Error(out.error);
+    if (!out || out.ok !== true) throw new Error('kode Apps Script belum diperbarui ke versi terbaru');
+    return { ok: true, n: out.dihapus || 0 };
+  } catch (e) { return { ok: false, msg: e.message }; }
+}
 $('#dDelete').addEventListener('click', () => {
   const r = T.list.find(x => x.id === detailId); if (!r) return;
   closeModal('modalDetail');
-  askConfirm('Hapus Data Siswa?', `Data ${r.profil.nama} di perangkat ini (dan dari berkas impor) akan dihapus. Data di Google Sheets tidak terpengaruh.`, 'Ya, Hapus', () => {
+  const cloudOn = !!(effCloudUrl() && SETTINGS.cloudKey);
+  askConfirm('Hapus Data Siswa?', `Data ${r.profil.nama} akan dihapus dari perangkat ini${cloudOn ? ' dan dari Google Sheets' : ' (Google Sheets belum terhubung, jadi data di sana tidak terhapus)'}. Tindakan ini tidak dapat dibatalkan.`, 'Ya, Hapus', async () => {
     const users = lsGet(K_USERS, {}); delete users[r.id]; lsSet(K_USERS, users);
     try { localStorage.removeItem(userKey(r.id)); } catch (e) { /* abaikan */ }
     const imp = lsGet(K_IMPORTS, {}); delete imp[r.id]; lsSet(K_IMPORTS, imp);
-    refreshTeacher(false); toast('Data siswa dihapus.');
+    if (!cloudOn) { refreshTeacher(false); toast('Data siswa dihapus dari perangkat ini.'); return; }
+    toast('Menghapus dari Google Sheets…');
+    const c = await cloudDelete('hapus', r.id);
+    if (c.ok) toast('Data siswa dihapus dari perangkat ini dan Google Sheets.');
+    else toast('Terhapus di perangkat ini, tetapi gagal di Google Sheets: ' + c.msg);
+    refreshTeacher(true);
+  });
+});
+$('#tClearCloud').addEventListener('click', () => {
+  if (!effCloudUrl() || !SETTINGS.cloudKey) { toast('Isi URL Google Sheets dan kunci guru terlebih dahulu.'); return; }
+  askConfirm('Hapus Semua Data di Google Sheets?', 'Semua jawaban siswa di Google Sheets akan dihapus permanen. Data lama dari HP siswa tidak masuk lagi secara otomatis; data masuk kembali jika siswa mengubah jawaban atau menekan “Kirim ke Guru”. Tindakan ini tidak dapat dibatalkan.', 'Ya, Hapus Semua', async () => {
+    toast('Menghapus data di Google Sheets…');
+    const c = await cloudDelete('hapusSemua');
+    if (c.ok) toast(`${c.n} data siswa dihapus dari Google Sheets.`);
+    else toast('Gagal menghapus di Google Sheets: ' + c.msg);
+    refreshTeacher(true);
   });
 });
 
